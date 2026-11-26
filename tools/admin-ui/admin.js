@@ -242,7 +242,11 @@
           <h3 style="margin-top:0;">Shopify Native CRM &amp; Store Status</h3>
           <p>${o.shopify.connected
             ? `<span class="ad-pill ad-pill--ok">Connected to ${esc(o.shopify.storeDomain)}</span>`
-            : `<span class="ad-pill ad-pill--warn">Shopify API Credentials Pending</span>`}</p>
+            : `<span class="ad-pill ad-pill--warn">Shopify API Credentials Pending</span>`}
+            ${o.runtime?.ephemeralStorage
+              ? `<span class="ad-pill ad-pill--warn" style="margin-left:6px;">Serverless Ephemeral Storage (/tmp)</span>`
+              : `<span class="ad-pill ad-pill--ok" style="margin-left:6px;">Persistent Node Storage</span>`}</p>
+          ${o.runtime?.ephemeralStorage ? `<p style="color:#92400e;background:#fffbeb;border:1px solid #fde68a;padding:8px 10px;font-size:12px;">Running on serverless ephemeral filesystem (<code>${esc(o.runtime.mode)}</code>). Admin edits and demo orders persist per container instance and reset on cold starts; connect Shopify or deploy via Node/Docker for durable database storage.</p>` : ''}
           <p style="color:#666;font-size:13px;">${o.shopify.connected
             ? `Customer CRM, order payments &amp; HMAC webhooks (${o.shopify.webhooksConfigured ? 'active' : 'secret missing'}) sync directly with Shopify.`
             : `Missing env vars: <code>${esc(o.shopify.missingCredentials.join(', '))}</code>.`}</p>

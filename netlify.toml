@@ -1,0 +1,14 @@
+[build]
+  command = "node -v"
+  publish = "assets"
+
+[functions]
+  node_bundler = "nft"
+  external_node_modules = ["sharp"]
+  included_files = ["theme/**", "store-data/**", "assets/**", "tools/**", "shopify-export/**"]
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/server"
+  status = 200
+  force = true

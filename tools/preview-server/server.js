@@ -6,7 +6,17 @@ const express = require('express');
 const multer = require('multer');
 const sharp = require('sharp');
 const { Liquid } = require('liquidjs');
-const { DB_PATH, getDb, hashPassword, logAudit, recordSecurityAlert } = require('../db/database');
+const {
+  DB_PATH,
+  RUNTIME_DATA_DIR,
+  IS_SERVERLESS,
+  IS_EPHEMERAL_STORAGE,
+  isWritableDir,
+  getDb,
+  hashPassword,
+  logAudit,
+  recordSecurityAlert
+} = require('../db/database');
 const {
   ROLE_PERMISSIONS,
   CONFIG_KEY_PERMISSIONS,
@@ -34,10 +44,17 @@ const { runExport } = require('../exporter/export-shopify');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const THEME_DIR = path.join(ROOT, 'theme');
-const EXPORT_DIR = path.join(ROOT, 'shopify-export');
-const UPLOADS_DIR = path.join(ROOT, 'assets', 'uploads');
-const BACKUPS_DIR = path.join(ROOT, 'store-data', 'backups');
+const STATIC_EXPORT_DIR = path.join(ROOT, 'shopify-export');
+const DEFAULT_UPLOADS_DIR = path.join(ROOT, 'assets', 'uploads');
 const THEME_ASSETS_DIR = path.join(THEME_DIR, 'assets');
+const UPLOADS_DIR = (!IS_SERVERLESS && isWritableDir(DEFAULT_UPLOADS_DIR))
+  ? DEFAULT_UPLOADS_DIR
+  : path.join(RUNTIME_DATA_DIR, 'uploads');
+const BACKUPS_DIR = path.join(RUNTIME_DATA_DIR, 'backups');
+const WRITABLE_EXPORT_DIR = (!IS_SERVERLESS && isWritableDir(STATIC_EXPORT_DIR))
+  ? STATIC_EXPORT_DIR
+  : path.join(RUNTIME_DATA_DIR, 'shopify-export');
+const THEME_ASSETS_WRITABLE = !IS_SERVERLESS && isWritableDir(THEME_ASSETS_DIR);
 const PORT = Number(process.env.PORT || 4120);
 const SESSION_HMAC_KEY = process.env.SESSION_SIGNING_SECRET || crypto.createHash('sha256').update(DB_PATH + '|nt-cust-session').digest('hex');
 
@@ -188,12 +205,26 @@ function getAllActiveCollectionsAndProducts() {
   return { products, collections, colRows };
 }
 
-// Per-browser isolated session carts (re-priced authoritatively from DB, zero cross-customer cart leakage)
+// Per-browser isolated session carts (SQLite-backed + AsyncLocalStorage; zero cross-customer leakage & serverless-safe)
 const reqCartStore = new AsyncLocalStorage();
 const sessionCarts = new Map();
 
-function createEmptyCart() {
-  return { items: [], note: '', discount_code: '', item_count: 0, total_price: 0, currency: { iso_code: 'PKR' } };
+function createEmptyCart(sid = '') {
+  const cart = { items: [], note: '', discount_code: '', item_count: 0, total_price: 0, currency: { iso_code: 'PKR' } };
+  if (sid) Object.defineProperty(cart, '_sid', { value: sid, enumerable: false, configurable: true, writable: true });
+  return cart;
+}
+
+function persistCartSession(cart) {
+  const sid = cart && cart._sid;
+  if (!sid || !/^[a-f0-9]{32}$/.test(sid)) return;
+  const serialized = JSON.stringify({
+    items: (cart.items || []).map((it) => ({ variant_id: Number(it.variant_id), quantity: Number(it.quantity) || 1 })),
+    note: String(cart.note || ''),
+    discount_code: String(cart.discount_code || '')
+  });
+  db.prepare('INSERT OR REPLACE INTO cart_sessions (sid, cart_json, updated_at) VALUES (?, ?, ?)')
+    .run(sid, serialized, Date.now());
 }
 
 function getCartForReq(req, res) {
@@ -212,9 +243,25 @@ function getCartForReq(req, res) {
       const oldestKey = sessionCarts.keys().next().value;
       if (oldestKey) sessionCarts.delete(oldestKey);
     }
-    sessionCarts.set(sid, createEmptyCart());
+    const cart = createEmptyCart(sid);
+    try {
+      const row = db.prepare('SELECT cart_json FROM cart_sessions WHERE sid = ?').get(sid);
+      if (row && row.cart_json) {
+        const parsed = JSON.parse(row.cart_json);
+        if (Array.isArray(parsed.items)) cart.items = parsed.items;
+        if (typeof parsed.note === 'string') cart.note = parsed.note;
+        if (typeof parsed.discount_code === 'string') cart.discount_code = parsed.discount_code;
+      }
+    } catch {
+      // Ignore malformed persisted cart row and reset cleanly
+    }
+    sessionCarts.set(sid, cart);
   }
-  return sessionCarts.get(sid);
+  const active = sessionCarts.get(sid);
+  if (!active._sid) {
+    Object.defineProperty(active, '_sid', { value: sid, enumerable: false, configurable: true, writable: true });
+  }
+  return active;
 }
 
 function getActiveCart() {
@@ -252,6 +299,7 @@ function recalcAuthoritativeCart(cart = getActiveCart()) {
   cart.items = verifiedItems;
   cart.item_count = cart.items.reduce((sum, it) => sum + it.quantity, 0);
   cart.total_price = cart.items.reduce((sum, it) => sum + it.final_line_price, 0);
+  persistCartSession(cart);
   return cart;
 }
 
@@ -732,16 +780,26 @@ app.use((req, res, next) => {
 
   // Strict explicit-origin CORS (zero wildcard on API/admin)
   const origin = req.headers.origin;
+  const hostOrigin = req.headers.host ? `${isHttps ? 'https' : 'http'}://${req.headers.host}` : '';
   const allowlist = (process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  if (origin && (origin === `http://localhost:${PORT}` || allowlist.includes(origin))) {
+  if (origin && (origin === hostOrigin || origin === `http://localhost:${PORT}` || allowlist.includes(origin))) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
-  const shouldScopeCart = !isAdminPath && !req.path.startsWith('/assets/') && !req.path.startsWith('/admin-assets/') && !req.path.startsWith('/api/webhooks/');
+  const shouldScopeCart = !isAdminPath && !req.path.startsWith('/assets/') && !req.path.startsWith('/admin-assets/') && !req.path.startsWith('/api/webhooks/') && req.path !== '/healthz';
   if (shouldScopeCart) {
     return reqCartStore.run(getCartForReq(req, res), next);
   }
   next();
+});
+
+app.get('/healthz', (req, res) => {
+  res.json({
+    ok: true,
+    service: 'needle-touch',
+    runtime: IS_SERVERLESS ? 'serverless' : 'node',
+    ephemeralStorage: IS_EPHEMERAL_STORAGE
+  });
 });
 
 // Shopify Authenticated Webhook Endpoint (Phase 7) — MUST read raw body BEFORE express.json()
@@ -1111,7 +1169,17 @@ app.get('/api/admin/overview', requireAdmin('overview'), (req, res) => {
     openAlerts: db.prepare('SELECT COUNT(*) AS c FROM security_alerts WHERE acknowledged = 0').get().c
   };
   const recentLogs = db.prepare('SELECT * FROM audit_logs ORDER BY id DESC LIMIT 12').all();
-  res.json({ ok: true, counts, shopify: shopifyClient.getPublicConnectionStatus(), recentLogs });
+  res.json({
+    ok: true,
+    counts,
+    shopify: shopifyClient.getPublicConnectionStatus(),
+    runtime: {
+      mode: IS_SERVERLESS ? 'serverless' : 'node',
+      ephemeralStorage: IS_EPHEMERAL_STORAGE,
+      storage: IS_EPHEMERAL_STORAGE ? 'ephemeral-tmp' : 'persistent-disk'
+    },
+    recentLogs
+  });
 });
 
 // Products CRUD + Price Audit Trail
@@ -1261,7 +1329,9 @@ app.post('/api/admin/media/upload', requireAdmin('media'), rateLimit('media_uplo
     const uploadPath = path.join(UPLOADS_DIR, filename);
     const themeAssetPath = path.join(THEME_ASSETS_DIR, filename);
     fs.writeFileSync(uploadPath, processed);
-    fs.writeFileSync(themeAssetPath, processed);
+    if (THEME_ASSETS_WRITABLE) {
+      fs.writeFileSync(themeAssetPath, processed);
+    }
 
     const meta = await sharp(processed).metadata();
     const sha256 = crypto.createHash('sha256').update(processed).digest('hex');
@@ -1670,10 +1740,18 @@ app.post('/api/admin/backup/verify-restore', requireAdmin('export'), (req, res) 
 });
 
 // Protected Shopify Exporter Endpoints (Phase 4 & 8 fix — never unauthenticated!)
+function resolveExportFile(relPath) {
+  const writableCandidate = path.join(WRITABLE_EXPORT_DIR, relPath);
+  if (fs.existsSync(writableCandidate)) return writableCandidate;
+  const staticCandidate = path.join(STATIC_EXPORT_DIR, relPath);
+  if (fs.existsSync(staticCandidate)) return staticCandidate;
+  return null;
+}
+
 app.get('/export', (req, res) => res.redirect('/admin'));
 app.post('/api/export-shopify', requireAdmin('export'), async (req, res, next) => {
   try {
-    const out = await runExport();
+    const out = await runExport({ outDir: WRITABLE_EXPORT_DIR });
     logAudit(db, req.adminSession.user.email, 'shopify_export', 'theme', 'shopify-theme.zip', { bytes: out.zipInfo?.bytes }, getClientIp(req));
     res.json(out);
   } catch (err) {
@@ -1681,13 +1759,13 @@ app.post('/api/export-shopify', requireAdmin('export'), async (req, res, next) =
   }
 });
 app.get('/api/download/shopify-theme.zip', requireAdmin('export'), (req, res) => {
-  const p = path.join(EXPORT_DIR, 'theme', 'shopify-theme.zip');
-  if (!fs.existsSync(p)) return res.status(404).send('Run EXPORT FOR SHOPIFY first.');
+  const p = resolveExportFile(path.join('theme', 'shopify-theme.zip'));
+  if (!p) return res.status(404).send('Run EXPORT FOR SHOPIFY first.');
   res.download(p, 'needle-touch-shopify-theme.zip');
 });
 app.get('/api/download/products.csv', requireAdmin('export'), (req, res) => {
-  const p = path.join(EXPORT_DIR, 'store-data', 'products.csv');
-  if (!fs.existsSync(p)) return res.status(404).send('Run EXPORT FOR SHOPIFY first.');
+  const p = resolveExportFile(path.join('store-data', 'products.csv'));
+  if (!p) return res.status(404).send('Run EXPORT FOR SHOPIFY first.');
   res.download(p, 'needle-touch-products.csv');
 });
 
@@ -1871,6 +1949,7 @@ app.post('/cart', (req, res) => {
   const activeCart = getActiveCart();
   if (typeof req.body.note === 'string') activeCart.note = req.body.note.slice(0, 500);
   if (typeof req.body.discount === 'string') activeCart.discount_code = req.body.discount.trim().toUpperCase().slice(0, 32);
+  recalcAuthoritativeCart(activeCart);
   res.redirect('/checkout');
 });
 
@@ -2807,7 +2886,11 @@ app.use(async (req, res) => {
   res.status(404).send(await renderTemplate('404.json', { page_title: 'Page Not Found' }));
 });
 
-app.listen(PORT, () => {
-  console.log(`Needle Touch Storefront & Hardened Admin Console running at http://localhost:${PORT}`);
-  console.log(`Private Admin Console: http://localhost:${PORT}/admin`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Needle Touch Storefront & Hardened Admin Console running at http://localhost:${PORT}`);
+    console.log(`Private Admin Console: http://localhost:${PORT}/admin`);
+  });
+}
+
+module.exports = app;

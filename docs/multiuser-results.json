@@ -23,7 +23,7 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1041"
+      "orderNumber": "#NT-1049"
     },
     {
       "id": "CUST-02",
@@ -32,7 +32,7 @@
       "scenario": "model_b_variant_switch",
       "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
       "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
-      "accountAccess": "PASS (Rate-Limit 429 + Zero TOTP + Isolated)",
+      "accountAccess": "PASS (Zero TOTP + CSRF + Isolated)",
       "shopping": "PASS",
       "cart": "PASS",
       "checkout": "PASS",
@@ -40,7 +40,7 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1053"
+      "orderNumber": "#NT-1056"
     },
     {
       "id": "CUST-03",
@@ -57,7 +57,7 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1049"
+      "orderNumber": "#NT-1050"
     },
     {
       "id": "CUST-04",
@@ -100,7 +100,7 @@
       "scenario": "sold_out_variant_blocked",
       "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
       "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
-      "accountAccess": "PASS (Rate-Limit 429 + Zero TOTP + Isolated)",
+      "accountAccess": "PASS (Zero TOTP + CSRF + Isolated)",
       "shopping": "PASS",
       "cart": "PASS (Sold-out rejected)",
       "checkout": "N/A (No avail variant)",
@@ -117,11 +117,11 @@
       "scenario": "jazzcash_unconfigured_honest",
       "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
       "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
-      "accountAccess": "PASS (Zero TOTP + CSRF + Isolated)",
+      "accountAccess": "PASS (Rate-Limit 429 + Zero TOTP + Isolated)",
       "shopping": "PASS",
       "cart": "PASS",
       "checkout": "PASS",
-      "payment": "BLOCKED (jazzcash keys not configured)",
+      "payment": "FAILED",
       "orderHistory": "N/A",
       "security": "PASS",
       "overall": "BLOCKED",
@@ -168,7 +168,7 @@
       "scenario": "empty_cart_rejected",
       "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
       "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
-      "accountAccess": "PASS (Zero TOTP + CSRF + Isolated)",
+      "accountAccess": "PASS (Rate-Limit 429 + Zero TOTP + Isolated)",
       "shopping": "PASS",
       "cart": "PASS",
       "checkout": "PASS (Empty rejected)",
@@ -193,7 +193,7 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1052"
+      "orderNumber": "#NT-1058"
     },
     {
       "id": "CUST-12",
@@ -210,7 +210,7 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1043"
+      "orderNumber": "#NT-1044"
     },
     {
       "id": "CUST-13",
@@ -244,29 +244,12 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1045"
+      "orderNumber": "#NT-1053"
     },
     {
       "id": "CUST-15",
       "email": "qa.cust-15@example.test",
       "city": "Abbottabad, Khyber Pakhtunkhwa",
-      "scenario": "standard_cod",
-      "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
-      "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
-      "accountAccess": "PASS (Rate-Limit 429 + Zero TOTP + Isolated)",
-      "shopping": "PASS",
-      "cart": "PASS",
-      "checkout": "PASS",
-      "payment": "PASS (COD payment_due)",
-      "orderHistory": "PASS",
-      "security": "PASS",
-      "overall": "PASS",
-      "orderNumber": "#NT-1054"
-    },
-    {
-      "id": "CUST-16",
-      "email": "qa.cust-16@example.test",
-      "city": "Sukkur, Sindh",
       "scenario": "standard_cod",
       "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
       "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
@@ -278,7 +261,24 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1044"
+      "orderNumber": "#NT-1043"
+    },
+    {
+      "id": "CUST-16",
+      "email": "qa.cust-16@example.test",
+      "city": "Sukkur, Sindh",
+      "scenario": "standard_cod",
+      "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
+      "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
+      "accountAccess": "PASS (Rate-Limit 429 + Zero TOTP + Isolated)",
+      "shopping": "PASS",
+      "cart": "PASS",
+      "checkout": "PASS",
+      "payment": "PASS (COD payment_due)",
+      "orderHistory": "PASS",
+      "security": "PASS",
+      "overall": "PASS",
+      "orderNumber": "#NT-1055"
     },
     {
       "id": "CUST-17",
@@ -312,7 +312,7 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1051"
+      "orderNumber": "#NT-1057"
     },
     {
       "id": "CUST-19",
@@ -329,29 +329,12 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1042"
+      "orderNumber": "#NT-1048"
     },
     {
       "id": "CUST-20",
       "email": "qa.cust-20@example.test",
       "city": "Sargodha, Punjab",
-      "scenario": "standard_cod",
-      "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
-      "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
-      "accountAccess": "PASS (Zero TOTP + CSRF + Isolated)",
-      "shopping": "PASS",
-      "cart": "PASS",
-      "checkout": "PASS",
-      "payment": "PASS (COD payment_due)",
-      "orderHistory": "PASS",
-      "security": "PASS",
-      "overall": "PASS",
-      "orderNumber": "#NT-1047"
-    },
-    {
-      "id": "CUST-21",
-      "email": "qa.cust-21@example.test",
-      "city": "Mardan, Khyber Pakhtunkhwa",
       "scenario": "standard_cod",
       "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
       "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
@@ -363,7 +346,24 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1057"
+      "orderNumber": "#NT-1059"
+    },
+    {
+      "id": "CUST-21",
+      "email": "qa.cust-21@example.test",
+      "city": "Mardan, Khyber Pakhtunkhwa",
+      "scenario": "standard_cod",
+      "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
+      "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
+      "accountAccess": "PASS (Zero TOTP + CSRF + Isolated)",
+      "shopping": "PASS",
+      "cart": "PASS",
+      "checkout": "PASS",
+      "payment": "PASS (COD payment_due)",
+      "orderHistory": "PASS",
+      "security": "PASS",
+      "overall": "PASS",
+      "orderNumber": "#NT-1045"
     },
     {
       "id": "CUST-22",
@@ -380,13 +380,30 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1056"
+      "orderNumber": "#NT-1047"
     },
     {
       "id": "CUST-23",
       "email": "qa.cust-23@example.test",
       "city": "Sahiwal, Punjab",
       "scenario": "price_tamper_rejected",
+      "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
+      "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
+      "accountAccess": "PASS (Rate-Limit 429 + Zero TOTP + Isolated)",
+      "shopping": "PASS",
+      "cart": "PASS",
+      "checkout": "PASS",
+      "payment": "PASS (COD payment_due)",
+      "orderHistory": "PASS",
+      "security": "PASS",
+      "overall": "PASS",
+      "orderNumber": "#NT-1051"
+    },
+    {
+      "id": "CUST-24",
+      "email": "qa.cust-24@example.test",
+      "city": "Larkana, Sindh",
+      "scenario": "standard_cod",
       "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
       "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
       "accountAccess": "PASS (Zero TOTP + CSRF + Isolated)",
@@ -397,12 +414,12 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1050"
+      "orderNumber": "#NT-1052"
     },
     {
-      "id": "CUST-24",
-      "email": "qa.cust-24@example.test",
-      "city": "Larkana, Sindh",
+      "id": "CUST-25",
+      "email": "qa.cust-25@example.test",
+      "city": "Islamabad, Islamabad Capital Territory",
       "scenario": "standard_cod",
       "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
       "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
@@ -414,24 +431,7 @@
       "orderHistory": "PASS",
       "security": "PASS",
       "overall": "PASS",
-      "orderNumber": "#NT-1046"
-    },
-    {
-      "id": "CUST-25",
-      "email": "qa.cust-25@example.test",
-      "city": "Islamabad, Islamabad Capital Territory",
-      "scenario": "standard_cod",
-      "registration": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
-      "login": "BLOCKED (Requires SHOPIFY_STORE_DOMAIN + SHOPIFY_SHOP_ID + SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID)",
-      "accountAccess": "PASS (Zero TOTP + CSRF + Isolated)",
-      "shopping": "PASS",
-      "cart": "PASS",
-      "checkout": "PASS",
-      "payment": "PASS (COD payment_due)",
-      "orderHistory": "PASS",
-      "security": "PASS",
-      "overall": "PASS",
-      "orderNumber": "#NT-1048"
+      "orderNumber": "#NT-1060"
     }
   ]
 }

@@ -1,4 +1,5 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execSync } = require('child_process');
 const archiver = require('archiver');
@@ -7,9 +8,36 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const THEME_DIR = path.join(ROOT, 'theme');
 const CATALOG_PATH = path.join(ROOT, 'store-data', 'catalog.json');
 const ASSET_MANIFEST_PATH = path.join(ROOT, 'assets', 'asset-manifest.json');
-const EXPORT_DIR = path.join(ROOT, 'shopify-export');
+const DEFAULT_EXPORT_DIR = path.join(ROOT, 'shopify-export');
+const IS_SERVERLESS = Boolean(
+  process.env.VERCEL ||
+  process.env.NETLIFY ||
+  process.env.AWS_LAMBDA_FUNCTION_NAME ||
+  process.env.FUNCTIONS_WORKER_RUNTIME
+);
 
-function ensureDirs() {
+let EXPORT_DIR = DEFAULT_EXPORT_DIR;
+
+function canWriteDir(dirPath) {
+  try {
+    fs.mkdirSync(dirPath, { recursive: true });
+    const probe = path.join(dirPath, `.nt-probe-${process.pid}`);
+    fs.writeFileSync(probe, 'ok');
+    fs.unlinkSync(probe);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function ensureDirs(customOutDir) {
+  if (customOutDir) {
+    EXPORT_DIR = customOutDir;
+  } else if (IS_SERVERLESS || !canWriteDir(DEFAULT_EXPORT_DIR)) {
+    EXPORT_DIR = path.join(os.tmpdir(), 'needle-touch-data', 'shopify-export');
+  } else {
+    EXPORT_DIR = DEFAULT_EXPORT_DIR;
+  }
   for (const sub of ['theme', 'store-data', 'assets', 'documentation']) {
     fs.mkdirSync(path.join(EXPORT_DIR, sub), { recursive: true });
   }
@@ -110,21 +138,31 @@ function validateThemeStructure() {
     }
   }
 
-  // Run official Shopify CLI Theme Check
-  let themeCheck = { ran: false, exitCode: 0, output: '' };
-  try {
-    const out = execSync('npx --yes @shopify/cli@latest theme check --path theme --output text', {
-      cwd: ROOT,
-      encoding: 'utf8',
-      stdio: ['pipe', 'pipe', 'pipe']
-    });
-    themeCheck = { ran: true, exitCode: 0, output: out.trim() };
-  } catch (err) {
+  // Run official Shopify CLI Theme Check locally (skip gracefully inside read-only serverless functions)
+  let themeCheck = { ran: false, skipped: false, exitCode: 0, output: '' };
+  if (IS_SERVERLESS) {
     themeCheck = {
-      ran: true,
-      exitCode: err.status || 1,
-      output: ((err.stdout || '') + '\n' + (err.stderr || '')).trim()
+      ran: false,
+      skipped: true,
+      exitCode: 0,
+      output: 'Skipped @shopify/cli theme check in serverless runtime; structural theme validation completed.'
     };
+  } else {
+    try {
+      const out = execSync('npx --yes @shopify/cli@latest theme check --path theme --output text', {
+        cwd: ROOT,
+        encoding: 'utf8',
+        stdio: ['pipe', 'pipe', 'pipe']
+      });
+      themeCheck = { ran: true, skipped: false, exitCode: 0, output: out.trim() };
+    } catch (err) {
+      themeCheck = {
+        ran: true,
+        skipped: false,
+        exitCode: err.status || 1,
+        output: ((err.stdout || '') + '\n' + (err.stderr || '')).trim()
+      };
+    }
   }
 
   return {
@@ -358,8 +396,8 @@ ${validation.themeCheck.output || 'Completed'}
   fs.writeFileSync(path.join(EXPORT_DIR, 'documentation', 'EXPORT-REPORT.md'), reportDoc, 'utf8');
 }
 
-async function runExport() {
-  ensureDirs();
+async function runExport(opts = {}) {
+  ensureDirs(opts.outDir);
   const validation = validateThemeStructure();
   if (!validation.passed) {
     return { ok: false, validation };

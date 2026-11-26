@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "description": "NEEDLE TOUCH — Independent Premium Pakistani Fashion Shopify Online Store 2.0 Theme, Local Liquid Preview, and Shopify Exporter",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
+    "start": "node tools/preview-server/server.js",
     "preview": "node tools/preview-server/server.js",
     "export:shopify": "node tools/exporter/export-shopify.js",
     "theme:check": "npx @shopify/cli@latest theme check --path theme"

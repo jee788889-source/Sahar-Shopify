@@ -1,0 +1,9 @@
+.git
+.env
+node_modules
+store-data/*.db*
+store-data/backups
+assets/_staging
+assets/uploads
+assets/logo/_verify_*.png
+*.log

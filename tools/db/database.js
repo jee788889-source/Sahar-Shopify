@@ -1,10 +1,49 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const { DatabaseSync } = require('node:sqlite');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const DB_PATH = path.join(ROOT, 'store-data', 'needle-touch.db');
+const IS_SERVERLESS = Boolean(
+  process.env.VERCEL ||
+  process.env.NETLIFY ||
+  process.env.AWS_LAMBDA_FUNCTION_NAME ||
+  process.env.FUNCTIONS_WORKER_RUNTIME
+);
+
+function isWritableDir(dirPath) {
+  try {
+    fs.mkdirSync(dirPath, { recursive: true });
+    const probe = path.join(dirPath, `.nt-write-probe-${process.pid}-${Date.now()}`);
+    fs.writeFileSync(probe, 'ok');
+    fs.unlinkSync(probe);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const DEFAULT_DATA_DIR = path.join(ROOT, 'store-data');
+const TMP_DATA_DIR = path.join(os.tmpdir(), 'needle-touch-data');
+const CUSTOM_DB_PATH = process.env.DATABASE_PATH ? path.resolve(process.env.DATABASE_PATH) : null;
+
+let RUNTIME_DATA_DIR = DEFAULT_DATA_DIR;
+let DB_PATH = path.join(DEFAULT_DATA_DIR, 'needle-touch.db');
+
+if (CUSTOM_DB_PATH && isWritableDir(path.dirname(CUSTOM_DB_PATH))) {
+  RUNTIME_DATA_DIR = path.dirname(CUSTOM_DB_PATH);
+  DB_PATH = CUSTOM_DB_PATH;
+} else if (!IS_SERVERLESS && isWritableDir(DEFAULT_DATA_DIR)) {
+  RUNTIME_DATA_DIR = DEFAULT_DATA_DIR;
+  DB_PATH = path.join(DEFAULT_DATA_DIR, 'needle-touch.db');
+} else {
+  RUNTIME_DATA_DIR = TMP_DATA_DIR;
+  fs.mkdirSync(RUNTIME_DATA_DIR, { recursive: true });
+  DB_PATH = path.join(TMP_DATA_DIR, 'needle-touch.db');
+}
+
+const IS_EPHEMERAL_STORAGE = RUNTIME_DATA_DIR === TMP_DATA_DIR && !CUSTOM_DB_PATH;
 const CATALOG_PATH = path.join(ROOT, 'store-data', 'catalog.json');
 const NAV_PATH = path.join(ROOT, 'store-data', 'navigation.json');
 const INDEX_TPL_PATH = path.join(ROOT, 'theme', 'templates', 'index.json');
@@ -391,6 +430,12 @@ function getDb() {
       ip_address TEXT DEFAULT '',
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS cart_sessions (
+      sid TEXT PRIMARY KEY,
+      cart_json TEXT NOT NULL,
+      updated_at INTEGER NOT NULL
+    );
   `);
 
   // Safe migrations for existing databases
@@ -721,6 +766,10 @@ function recordSecurityAlert(db, severity, category, message, actorEmail = '', i
 
 module.exports = {
   DB_PATH,
+  RUNTIME_DATA_DIR,
+  IS_SERVERLESS,
+  IS_EPHEMERAL_STORAGE,
+  isWritableDir,
   getDb,
   hashPassword,
   verifyPassword,
