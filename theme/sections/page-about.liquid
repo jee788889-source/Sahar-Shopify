@@ -1,0 +1,22 @@
+<div class="z-page-banner">
+  <h1>{{ section.settings.heading }}</h1>
+</div>
+<section class="z-container">
+  <div class="z-prose">
+    <p>{{ section.settings.intro }}</p>
+    <h2>{{ section.settings.section_heading }}</h2>
+    <p>{{ section.settings.section_body }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Page",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "About Needle Touch" },
+    { "type": "textarea", "id": "intro", "label": "Opening Paragraph", "default": "Needle Touch is an independent Lahore-based fashion and textile house dedicated to crafted Pakistani silhouettes—bridging hand-loomed winter weaves, intricate chikankari, and understated occasion wear." },
+    { "type": "text", "id": "section_heading", "label": "Story Subheading", "default": "Crafted at the Loom" },
+    { "type": "textarea", "id": "section_body", "label": "Story Body", "default": "Every collection begins with tactile natural fibers: winter khaddar from artisanal weavers, combed cotton lawn, fluid matte crepe, and luminous silk organza. Our studio designs for effortless daily wear and heirloom celebrations alike." }
+  ]
+}
+{% endschema %}

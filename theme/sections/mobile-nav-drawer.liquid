@@ -1,0 +1,58 @@
+{%- assign main_menu = linklists[section.settings.menu] | default: linklists['main-menu'] -%}
+
+<aside class="z-drawer z-drawer--left" id="z-mobile-nav-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+  <div class="z-drawer__head">
+    <h2 class="z-drawer__title">Menu</h2>
+    <button type="button" class="z-drawer__close" data-close-drawers aria-label="{{ 'general.accessibility.close' | t }}">
+      {%- render 'icons', icon: 'close' -%}
+    </button>
+  </div>
+  <div class="z-drawer__body">
+    {%- for link in main_menu.links -%}
+      {%- assign lower_title = link.title | downcase -%}
+      <div class="z-mnav-item" {% if link.links.size > 0 %}data-mnav-accordion{% endif %}>
+        <div class="z-mnav-row">
+          <a href="{{ link.url }}" {% if lower_title contains 'sale' %}style="color: var(--z-sale-badge);"{% endif %}>{{ link.title }}</a>
+          {%- if link.links.size > 0 -%}
+            <button type="button" data-mnav-toggle aria-label="Expand {{ link.title | escape }}">+</button>
+          {%- endif -%}
+        </div>
+        {%- if link.links.size > 0 -%}
+          <div class="z-mnav-sub">
+            {%- for child in link.links -%}
+              <a href="{{ child.url }}" style="font-weight: 500; color: var(--z-ink-dark);">{{ child.title }}</a>
+              {%- for grand in child.links -%}
+                <a href="{{ grand.url }}" style="padding-left: 10px;">{{ grand.title }}</a>
+              {%- endfor -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+
+    <div style="margin-top: 24px; display: grid; gap: 10px; font-size: 13.5px;">
+      <a href="{{ routes.account_login_url | default: '/account/login' }}">Login / Register</a>
+      <a href="/pages/wishlist">Wishlist</a>
+      <a href="/pages/contact-us">Contact Us</a>
+      <a href="/pages/track-order">Track Order</a>
+      <div style="color: var(--z-ink-body); padding-top: 8px;">
+        <div>WhatsApp: +{{ settings.whatsapp_number | default: '923000004120' }}</div>
+        <div>{{ settings.support_email | default: 'concierge@needletouch.pk' }}</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Mobile Nav Drawer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Mobile Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

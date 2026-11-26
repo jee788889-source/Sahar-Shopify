@@ -1,0 +1,52 @@
+<div class="z-page-banner">
+  <h1>{{ 'customer.login.title' | t }}</h1>
+</div>
+<section class="z-container">
+  <div class="z-form-card">
+    {%- if login_error != blank -%}
+      <div style="background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;padding:10px 12px;font-size:13px;margin-bottom:16px;">
+        {{ login_error | escape }}
+      </div>
+    {%- endif -%}
+    {%- if recovery_notice != blank -%}
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:10px 12px;font-size:13px;margin-bottom:16px;">
+        {{ recovery_notice | escape }}
+      </div>
+    {%- endif -%}
+
+    <div style="margin-bottom:14px;">
+      <strong style="display:block;font-size:15px;margin-bottom:4px;">Shopify New Customer Accounts (Email Verification)</strong>
+      <p style="font-size:13px;color:var(--z-ink-body);line-height:1.55;margin:0;">
+        Sign in or create your account using your email address and Shopify&rsquo;s 6-digit email verification code &mdash; no separate password or Authenticator app required.
+      </p>
+    </div>
+
+    {%- unless new_customer_accounts_connected -%}
+      <div style="background:#fef9e8;border:1px solid #e7d9b0;color:#5c4813;padding:12px;font-size:12.5px;margin-bottom:16px;line-height:1.55;">
+        <strong>BLOCKED &mdash; Shopify Customer Accounts Not Yet Configured:</strong> Set <code>SHOPIFY_STORE_DOMAIN</code>, <code>SHOPIFY_SHOP_ID</code>, and <code>SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID</code> on the server and whitelist callback URI <code>/account/callback</code> inside Shopify Admin &rarr; Settings &rarr; Customer accounts.
+      </div>
+    {%- endunless -%}
+
+    <div id="z-login-pane">
+      <form method="post" action="/account/authorize">
+        <input type="hidden" name="csrf_token" value="{{ cust_csrf | escape }}">
+        <div class="z-field">
+          <label for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+          <input type="email" name="email" id="CustomerEmail" autocomplete="email" required placeholder="customer@example.com">
+        </div>
+        <button type="submit" class="z-btn z-btn--primary z-btn--full">Continue with Email Verification Code</button>
+      </form>
+      <div style="margin-top: 18px; display: flex; justify-content: space-between; font-size: 13px; gap: 10px; flex-wrap: wrap;">
+        <a href="{{ routes.account_register_url | default: '/account/register' }}" style="text-decoration: underline;">New customer? Create account with email</a>
+        <a href="/pages/track-order" style="text-decoration: underline;">Track Order</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Login",
+  "settings": []
+}
+{% endschema %}

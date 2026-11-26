@@ -1,0 +1,18 @@
+<section class="z-container" style="text-align: center; padding: 90px 16px 110px;">
+  <div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--z-accent-sand); margin-bottom: 10px;">404 Error</div>
+  <h1 style="font-size: 42px; margin-bottom: 14px;">Page Not Found</h1>
+  <p style="max-width: 480px; margin: 0 auto 28px;">
+    The page or collection you requested is no longer available. Explore our current seasonal edits below.
+  </p>
+  <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+    <a href="/collections/new-arrivals" class="z-btn z-btn--primary">Shop New Arrivals</a>
+    <a href="{{ routes.root_url | default: '/' }}" class="z-btn z-btn--outline">Return Home</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "settings": []
+}
+{% endschema %}

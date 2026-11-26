@@ -1,0 +1,31 @@
+<section class="z-reveal">
+  {%- assign fallback = section.settings.fallback_asset | default: 'banner-separates.webp' -%}
+  <a class="z-banner-tile z-banner-tile--full" href="{{ section.settings.link | default: '/collections/matching-separates' }}">
+    {%- if section.settings.image != blank -%}
+      <img src="{{ section.settings.image | image_url: width: 1920 }}" alt="{{ section.settings.title | escape }}" width="1600" height="900" loading="lazy">
+    {%- else -%}
+      <img src="{{ fallback | asset_url }}" alt="{{ section.settings.title | escape }}" width="1600" height="900" loading="lazy">
+    {%- endif -%}
+    <div class="z-banner-tile__scrim"></div>
+    <div class="z-banner-tile__content">
+      <h2 class="z-banner-tile__title">{{ section.settings.title }}</h2>
+      <span class="z-btn z-btn--pill">{{ section.settings.cta_label | default: 'SHOP NOW' }}</span>
+    </div>
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Full Banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Banner Image" },
+    { "type": "text", "id": "fallback_asset", "label": "Bundled Asset Filename", "default": "banner-separates.webp" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "MATCHING SEPARATES" },
+    { "type": "text", "id": "cta_label", "label": "CTA Label", "default": "SHOP NOW" },
+    { "type": "url", "id": "link", "label": "Link", "default": "/collections/matching-separates" }
+  ],
+  "presets": [
+    { "name": "Editorial Full Banner" }
+  ]
+}
+{% endschema %}

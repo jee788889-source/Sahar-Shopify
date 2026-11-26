@@ -1,0 +1,304 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant | default: product.variants.first
+  assign compare_at = current_variant.compare_at_price | default: product.compare_at_price | default: 0
+  assign current_price = current_variant.price | default: product.price | default: 0
+  assign discount_pct = 0
+  if compare_at > current_price and compare_at > 0
+    assign diff = compare_at | minus: current_price
+    assign discount_pct = diff | times: 100 | divided_by: compare_at | round
+  endif
+  assign is_gift = false
+  if product.gift_card? or product.type == 'Gift Card'
+    assign is_gift = true
+  endif
+  assign show_size_chart = false
+  if product.metafields.needle_touch.size_chart_code != blank
+    assign show_size_chart = true
+  endif
+-%}
+
+<section class="z-container" data-pdp-root data-product-handle="{{ product.handle }}">
+  {%- render 'breadcrumbs', current_title: product.title -%}
+
+  <div class="z-pdp">
+    <!-- Left Column: Vertical Thumbnails + Main 2:3 Stage -->
+    <div class="z-pdp-gallery" data-pdp-gallery>
+      <div class="z-pdp-thumbs">
+        {%- for media in product.images -%}
+          <button
+            type="button"
+            class="z-pdp-thumb{% if forloop.first %} is-active{% endif %}"
+            data-pdp-thumb="{{ forloop.index0 }}"
+            aria-label="View image {{ forloop.index }}"
+          >
+            <img src="{{ media | image_url: width: 200 }}" alt="{{ product.title | escape }} thumbnail {{ forloop.index }}" width="160" height="240" loading="lazy">
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <div class="z-pdp-stage">
+        {%- assign hero_media = product.featured_image | default: product.images.first -%}
+        <img
+          id="z-pdp-main-img"
+          class="z-pdp-stage__img"
+          src="{{ hero_media | image_url: width: 1200 }}"
+          alt="{{ product.title | escape }}"
+          width="800"
+          height="1200"
+        >
+        {%- if product.images.size > 1 -%}
+          <button type="button" class="z-pdp-stage__arrow z-pdp-stage__arrow--prev" data-pdp-slide="-1" aria-label="Previous image">
+            {%- render 'icons', icon: 'chevron-left' -%}
+          </button>
+          <button type="button" class="z-pdp-stage__arrow z-pdp-stage__arrow--next" data-pdp-slide="1" aria-label="Next image">
+            {%- render 'icons', icon: 'chevron-right' -%}
+          </button>
+        {%- endif -%}
+        <button type="button" class="z-pdp-stage__zoom" id="z-pdp-lightbox-trigger" aria-label="Enlarge image">
+          {%- render 'icons', icon: 'expand' -%}
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Column: Product Buy Box -->
+    <div class="z-pdp-info">
+      <h1 class="z-pdp-info__title">{{ product.title }}</h1>
+
+      {%- if current_variant.sku != blank -%}
+        <div class="z-pdp-info__sku">SKU: <span id="z-pdp-sku">{{ current_variant.sku }}</span></div>
+      {%- endif -%}
+
+      <div class="z-pdp-info__price" id="z-pdp-price">
+        {%- if compare_at > current_price -%}
+          <span class="z-price--compare">{{ compare_at | money_without_trailing_zeros }}</span>
+          <span class="z-price--sale">{{ current_price | money_without_trailing_zeros }}</span>
+          <span class="z-badge z-badge--sale">{{ discount_pct }}% Off</span>
+        {%- else -%}
+          <span>{{ current_price | money_without_trailing_zeros }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- if product.metafields.needle_touch.fabric_breakdown != blank -%}
+        <div class="z-pdp-info__fabrics">
+          {%- for fb in product.metafields.needle_touch.fabric_breakdown -%}
+            <div><strong>{{ fb.part }}:</strong> {{ fb.material }}</div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if product.metafields.needle_touch.color != blank -%}
+        <div class="z-option-group">
+          <div class="z-option-group__head">
+            <span class="z-option-group__label">Color: {{ product.metafields.needle_touch.color }}</span>
+          </div>
+          <span class="z-color-swatch" title="{{ product.metafields.needle_touch.color | escape }}">
+            <span style="background-color: {{ product.metafields.needle_touch.color_hex | default: '#222222' }};"></span>
+          </span>
+        </div>
+      {%- endif -%}
+
+      <form action="{{ routes.cart_add_url }}" method="post" id="z-pdp-form">
+        <input type="hidden" name="id" id="z-pdp-variant-id" value="{{ current_variant.id }}">
+
+        <div class="z-option-group">
+          <div class="z-option-group__head">
+            <span class="z-option-group__label">
+              {%- if is_gift -%}Denomination{%- else -%}Size{%- endif -%}:
+              <span id="z-pdp-selected-size">{{ current_variant.option1 | default: current_variant.title }}</span>
+            </span>
+            {%- if show_size_chart -%}
+              <button type="button" class="z-size-chart-btn" data-open-modal="z-size-chart-modal">
+                {%- render 'icons', icon: 'ruler' -%}
+                <span>{{ 'products.product.size_chart' | t }}</span>
+              </button>
+            {%- endif -%}
+          </div>
+
+          <div class="z-size-pills" id="z-pdp-size-pills">
+            {%- for variant in product.variants -%}
+              <button
+                type="button"
+                class="z-size-pill{% if variant.id == current_variant.id %} is-selected{% endif %}"
+                data-variant-id="{{ variant.id }}"
+                data-variant-sku="{{ variant.sku }}"
+                data-variant-price="{{ variant.price | money_without_trailing_zeros }}"
+                data-variant-price-raw="{{ variant.price | default: 0 }}"
+                data-variant-compare="{{ variant.compare_at_price | money_without_trailing_zeros }}"
+                data-variant-compare-raw="{{ variant.compare_at_price | default: 0 }}"
+                data-variant-image="{{ variant.image_url | default: variant.featured_image }}"
+                data-variant-available="{{ variant.available }}"
+                data-option-label="{{ variant.option1 | default: variant.title | escape }}"
+                {% unless variant.available %}disabled{% endunless %}
+              >
+                {{ variant.option1 | default: variant.title }}
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        {%- if is_gift -%}
+          <div class="z-gift-fields">
+            <strong style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;">Send as a Gift (Optional)</strong>
+            <input type="text" name="properties[Recipient Name]" placeholder="Recipient Full Name">
+            <input type="email" name="properties[Recipient Email]" placeholder="Recipient Email Address">
+            <textarea name="properties[Gift Message]" rows="2" placeholder="Personal message for the recipient"></textarea>
+          </div>
+        {%- endif -%}
+
+        <div class="z-pdp-actions">
+          <div class="z-qty-box">
+            <button type="button" data-pdp-qty="-1" aria-label="Decrease quantity">&minus;</button>
+            <input type="number" name="quantity" id="z-pdp-qty" value="1" min="1" aria-label="{{ 'products.product.quantity' | t }}">
+            <button type="button" data-pdp-qty="1" aria-label="Increase quantity">+</button>
+          </div>
+
+          <button
+            type="submit"
+            class="z-btn z-btn--primary"
+            id="z-pdp-atc-btn"
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            {%- if current_variant.available -%}
+              {{ 'products.product.add_to_cart' | t }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </button>
+
+          <button type="button" class="z-wishlist-square" data-wishlist-toggle="{{ product.handle }}" aria-label="{{ 'products.product.wishlist_add' | t }}">
+            {%- render 'icons', icon: 'heart' -%}
+          </button>
+        </div>
+      </form>
+
+      <a
+        class="z-whatsapp-order"
+        href="https://wa.me/{{ settings.whatsapp_number | default: '923000004120' }}?text={{ 'Hello Needle Touch, I would like to order ' | append: product.title | url_encode }}"
+        target="_blank"
+        rel="noopener"
+      >
+        {%- render 'icons', icon: 'whatsapp' -%}
+        <span>{{ 'products.product.order_whatsapp' | t }}</span>
+      </a>
+
+      <div class="z-pdp-delivery">
+        <div class="z-pdp-delivery__status">{{ 'products.product.immediate_delivery' | t }}</div>
+        <div class="z-pdp-delivery__line">Local (Pakistan): 2&ndash;5 working days</div>
+        <div class="z-pdp-delivery__line">International: 5&ndash;7 working days</div>
+      </div>
+
+      <div class="z-trust-grid">
+        <div class="z-trust-item">
+          <img src="{{ 'icon-delivery.svg' | asset_url }}" alt="" width="22" height="22">
+          <span>{{ settings.shipping_rate_label | default: 'Rs. 150 delivery (free if paid online)' }}</span>
+        </div>
+        <div class="z-trust-item">
+          <img src="{{ 'icon-cod.svg' | asset_url }}" alt="" width="22" height="22">
+          <span>Cash on delivery (under Rs. 30,000)</span>
+        </div>
+        <div class="z-trust-item">
+          <img src="{{ 'icon-delivery.svg' | asset_url }}" alt="" width="22" height="22">
+          <span>Delivered in 2&ndash;5 working days</span>
+        </div>
+        <div class="z-trust-item">
+          <img src="{{ 'icon-exchange.svg' | asset_url }}" alt="" width="22" height="22">
+          <span>7-day exchange policy</span>
+        </div>
+      </div>
+
+      <div class="z-accordions" data-accordion-group>
+        <div class="z-accordion__item is-open">
+          <button type="button" class="z-accordion__trigger" data-accordion-btn>
+            <span>Description</span>
+            <span>&minus;</span>
+          </button>
+          <div class="z-accordion__panel">
+            <div class="z-accordion__inner">
+              <div class="z-accordion__content">
+                {{ product.description | newline_to_br }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="z-accordion__item">
+          <button type="button" class="z-accordion__trigger" data-accordion-btn>
+            <span>Disclaimer</span>
+            <span>+</span>
+          </button>
+          <div class="z-accordion__panel">
+            <div class="z-accordion__inner">
+              <div class="z-accordion__content">
+                <ul style="list-style: disc; padding-left: 18px; display: grid; gap: 6px;">
+                  <li>For unstitched outfits, buttons, tassels, and lace trims shown on models are for styling reference unless listed in the piece breakdown.</li>
+                  <li>Product color may vary slightly due to photographic lighting sources or your device screen calibration.</li>
+                  <li>Dry clean recommended for embroidered organza, raw silk, and velvet ensembles.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="z-accordion__item">
+          <button type="button" class="z-accordion__trigger" data-accordion-btn>
+            <span>Additional Information</span>
+            <span>+</span>
+          </button>
+          <div class="z-accordion__panel">
+            <div class="z-accordion__inner">
+              <div class="z-accordion__content">
+                <table class="z-info-table">
+                  <tr>
+                    <th>Color</th>
+                    <td>{{ product.metafields.needle_touch.color | default: 'As Pictured' }}</td>
+                  </tr>
+                  <tr>
+                    <th>Fabric</th>
+                    <td>{{ product.metafields.needle_touch.fabric | default: product.type }}</td>
+                  </tr>
+                  <tr>
+                    <th>Available Options</th>
+                    <td>{%- for v in product.variants -%}{{ v.option1 | default: v.title }}{% unless forloop.last %}, {% endunless %}{%- endfor -%}</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Image Lightbox Modal -->
+<div class="z-modal z-lightbox" id="z-lightbox-modal" role="dialog" aria-modal="true" aria-label="Enlarged product image" aria-hidden="true">
+  <button type="button" class="z-modal__close" data-close-modal="z-lightbox-modal" aria-label="Close lightbox">
+    {%- render 'icons', icon: 'close' -%}
+  </button>
+  <img id="z-lightbox-img" class="z-lightbox__img" src="{{ hero_media | image_url: width: 1200 }}" alt="{{ product.title | escape }}" width="800" height="1200">
+</div>
+
+<!-- Sticky Bottom ATC Bar -->
+<div class="z-sticky-atc" id="z-sticky-atc">
+  <div class="z-sticky-atc__prod">
+    <img src="{{ hero_media | image_url: width: 120 }}" alt="{{ product.title | escape }}" width="40" height="54">
+    <div>
+      <div style="font-size: 13.5px; font-weight: 600; color: var(--z-ink-dark);">{{ product.title }}</div>
+      <div style="font-size: 12.5px; color: var(--z-ink-price);" id="z-sticky-price">{{ current_price | money_without_trailing_zeros }}</div>
+    </div>
+  </div>
+  <button type="button" class="z-btn z-btn--primary" id="z-sticky-atc-btn" {% unless current_variant.available %}disabled{% endunless %}>
+    {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+  </button>
+</div>
+
+<script type="application/json" id="z-pdp-images-json">
+  [{%- for img in product.images -%}{{ img | image_url: width: 1200 | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+</script>
+
+{% schema %}
+{
+  "name": "Product Information",
+  "settings": []
+}
+{% endschema %}

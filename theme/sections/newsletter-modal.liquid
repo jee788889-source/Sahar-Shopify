@@ -1,0 +1,35 @@
+{%- if settings.show_newsletter_modal -%}
+<div class="z-modal" id="z-newsletter-modal" role="dialog" aria-modal="true" aria-labelledby="z-nl-title" aria-hidden="true">
+  <div class="z-modal__dialog" style="width: min(740px, 100%);">
+    <button type="button" class="z-modal__close" data-close-modal="z-newsletter-modal" aria-label="{{ 'general.accessibility.close' | t }}">
+      {%- render 'icons', icon: 'close' -%}
+    </button>
+    <div class="z-nl-grid">
+      <div class="z-nl-media">
+        <img src="{{ 'banner-essentials.webp' | asset_url }}" alt="Needle Touch Seasonal Preview" width="450" height="560" loading="lazy">
+      </div>
+      <div class="z-nl-body">
+        <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--z-accent-sand); margin-bottom: 6px;">Needle Touch Private List</span>
+        <h2 id="z-nl-title" style="font-size: 28px; margin-bottom: 10px;">Be the first one to know!</h2>
+        <p style="font-size: 13.5px; color: var(--z-ink-body); margin-bottom: 20px;">
+          Receive early access to seasonal Khaddar drops, Wedding Edit releases, and private archive previews.
+        </p>
+        <form data-newsletter-form>
+          <div class="z-field">
+            <input type="email" name="contact[email]" placeholder="Enter your email address" required>
+          </div>
+          <button type="submit" class="z-btn z-btn--primary z-btn--full">SUBSCRIBE</button>
+        </form>
+        <div class="z-newsletter-msg" style="margin-top: 10px; font-size: 12.5px; color: var(--z-success); display: none;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Newsletter Modal",
+  "settings": []
+}
+{% endschema %}

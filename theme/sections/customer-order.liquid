@@ -1,0 +1,27 @@
+<div class="z-page-banner">
+  <h1>Order {{ order.name | default: '#NT-1001' }}</h1>
+</div>
+<section class="z-container" style="padding-bottom: 72px;">
+  <p><a href="{{ routes.account_url | default: '/account' }}" style="text-decoration: underline;">&larr; Return to Account</a></p>
+  <table class="z-cart-table">
+    <thead><tr><th>Item</th><th>SKU</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+    <tbody>
+      {%- for line_item in order.line_items -%}
+        <tr>
+          <td>{{ line_item.title }}</td>
+          <td>{{ line_item.sku }}</td>
+          <td>{{ line_item.final_price | money_without_trailing_zeros }}</td>
+          <td>{{ line_item.quantity }}</td>
+          <td>{{ line_item.final_line_price | money_without_trailing_zeros }}</td>
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Order",
+  "settings": []
+}
+{% endschema %}

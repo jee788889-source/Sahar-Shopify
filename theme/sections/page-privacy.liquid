@@ -1,0 +1,79 @@
+<div class="z-page-banner">
+  <h1>{{ page.title | default: 'Privacy Policy' }}</h1>
+  {%- if page.effective_date != blank or page.last_updated != blank -%}
+    <p style="margin: 8px 0 0; font-size: 13px; color: var(--z-ink-body);">
+      {%- if page.effective_date != blank -%}Effective: {{ page.effective_date }}{%- endif -%}
+      {%- if page.effective_date != blank and page.last_updated != blank -%} &bull; {%- endif -%}
+      {%- if page.last_updated != blank -%}Last Updated: {{ page.last_updated }}{%- endif -%}
+    </p>
+  {%- endif -%}
+</div>
+
+<section class="z-container" style="padding-bottom: 72px;">
+  <div class="z-privacy-layout">
+    {%- if page.sections != blank and page.sections.size > 0 -%}
+      <aside class="z-privacy-toc" aria-label="Privacy Policy Contents">
+        <strong style="display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; color: var(--z-ink-primary);">Contents</strong>
+        <ul style="display: grid; gap: 8px; font-size: 13.5px;">
+          {%- for sec in page.sections -%}
+            <li><a href="#{{ sec.id | default: forloop.index }}">{{ sec.heading }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </aside>
+
+      <article class="z-prose" style="margin: 0;">
+        {%- if page.intro != blank -%}
+          <p style="font-size: 16px; color: var(--z-ink-primary); margin-bottom: 24px;">{{ page.intro }}</p>
+        {%- endif -%}
+        {%- for sec in page.sections -%}
+          <section id="{{ sec.id | default: forloop.index }}" style="padding-top: 10px; margin-bottom: 26px; border-top: 1px solid #efefef;">
+            <h2 style="font-size: 22px; margin-bottom: 10px;">{{ sec.heading }}</h2>
+            <div>{{ sec.body }}</div>
+          </section>
+        {%- endfor -%}
+      </article>
+    {%- else -%}
+      <article class="z-prose" style="grid-column: 1 / -1;">
+        {{ page.content }}
+      </article>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .z-privacy-layout {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .z-privacy-toc {
+    position: sticky;
+    top: 96px;
+    padding: 18px;
+    background: var(--z-surface-soft);
+    border: 1px solid var(--z-border);
+  }
+  .z-privacy-toc a:hover {
+    color: var(--z-ink-primary);
+    text-decoration: underline;
+  }
+  @media (max-width: 860px) {
+    .z-privacy-layout {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .z-privacy-toc {
+      position: static;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Privacy Policy",
+  "settings": []
+}
+{% endschema %}

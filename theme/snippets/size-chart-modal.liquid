@@ -1,0 +1,47 @@
+<div class="z-modal" id="z-size-chart-modal" role="dialog" aria-modal="true" aria-labelledby="z-size-chart-title" aria-hidden="true">
+  <div class="z-modal__dialog" style="width: min(720px, 100%); padding: 28px;">
+    <button type="button" class="z-modal__close" data-close-modal="z-size-chart-modal" aria-label="{{ 'general.accessibility.close' | t }}">
+      {%- render 'icons', icon: 'close' -%}
+    </button>
+    <h2 id="z-size-chart-title" style="font-size: 24px; margin-bottom: 6px;">Ready-to-Wear Size Guide</h2>
+    <p style="font-size: 13px; color: var(--z-ink-body); margin-bottom: 18px;">Garment measurements in inches. Allow +/- 0.5 inch tailoring tolerance.</p>
+
+    <h3 style="font-size: 16px; font-weight: 600; font-family: var(--z-font-body); margin-bottom: 8px;">Shirt Measurements (Inches)</h3>
+    <table class="z-info-table" style="margin-bottom: 20px;">
+      <thead>
+        <tr>
+          <th>Measurement</th>
+          <th>XS</th>
+          <th>S</th>
+          <th>M</th>
+          <th>L</th>
+          <th>XL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Chest</td><td>18.5</td><td>19.5</td><td>21.0</td><td>22.5</td><td>24.0</td></tr>
+        <tr><td>Shoulder</td><td>14.0</td><td>14.5</td><td>15.0</td><td>15.75</td><td>16.5</td></tr>
+        <tr><td>Sleeve Length</td><td>21.0</td><td>21.5</td><td>22.0</td><td>22.5</td><td>23.0</td></tr>
+        <tr><td>Shirt Length</td><td>37.0</td><td>37.5</td><td>38.5</td><td>39.5</td><td>40.5</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size: 16px; font-weight: 600; font-family: var(--z-font-body); margin-bottom: 8px;">Trouser / Culottes Measurements (Inches)</h3>
+    <table class="z-info-table">
+      <thead>
+        <tr>
+          <th>Measurement</th>
+          <th>XS</th>
+          <th>S</th>
+          <th>M</th>
+          <th>L</th>
+          <th>XL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Waist (Relaxed)</td><td>13.0</td><td>14.0</td><td>15.0</td><td>16.5</td><td>18.0</td></tr>
+        <tr><td>Length</td><td>37.0</td><td>37.5</td><td>38.0</td><td>38.5</td><td>39.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

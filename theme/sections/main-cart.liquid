@@ -1,0 +1,152 @@
+<div class="z-page-banner">
+  <h1>{{ 'cart.general.page_title' | t }}</h1>
+</div>
+
+<section class="z-container" data-cart-page>
+  {%- if cart.item_count == 0 -%}
+    <div style="text-align: center; padding: 36px 0 72px;">
+      <p style="margin-bottom: 20px; font-size: 16px;">{{ 'cart.general.empty' | t }}</p>
+      <a href="/collections/all" class="z-btn z-btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" id="z-cart-page-form">
+      <table class="z-cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for item in cart.items -%}
+            <tr>
+              <td>
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.product_title | escape }}" width="66" height="99" style="object-fit: cover;">
+                  <div>
+                    <a href="{{ item.url }}" style="font-weight: 500; color: var(--z-ink-dark);">{{ item.product_title }}</a>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <div style="font-size: 12.5px; color: var(--z-ink-body); margin-top: 4px;">
+                        Option: <strong>{{ item.variant_title }}</strong>
+                        {%- if item.product.variants.size > 1 -%}
+                          <select data-cart-variant-line="{{ forloop.index }}" aria-label="Change option for {{ item.product_title | escape }}" style="margin-left: 6px; padding: 3px 6px; border: 1px solid var(--z-border); font-size: 12px;">
+                            {%- for v in item.product.variants -%}
+                              <option value="{{ v.id }}" {% if v.id == item.variant_id %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>
+                                {{ v.option1 | default: v.title }}{% unless v.available %} (Sold Out){% endunless %}
+                              </option>
+                            {%- endfor -%}
+                          </select>
+                        {%- endif -%}
+                      </div>
+                    {%- endunless -%}
+                  </div>
+                </div>
+              </td>
+              <td>{{ item.final_price | money_without_trailing_zeros }}</td>
+              <td>
+                <div class="z-qty-mini">
+                  <button type="button" data-cart-qty="{{ forloop.index }}" data-delta="-1" aria-label="Decrease">&minus;</button>
+                  <span>{{ item.quantity }}</span>
+                  <button type="button" data-cart-qty="{{ forloop.index }}" data-delta="1" aria-label="Increase">+</button>
+                </div>
+              </td>
+              <td style="font-weight: 500;">{{ item.final_line_price | money_without_trailing_zeros }}</td>
+              <td>
+                <button type="button" data-cart-remove="{{ forloop.index }}" aria-label="{{ 'cart.general.remove' | t }}">
+                  {%- render 'icons', icon: 'trash' -%}
+                </button>
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+
+      <div class="z-cart-summary-grid">
+        <div>
+          <div class="z-field">
+            <label for="CartNote">{{ 'cart.general.edit_note' | t }}</label>
+            <textarea id="CartNote" name="note" rows="3" placeholder="{{ 'cart.general.note_placeholder' | t }}">{{ cart.note }}</textarea>
+          </div>
+
+          <div class="z-field">
+            <label for="CartCoupon">{{ 'cart.general.coupon_label' | t }}</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="CartCoupon" name="discount" value="{{ cart.discount_code | escape }}" placeholder="Enter coupon code (e.g. NEEDLE10)" style="flex: 1;">
+              <button type="button" class="z-btn z-btn--outline" id="z-cart-apply-coupon">Apply</button>
+            </div>
+            <div id="z-cart-coupon-msg" style="font-size: 12.5px; margin-top: 6px;"></div>
+            <small style="color: var(--z-ink-body);">{{ 'cart.general.coupon_note' | t }}</small>
+          </div>
+
+          <div style="border: 1px solid var(--z-border); padding: 18px; margin-top: 18px;">
+            <strong style="display: block; margin-bottom: 12px; color: var(--z-ink-dark);">{{ 'cart.general.estimate_shipping' | t }}</strong>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="z-field">
+                <label for="EstCountry">Country</label>
+                <select id="EstCountry">
+                  <option value="Pakistan" selected>Pakistan</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="United States">United States</option>
+                </select>
+              </div>
+              <div class="z-field">
+                <label for="EstProvince">City / Province</label>
+                <input type="text" id="EstProvince" value="Lahore, Punjab">
+              </div>
+            </div>
+            <button type="button" class="z-btn z-btn--outline" id="z-estimate-shipping-btn">Estimate</button>
+            <div id="z-estimate-shipping-result" style="margin-top: 10px; font-size: 13px; color: var(--z-ink-dark);"></div>
+          </div>
+        </div>
+
+        <div style="background: var(--z-surface-soft); padding: 28px; align-self: start;">
+          <div class="z-cart-subtotal" style="font-size: 17px; padding-bottom: 10px;">
+            <span>{{ 'cart.general.subtotal' | t }}</span>
+            <span id="z-cart-page-sub">{{ cart.total_price | money_without_trailing_zeros }}</span>
+          </div>
+          <div class="z-cart-subtotal" id="z-cart-page-disc-row" style="font-size: 14px; color: #2f7a41; display: none; padding-bottom: 8px;">
+            <span>Discount</span>
+            <span id="z-cart-page-disc">-Rs. 0</span>
+          </div>
+          <div class="z-cart-subtotal" style="font-size: 20px; border-top: 1px solid var(--z-border); border-bottom: 1px solid var(--z-border); padding: 12px 0; margin-top: 4px;">
+            <span>Estimated Total</span>
+            <span id="z-cart-page-tot">{{ cart.total_price | money_without_trailing_zeros }}</span>
+          </div>
+          <p style="font-size: 13px; margin: 12px 0 18px;">Shipping &amp; taxes confirmed at checkout. Free shipping on prepaid orders in Pakistan.</p>
+
+          {%- if settings.enable_cart_terms -%}
+            <label class="z-terms-check">
+              <input type="checkbox" id="z-page-terms" checked>
+              <span>I agree with the <a href="/pages/terms-conditions">terms and conditions</a>.</span>
+            </label>
+          {%- endif -%}
+
+          <button type="submit" name="checkout" class="z-btn z-btn--primary z-btn--full" data-checkout-btn>
+            {{ 'cart.general.checkout' | t }}
+          </button>
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+
+  <div style="margin-top: 28px; padding-bottom: 64px;">
+    <h2 style="text-align: center; margin-bottom: 24px;">{{ 'cart.general.similar_title' | t }}</h2>
+    <div class="z-product-grid">
+      {%- assign sim = collections['ready-to-wear'] | default: collections.all -%}
+      {%- for prod in sim.products limit: 4 -%}
+        {%- render 'product-card', product: prod -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Cart",
+  "settings": []
+}
+{% endschema %}

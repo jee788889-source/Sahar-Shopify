@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product"
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Explore Seasonal Edits"
+      }
+    }
+  },
+  "order": ["main", "recommendations"]
+}

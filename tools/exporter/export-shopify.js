@@ -1,0 +1,383 @@
+const fs = require('fs');
+const path = require('path');
+const { execSync } = require('child_process');
+const archiver = require('archiver');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const THEME_DIR = path.join(ROOT, 'theme');
+const CATALOG_PATH = path.join(ROOT, 'store-data', 'catalog.json');
+const ASSET_MANIFEST_PATH = path.join(ROOT, 'assets', 'asset-manifest.json');
+const EXPORT_DIR = path.join(ROOT, 'shopify-export');
+
+function ensureDirs() {
+  for (const sub of ['theme', 'store-data', 'assets', 'documentation']) {
+    fs.mkdirSync(path.join(EXPORT_DIR, sub), { recursive: true });
+  }
+}
+
+function csvEscape(val) {
+  const s = val === null || val === undefined ? '' : String(val);
+  if (/[",\n\r]/.test(s)) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+function validateThemeStructure() {
+  const requiredDirs = ['assets', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates'];
+  const missingDirs = requiredDirs.filter((d) => !fs.existsSync(path.join(THEME_DIR, d)));
+
+  const requiredFiles = [
+    'layout/theme.liquid',
+    'config/settings_schema.json',
+    'config/settings_data.json',
+    'locales/en.default.json',
+    'templates/index.json',
+    'templates/collection.json',
+    'templates/product.json',
+    'templates/cart.json',
+    'templates/search.json',
+    'templates/404.json'
+  ];
+  const missingTemplates = requiredFiles.filter((f) => !fs.existsSync(path.join(THEME_DIR, f)));
+
+  const jsonErrors = [];
+  const schemaErrors = [];
+  const missingAssets = [];
+  const metafieldDeps = new Set();
+
+  const walk = (dir) => {
+    let out = [];
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) out = out.concat(walk(full));
+      else out.push(full);
+    }
+    return out;
+  };
+
+  const themeFiles = walk(THEME_DIR);
+  const existingAssets = new Set(fs.readdirSync(path.join(THEME_DIR, 'assets')));
+  const existingSections = new Set(
+    fs.readdirSync(path.join(THEME_DIR, 'sections'))
+      .filter((f) => f.endsWith('.liquid'))
+      .map((f) => f.replace(/\.liquid$/, ''))
+  );
+
+  for (const file of themeFiles) {
+    const rel = path.relative(THEME_DIR, file).replace(/\\/g, '/');
+    const content = fs.readFileSync(file, 'utf8');
+
+    if (rel.endsWith('.json')) {
+      try {
+        const parsed = JSON.parse(content);
+        if (rel.startsWith('templates/') && parsed.sections) {
+          for (const [key, sec] of Object.entries(parsed.sections)) {
+            if (!existingSections.has(sec.type)) {
+              jsonErrors.push(`${rel}: references missing section "${sec.type}" (${key})`);
+            }
+          }
+        }
+      } catch (e) {
+        jsonErrors.push(`${rel}: invalid JSON (${e.message})`);
+      }
+    }
+
+    if (rel.endsWith('.liquid')) {
+      // Check asset_url references
+      const assetMatches = content.matchAll(/'([^']+\.(?:css|js|svg|webp|png|jpg))'\s*\|\s*asset_url/g);
+      for (const m of assetMatches) {
+        if (!existingAssets.has(m[1])) {
+          missingAssets.push(`${rel}: missing asset "${m[1]}"`);
+        }
+      }
+      // Check schema blocks
+      const schemaMatch = content.match(/\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema\s*-?%\}/);
+      if (rel.startsWith('sections/')) {
+        if (!schemaMatch) {
+          schemaErrors.push(`${rel}: missing {% schema %} block`);
+        } else {
+          try {
+            JSON.parse(schemaMatch[1]);
+          } catch (e) {
+            schemaErrors.push(`${rel}: invalid schema JSON (${e.message})`);
+          }
+        }
+      }
+      // Collect metafield dependencies
+      const mfMatches = content.matchAll(/metafields\.needle_touch\.([a-zA-Z0-9_]+)/g);
+      for (const mf of mfMatches) metafieldDeps.add(`needle_touch.${mf[1]}`);
+    }
+  }
+
+  // Run official Shopify CLI Theme Check
+  let themeCheck = { ran: false, exitCode: 0, output: '' };
+  try {
+    const out = execSync('npx --yes @shopify/cli@latest theme check --path theme --output text', {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['pipe', 'pipe', 'pipe']
+    });
+    themeCheck = { ran: true, exitCode: 0, output: out.trim() };
+  } catch (err) {
+    themeCheck = {
+      ran: true,
+      exitCode: err.status || 1,
+      output: ((err.stdout || '') + '\n' + (err.stderr || '')).trim()
+    };
+  }
+
+  return {
+    missingDirs,
+    missingTemplates,
+    jsonErrors,
+    schemaErrors,
+    missingAssets,
+    metafieldDeps: Array.from(metafieldDeps),
+    themeCheck,
+    passed: missingDirs.length === 0 && missingTemplates.length === 0 && jsonErrors.length === 0 && schemaErrors.length === 0 && missingAssets.length === 0
+  };
+}
+
+function generateStoreData() {
+  const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
+
+  // 1. Shopify Official products.csv
+  const headers = [
+    'Handle', 'Title', 'Body (HTML)', 'Vendor', 'Product Category', 'Type', 'Tags', 'Published',
+    'Option1 Name', 'Option1 Value', 'Option2 Name', 'Option2 Value',
+    'Variant SKU', 'Variant Grams', 'Variant Inventory Tracker', 'Variant Inventory Qty',
+    'Variant Inventory Policy', 'Variant Fulfillment Service', 'Variant Price',
+    'Variant Compare At Price', 'Variant Requires Shipping', 'Variant Taxable',
+    'Image Src', 'Image Position', 'Image Alt Text', 'Gift Card',
+    'SEO Title', 'SEO Description', 'Status'
+  ];
+
+  const rows = [headers.map(csvEscape).join(',')];
+  const variantRows = [['Handle', 'SKU', 'Option1', 'Color', 'Fabric', 'Pieces', 'Price_PKR', 'Compare_At_PKR', 'Inventory_Qty'].map(csvEscape).join(',')];
+
+  for (const p of catalog.products) {
+    const isGift = Boolean(p.is_gift_card);
+    const opt1Name = isGift ? 'Denomination' : (p.sizes.length === 1 && p.sizes[0].size === 'Unstitched' ? 'Title' : 'Size');
+    const tags = [
+      ...(p.collections || []),
+      p.fabric,
+      p.work_type,
+      p.tier,
+      p.badge === 'New' ? 'New' : ''
+    ].filter(Boolean).join(', ');
+
+    p.sizes.forEach((v, vIdx) => {
+      const unitPrice = v.price || p.price;
+      const compareAt = p.compare_at_price || '';
+      const sku = isGift ? `${p.sku_prefix}-${vIdx + 1}` : (v.size === 'Unstitched' ? p.sku_prefix : `${p.sku_prefix}-${v.size}`);
+      const imgFile = p.images[vIdx] || '';
+      const imgUrl = imgFile ? `https://cdn.needletouch.pk/assets/${imgFile}` : '';
+
+      const row = [
+        p.handle,
+        vIdx === 0 ? p.title : '',
+        vIdx === 0 ? `<p>${p.description.replace(/\n/g, '<br>')}</p>` : '',
+        vIdx === 0 ? p.vendor : '',
+        vIdx === 0 ? 'Apparel & Accessories > Clothing > Traditional & Ceremonial Clothing' : '',
+        vIdx === 0 ? p.product_type : '',
+        vIdx === 0 ? tags : '',
+        vIdx === 0 ? 'TRUE' : '',
+        vIdx === 0 ? opt1Name : '',
+        v.size,
+        vIdx === 0 ? 'Color' : '',
+        p.color,
+        sku,
+        isGift ? '0' : '650',
+        'shopify',
+        v.inventory,
+        'deny',
+        'manual',
+        unitPrice,
+        compareAt,
+        isGift ? 'FALSE' : 'TRUE',
+        'TRUE',
+        imgUrl,
+        imgFile ? vIdx + 1 : '',
+        imgFile ? p.title : '',
+        isGift ? 'TRUE' : 'FALSE',
+        vIdx === 0 ? `${p.title} | Needle Touch` : '',
+        vIdx === 0 ? p.description.slice(0, 155) : '',
+        'active'
+      ];
+      rows.push(row.map(csvEscape).join(','));
+
+      variantRows.push([
+        p.handle, sku, v.size, p.color, p.fabric, p.pieces, unitPrice, compareAt, v.inventory
+      ].map(csvEscape).join(','));
+    });
+  }
+
+  fs.writeFileSync(path.join(EXPORT_DIR, 'store-data', 'products.csv'), rows.join('\n'), 'utf8');
+  fs.writeFileSync(path.join(EXPORT_DIR, 'store-data', 'product-variant-data.csv'), variantRows.join('\n'), 'utf8');
+
+  const dataManifest = {
+    brand: catalog.brand,
+    collections: catalog.collections,
+    fabrics: catalog.fabrics,
+    discounts: catalog.discounts,
+    pages_to_create_in_admin: [
+      { title: 'About Us', handle: 'about-us', template_suffix: 'about' },
+      { title: 'Contact Us', handle: 'contact-us', template_suffix: 'contact' },
+      { title: 'FAQs', handle: 'faqs', template_suffix: 'faqs' },
+      { title: 'Shop by Fabric', handle: 'fabric', template_suffix: 'fabric' },
+      { title: 'Track Order', handle: 'track-order', template_suffix: 'order-tracking' },
+      { title: 'Wishlist', handle: 'wishlist', template_suffix: 'wishlist' },
+      { title: 'Exchange & Return Policy', handle: 'exchange-return-policy', template_suffix: '' },
+      { title: 'Payment Policy', handle: 'payment-policy', template_suffix: '' },
+      { title: 'Shipping Policy', handle: 'shipping-policy', template_suffix: '' },
+      { title: 'Privacy Policy', handle: 'privacy-policy', template_suffix: '' },
+      { title: 'Terms & Conditions', handle: 'terms-conditions', template_suffix: '' }
+    ],
+    provisional_demo_notice: 'All products, SKUs, inventory counts, and PKR prices are provisional demonstration records.'
+  };
+  fs.writeFileSync(path.join(EXPORT_DIR, 'store-data', 'data-manifest.json'), JSON.stringify(dataManifest, null, 2), 'utf8');
+
+  const metafieldDefinitions = [
+    { namespace: 'needle_touch', key: 'pieces', name: 'Piece Composition', type: 'single_line_text_field', owner_type: 'PRODUCT', example: 'Shirt/Culottes' },
+    { namespace: 'needle_touch', key: 'piece_count', name: 'Piece Count', type: 'single_line_text_field', owner_type: 'PRODUCT', example: '2 Pc' },
+    { namespace: 'needle_touch', key: 'fabric', name: 'Primary Fabric', type: 'single_line_text_field', owner_type: 'PRODUCT', example: 'Khaddar' },
+    { namespace: 'needle_touch', key: 'work_type', name: 'Embellishment Type', type: 'single_line_text_field', owner_type: 'PRODUCT', example: 'Embroidered' },
+    { namespace: 'needle_touch', key: 'color', name: 'Color Name', type: 'single_line_text_field', owner_type: 'PRODUCT', example: 'Navy Blue' },
+    { namespace: 'needle_touch', key: 'color_hex', name: 'Color Swatch Hex', type: 'color', owner_type: 'PRODUCT', example: '#1B2E4B' },
+    { namespace: 'needle_touch', key: 'fabric_breakdown', name: 'Fabric Breakdown JSON', type: 'json', owner_type: 'PRODUCT', example: '[{"part":"Shirt","material":"Handloom Khaddar"}]' },
+    { namespace: 'needle_touch', key: 'size_chart_code', name: 'Size Chart Code', type: 'single_line_text_field', owner_type: 'PRODUCT', example: 'NT-RTW-COORDS' },
+    { namespace: 'needle_touch', key: 'sub_pills', name: 'Collection Sub-Filter Pills', type: 'json', owner_type: 'COLLECTION', example: '[{"label":"Luxury","url":"/collections/luxury"}]' }
+  ];
+  fs.writeFileSync(path.join(EXPORT_DIR, 'store-data', 'metafield-definitions.json'), JSON.stringify({ metafields: metafieldDefinitions }, null, 2), 'utf8');
+
+  if (fs.existsSync(ASSET_MANIFEST_PATH)) {
+    fs.copyFileSync(ASSET_MANIFEST_PATH, path.join(EXPORT_DIR, 'assets', 'asset-manifest.json'));
+  }
+
+  return { productCount: catalog.products.length, collectionCount: catalog.collections.length };
+}
+
+function packageThemeZip() {
+  const outZip = path.join(EXPORT_DIR, 'theme', 'shopify-theme.zip');
+  if (fs.existsSync(outZip)) fs.unlinkSync(outZip);
+
+  return new Promise((resolve, reject) => {
+    const output = fs.createWriteStream(outZip);
+    const archive = archiver('zip', { zlib: { level: 9 } });
+    output.on('close', () => resolve({ path: outZip, bytes: archive.pointer() }));
+    archive.on('error', reject);
+    archive.pipe(output);
+
+    for (const dir of ['assets', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates']) {
+      archive.directory(path.join(THEME_DIR, dir), dir);
+    }
+    archive.finalize();
+  });
+}
+
+function writeDocs(validation, storeStats, zipInfo) {
+  const installDoc = `# Needle Touch Shopify Theme Installation Guide
+
+## Prerequisites
+- An active Shopify store (or Shopify Partner Development Store) configured in **PKR** currency.
+
+## Upload Theme ZIP (Recommended)
+1. Log in to **Shopify Admin** -> **Online Store** -> **Themes**.
+2. Click **Add theme** -> **Upload zip file**.
+3. Select \`shopify-export/theme/shopify-theme.zip\`.
+4. Once uploaded as an **unpublished draft**, click **Customize** to review sections, upload high-res brand banners if desired, or **Preview** before publishing.
+
+## CLI Upload (Alternative)
+\`\`\`bash
+cd theme
+shopify theme push --unpublished
+\`\`\`
+`;
+
+  const importDoc = `# Store Data & Catalog Import Guide
+
+## 1. Import Demo Products
+1. In **Shopify Admin**, go to **Products** -> **Import**.
+2. Upload \`shopify-export/store-data/products.csv\`.
+3. Note: Demo image URLs in CSV point to provisional placeholders; upload local product images from \`/assets/products/\` directly in Shopify Product Media or via Shopify Admin Files.
+
+## 2. Create Automated Collections
+Create collections matching the handles listed in \`data-manifest.json\` (\`new-arrivals\`, \`winter\`, \`wedding-edit\`, \`ready-to-wear\`, \`unstitched\`, \`essentials\`, \`luxury\`, \`matching-separates\`, \`occasion-wear\`, \`sale\`, and fabric collections \`khaddar\`, \`crepe\`, \`viscose\`, \`marina-twill\`, \`cambric\`, \`lawn\`, \`organza\`, \`raw-silk\`, \`velvet\`, \`jacquard\`).
+
+## 3. Configure Custom Metafields (Settings -> Custom Data -> Products)
+- \`needle_touch.pieces\` (Single line text, e.g. \`Shirt/Culottes\`)
+- \`needle_touch.piece_count\` (Single line text, e.g. \`2 Pc\`)
+- \`needle_touch.fabric\` (Single line text, e.g. \`Khaddar\`)
+- \`needle_touch.work_type\` (Single line text, e.g. \`Embroidered\`)
+- \`needle_touch.color\` (Single line text, e.g. \`Navy Blue\`)
+- \`needle_touch.color_hex\` (Color)
+- \`needle_touch.size_chart_code\` (Single line text)
+
+## 4. Create Storefront Pages
+In **Online Store -> Pages**, create each page from \`data-manifest.json\` and assign its corresponding template suffix (\`about\`, \`contact\`, \`faqs\`, \`fabric\`, \`order-tracking\`, \`wishlist\`).
+
+## 5. Configure Pakistan Shipping & Payments
+- **Shipping**: Add Standard Delivery \`Rs. 150\` and Free Shipping on Prepaid Orders \`Rs. 0\`.
+- **Payments**: Enable **Cash on Delivery (COD)** with order threshold notice under \`Rs. 30,000\` and configure your authorized online payment gateway / Shopify Test Mode.
+`;
+
+  const reportDoc = `# Shopify Export & Validation Report
+
+- **Export Timestamp**: ${new Date().toISOString()}
+- **Theme Name**: Needle Touch Atelier OS 2.0
+- **Validation Status**: ${validation.passed ? 'PASS' : 'FAIL'}
+- **Missing Directories**: ${validation.missingDirs.length}
+- **Missing Templates**: ${validation.missingTemplates.length}
+- **Missing Assets**: ${validation.missingAssets.length}
+- **JSON Errors**: ${validation.jsonErrors.length}
+- **Section Schema Errors**: ${validation.schemaErrors.length}
+- **Catalog Products Exported**: ${storeStats.productCount}
+- **Collections Documented**: ${storeStats.collectionCount}
+- **Theme ZIP**: \`shopify-export/theme/shopify-theme.zip\` (${(zipInfo.bytes / 1024).toFixed(1)} KB)
+- **Metafield Dependencies**: ${validation.metafieldDeps.join(', ') || 'None'}
+
+## Shopify CLI Theme Check Output
+\`\`\`
+${validation.themeCheck.output || 'Completed'}
+\`\`\`
+`;
+
+  const merchantGuide = `# Needle Touch Merchant Management Guide (Shopify Admin & Theme Editor)
+
+## Where Settings Live
+- **Shopify Store Settings** (\`Settings -> Store details / Shipping / Payments / Policies\`): Store name, PKR currency, legal policies, Pakistan shipping rates (Rs. 150 / Free Prepaid), COD & card payment providers.
+- **Shopify Navigation** (\`Content -> Menus\`): Edit \`main-menu\`, \`footer-about\`, and \`footer-info\` to add/remove/reorder top-level links, mega-menu columns, or footer links without touching code.
+- **Shopify Products & Collections** (\`Products\`): Add new garments, upload 5+ product images, edit PKR prices & compare-at prices, manage sizes/colors/SKUs/inventory, and create new Fabric collections.
+- **Shopify Theme Editor** (\`Online Store -> Themes -> Customize\`): Edit Announcement Bar, Hero Slideshow images/CTAs, Split & Full Banners, Shop by Fabric (\`fabric_collections\` picker or tiles), Customer Reviews, Logos, Colors, Contact info, Social links, and FAQ items.
+`;
+
+  fs.writeFileSync(path.join(EXPORT_DIR, 'documentation', 'INSTALLATION.md'), installDoc, 'utf8');
+  fs.writeFileSync(path.join(EXPORT_DIR, 'documentation', 'IMPORT-GUIDE.md'), importDoc, 'utf8');
+  fs.writeFileSync(path.join(EXPORT_DIR, 'documentation', 'MERCHANT-GUIDE.md'), merchantGuide, 'utf8');
+  fs.writeFileSync(path.join(EXPORT_DIR, 'documentation', 'EXPORT-REPORT.md'), reportDoc, 'utf8');
+}
+
+async function runExport() {
+  ensureDirs();
+  const validation = validateThemeStructure();
+  if (!validation.passed) {
+    return { ok: false, validation };
+  }
+  const storeStats = generateStoreData();
+  const zipInfo = await packageThemeZip();
+  writeDocs(validation, storeStats, zipInfo);
+  return { ok: true, validation, storeStats, zipInfo };
+}
+
+if (require.main === module) {
+  runExport().then((res) => {
+    console.log(JSON.stringify(res, null, 2));
+    process.exit(res.ok ? 0 : 1);
+  }).catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = { runExport };

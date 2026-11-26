@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "fabric-directory",
+      "blocks": {
+        "khaddar": { "type": "fabric", "settings": { "title": "Khaddar", "handle": "khaddar", "season": "Winter", "tagline": "Handloomed winter warmth", "fallback_asset": "fabric-khaddar.webp" } },
+        "crepe": { "type": "fabric", "settings": { "title": "Crepe", "handle": "crepe", "season": "All Season", "tagline": "Fluid matte drape", "fallback_asset": "fabric-crepe.webp" } },
+        "viscose": { "type": "fabric", "settings": { "title": "Viscose", "handle": "viscose", "season": "Fall / Winter", "tagline": "Soft silk-touch twill", "fallback_asset": "fabric-viscose.webp" } },
+        "marina": { "type": "fabric", "settings": { "title": "Marina Twill", "handle": "marina-twill", "season": "Winter", "tagline": "Brushed cozy weave", "fallback_asset": "fabric-marina.webp" } },
+        "organza": { "type": "fabric", "settings": { "title": "Organza", "handle": "organza", "season": "Formal", "tagline": "Sheer heirloom canvas", "fallback_asset": "fabric-organza.webp" } },
+        "jacquard": { "type": "fabric", "settings": { "title": "Jacquard", "handle": "jacquard", "season": "Festive", "tagline": "Loom-woven motifs", "fallback_asset": "fabric-jacquard.webp" } },
+        "cambric": { "type": "fabric", "settings": { "title": "Cambric", "handle": "cambric", "season": "All Season", "tagline": "Crisp chikankari cotton", "fallback_asset": "prod-mehtab-1.webp" } },
+        "lawn": { "type": "fabric", "settings": { "title": "Lawn", "handle": "lawn", "season": "Summer", "tagline": "Airy combed cotton", "fallback_asset": "fabric-lawn-weave.webp" } },
+        "rawsilk": { "type": "fabric", "settings": { "title": "Raw Silk", "handle": "raw-silk", "season": "Formal", "tagline": "Sculptural festive silk", "fallback_asset": "prod-mahrukh-1.webp" } },
+        "velvet": { "type": "fabric", "settings": { "title": "Velvet", "handle": "velvet", "season": "Winter Formal", "tagline": "Deep-pile evening luxury", "fallback_asset": "prod-chandni-1.webp" } }
+      },
+      "block_order": ["khaddar", "crepe", "viscose", "marina", "organza", "jacquard", "cambric", "lawn", "rawsilk", "velvet"]
+    }
+  },
+  "order": ["main"]
+}

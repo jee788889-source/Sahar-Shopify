@@ -1,0 +1,37 @@
+<section class="z-container" style="padding: 40px 0 72px;">
+  <div style="max-width: 680px; margin: 0 auto 36px; text-align: center;">
+    <h1>Search Results</h1>
+    <form class="z-search-form" action="{{ routes.search_url | default: '/search' }}" method="get">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}">
+      <button type="submit" class="z-btn z-btn--primary">Search</button>
+    </form>
+  </div>
+
+  {%- if search.performed -%}
+    {%- if search.results_count == 0 -%}
+      <p style="text-align: center; padding: 40px 0;">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+    {%- else -%}
+      <div class="z-product-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' or item.handle != blank -%}
+            {%- render 'product-card', product: item -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- else -%}
+    <div class="z-product-grid">
+      {%- assign fallback_coll = collections['new-arrivals'] | default: collections.all -%}
+      {%- for prod in fallback_coll.products limit: 8 -%}
+        {%- render 'product-card', product: prod -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-faqs",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does delivery take across Pakistan?",
+            "answer": "Local orders across Lahore, Karachi, Islamabad, and nationwide cities arrive within 2–5 working days. International deliveries take 5–7 working days."
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "What are the shipping charges and Cash on Delivery limits?",
+            "answer": "Standard local shipping is Rs. 150 and complimentary on prepaid online orders. Cash on Delivery (COD) is available on local Pakistan orders below Rs. 30,000."
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "What is your exchange policy?",
+            "answer": "Unworn garments with original tags intact may be exchanged within 7 days of delivery. Sale items and custom-altered pieces are final sale."
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I check my E-Gift Card balance?",
+            "answer": "Enter your 16-character gift card code at checkout or contact concierge@needletouch.pk for instant balance verification."
+          }
+        }
+      },
+      "block_order": ["faq_1", "faq_2", "faq_3", "faq_4"]
+    }
+  },
+  "order": ["main"]
+}

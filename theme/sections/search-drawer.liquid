@@ -1,0 +1,40 @@
+<aside class="z-drawer z-drawer--top" id="z-search-drawer" aria-label="Search Our Site" aria-hidden="true">
+  <div class="z-search-inner">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">{{ 'general.search.title' | t }}</span>
+      <button type="button" class="z-drawer__close" data-close-drawers aria-label="{{ 'general.accessibility.close' | t }}">
+        {%- render 'icons', icon: 'close' -%}
+      </button>
+    </div>
+
+    <form class="z-search-form" action="{{ routes.search_url | default: '/search' }}" method="get" role="search">
+      <input type="search" name="q" id="z-predictive-search-input" placeholder="{{ 'general.search.placeholder' | t }}" autocomplete="off">
+      <button type="submit" aria-label="{{ 'general.search.submit' | t }}" style="padding: 8px 12px;">
+        {%- render 'icons', icon: 'search' -%}
+      </button>
+    </form>
+
+    <div class="z-trending-chips">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; margin-right: 4px;">{{ 'general.search.trending' | t }}:</span>
+      <a class="z-trending-chip" href="/search?q=Khaddar">Khaddar</a>
+      <a class="z-trending-chip" href="/search?q=Unstitched">Unstitched</a>
+      <a class="z-trending-chip" href="/search?q=Organza">Organza</a>
+      <a class="z-trending-chip" href="/search?q=Velvet">Velvet</a>
+      <a class="z-trending-chip" href="/search?q=Chikankari">Chikankari</a>
+    </div>
+
+    <div class="z-search-results-grid" id="z-predictive-results">
+      {%- assign featured_search = collections['new-arrivals'] | default: collections.all -%}
+      {%- for product in featured_search.products limit: 5 -%}
+        {%- render 'product-card', product: product -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Search Drawer",
+  "settings": []
+}
+{% endschema %}

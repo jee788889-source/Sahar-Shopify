@@ -1,0 +1,24 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ 'Needle Touch E-Gift Card' }} &ndash; {{ shop.name }}</title>
+  {{ 'tokens.css' | asset_url | stylesheet_tag }}
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body style="background: var(--z-surface-warm); padding: 48px 16px; text-align: center;">
+  <main style="max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid var(--z-border); padding: 40px 28px;">
+    <img src="{{ 'needle-touch-logo-dark.png' | asset_url }}" alt="Needle Touch" width="160" height="78" style="margin: 0 auto 24px; height: 52px; width: auto;">
+    <h1 style="font-size: 28px; margin-bottom: 10px;">Your Needle Touch E-Gift Card</h1>
+    <p style="margin-bottom: 24px;">Value: <strong>{{ gift_card.initial_value | money_without_trailing_zeros }}</strong> &bull; Balance: <strong>{{ gift_card.balance | money_without_trailing_zeros }}</strong></p>
+    <img src="{{ 'gift-card-art.webp' | asset_url }}" alt="Needle Touch Gift Card" width="320" height="480" style="margin: 0 auto 22px; max-height: 280px; width: auto;">
+    <div style="border: 1px dashed #000; padding: 14px; font-size: 18px; letter-spacing: 0.16em; font-weight: 600; margin-bottom: 24px;">
+      {{ gift_card.code | format_code }}
+    </div>
+    <a href="{{ shop.url }}" class="z-btn z-btn--primary">Start Shopping</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<div class="z-page-banner">
+  <h1>{{ section.settings.heading }}</h1>
+</div>
+<section class="z-container" style="padding-bottom: 72px;">
+  <div class="z-cart-summary-grid" style="max-width: 980px; margin: 0 auto;">
+    <div>
+      <h2 style="font-size: 24px;">{{ section.settings.subheading }}</h2>
+      <p>{{ section.settings.hours }}</p>
+      <p><strong>Atelier Address:</strong> {{ section.settings.address }}</p>
+      <p><strong>WhatsApp Chats:</strong> +{{ settings.whatsapp_number | default: '923000004120' }}</p>
+      <p><strong>Calls:</strong> {{ settings.phone_calls | default: '+92 300 000 4121' }}</p>
+      <p><strong>Email:</strong> {{ settings.support_email | default: 'concierge@needletouch.pk' }}</p>
+    </div>
+
+    {%- form 'contact' -%}
+      <div style="border: 1px solid var(--z-border); padding: 28px;">
+        <div class="z-field">
+          <label for="ContactName">Full Name</label>
+          <input type="text" id="ContactName" name="contact[name]" required>
+        </div>
+        <div class="z-field">
+          <label for="ContactEmail">Email Address</label>
+          <input type="email" id="ContactEmail" name="contact[email]" required>
+        </div>
+        <div class="z-field">
+          <label for="ContactMsg">Message</label>
+          <textarea id="ContactMsg" name="contact[body]" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="z-btn z-btn--primary z-btn--full">Send Message</button>
+        <div class="z-contact-status" style="margin-top: 12px; font-size: 13px; color: var(--z-success); display: none;">
+          Thank you. Our client concierge team has received your inquiry.
+        </div>
+      </div>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Page",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Page Heading", "default": "Contact Us" },
+    { "type": "text", "id": "subheading", "label": "Concierge Heading", "default": "Client Concierge" },
+    { "type": "text", "id": "hours", "label": "Support Hours", "default": "Monday – Saturday, 10:00 AM – 8:00 PM PKT" },
+    { "type": "text", "id": "address", "label": "Atelier Address", "default": "18-B Gulberg III, MM Alam Road, Lahore" }
+  ]
+}
+{% endschema %}

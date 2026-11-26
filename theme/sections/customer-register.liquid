@@ -1,0 +1,44 @@
+<div class="z-page-banner">
+  <h1>{{ 'customer.register.title' | t }}</h1>
+</div>
+<section class="z-container">
+  <div class="z-form-card">
+    {%- if register_error != blank -%}
+      <div style="background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;padding:10px 12px;font-size:13px;margin-bottom:16px;">
+        {{ register_error | escape }}
+      </div>
+    {%- endif -%}
+
+    <div style="margin-bottom:14px;">
+      <strong style="display:block;font-size:15px;margin-bottom:4px;">Create Your Shopify Customer Account</strong>
+      <p style="font-size:13px;color:var(--z-ink-body);line-height:1.55;margin:0;">
+        Needle Touch uses Shopify&rsquo;s passwordless New Customer Accounts flow. Enter your email to register and verify cleanly with a one-time email verification code &mdash; zero TOTP/Authenticator apps needed.
+      </p>
+    </div>
+
+    {%- unless new_customer_accounts_connected -%}
+      <div style="background:#fef9e8;border:1px solid #e7d9b0;color:#5c4813;padding:12px;font-size:12.5px;margin-bottom:16px;line-height:1.55;">
+        <strong>BLOCKED &mdash; Shopify Customer Accounts Not Yet Configured:</strong> Set <code>SHOPIFY_STORE_DOMAIN</code>, <code>SHOPIFY_SHOP_ID</code>, and <code>SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID</code> on the server with callback URI <code>/account/callback</code> to enable live Shopify email-verified sign-up.
+      </div>
+    {%- endunless -%}
+
+    <form method="post" action="/account/authorize">
+      <input type="hidden" name="csrf_token" value="{{ cust_csrf | escape }}">
+      <div class="z-field">
+        <label for="RegisterEmail">{{ 'customer.register.email' | t }}</label>
+        <input type="email" name="email" id="RegisterEmail" autocomplete="email" required placeholder="customer@example.com">
+      </div>
+      <button type="submit" class="z-btn z-btn--primary z-btn--full">Continue with Email Verification Code</button>
+    </form>
+    <div style="margin-top: 16px; text-align: center; font-size: 13px;">
+      Already registered? <a href="{{ routes.account_login_url | default: '/account/login' }}" style="text-decoration: underline;">Sign In with Email</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Register",
+  "settings": []
+}
+{% endschema %}

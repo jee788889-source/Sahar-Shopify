@@ -1,0 +1,68 @@
+<section class="z-container">
+  <div class="z-collection-head">
+    <h1 class="z-collection-head__title">{{ section.settings.title }}</h1>
+    <p class="z-collection-head__desc">{{ section.settings.description }}</p>
+  </div>
+
+  <div class="z-fabric-directory">
+    {%- for block in section.blocks -%}
+      {%- assign fab_img = block.settings.fallback_asset | default: 'fabric-khaddar.webp' -%}
+      <a class="z-fabric-card" href="/collections/{{ block.settings.handle }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" width="800" height="1200" loading="lazy">
+        {%- else -%}
+          <img src="{{ fab_img | asset_url }}" alt="{{ block.settings.title | escape }}" width="800" height="1200" loading="lazy">
+        {%- endif -%}
+        <div class="z-fabric-card__overlay">
+          <div class="z-fabric-card__name">{{ block.settings.title }}</div>
+          <div class="z-fabric-card__meta">{{ block.settings.season }} &bull; {{ block.settings.tagline }}</div>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fabric Directory",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Shop by Fabric" },
+    { "type": "textarea", "id": "description", "label": "Subtitle", "default": "Explore Needle Touch collections woven in breathable handloom khaddar, fluid crepe, winter viscose, brushed marina, and heirloom silks." }
+  ],
+  "blocks": [
+    {
+      "type": "fabric",
+      "name": "Fabric",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Fabric Name", "default": "Khaddar" },
+        { "type": "text", "id": "handle", "label": "Collection Handle", "default": "khaddar" },
+        { "type": "text", "id": "season", "label": "Season", "default": "Winter" },
+        { "type": "text", "id": "tagline", "label": "Tagline", "default": "Handloomed winter warmth" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback_asset", "label": "Bundled Asset", "default": "fabric-khaddar.webp" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fabric Directory",
+      "blocks": [
+        { "type": "fabric", "settings": { "title": "Khaddar", "handle": "khaddar", "season": "Winter", "tagline": "Handloomed winter warmth", "fallback_asset": "fabric-khaddar.webp" } },
+        { "type": "fabric", "settings": { "title": "Crepe", "handle": "crepe", "season": "All Season", "tagline": "Fluid matte drape", "fallback_asset": "fabric-crepe.webp" } },
+        { "type": "fabric", "settings": { "title": "Cross Hatch", "handle": "cross-hatch", "season": "Winter", "tagline": "Structured cross-weave", "fallback_asset": "fabric-cross-hatch.webp" } },
+        { "type": "fabric", "settings": { "title": "Viscose", "handle": "viscose", "season": "Fall / Winter", "tagline": "Soft silk-touch twill", "fallback_asset": "fabric-viscose.webp" } },
+        { "type": "fabric", "settings": { "title": "Marina Twill", "handle": "marina-twill", "season": "Winter", "tagline": "Brushed cozy weave", "fallback_asset": "fabric-marina.webp" } },
+        { "type": "fabric", "settings": { "title": "Cambric", "handle": "cambric", "season": "All Season", "tagline": "Crisp chikankari cotton", "fallback_asset": "fabric-cambric.webp" } },
+        { "type": "fabric", "settings": { "title": "Cotton", "handle": "cotton", "season": "All Season", "tagline": "Breathable pure cotton", "fallback_asset": "fabric-cotton.webp" } },
+        { "type": "fabric", "settings": { "title": "Self Jacquard", "handle": "self-jacquard", "season": "Festive", "tagline": "Subtle woven motif", "fallback_asset": "fabric-self-jacquard.webp" } },
+        { "type": "fabric", "settings": { "title": "Lawn", "handle": "lawn", "season": "Summer", "tagline": "Airy combed cotton", "fallback_asset": "fabric-lawn.webp" } },
+        { "type": "fabric", "settings": { "title": "Raw Silk", "handle": "raw-silk", "season": "Formal", "tagline": "Sculptural festive silk", "fallback_asset": "fabric-raw-silk.webp" } },
+        { "type": "fabric", "settings": { "title": "Velvet", "handle": "velvet", "season": "Winter Formal", "tagline": "Deep-pile evening luxury", "fallback_asset": "fabric-velvet.webp" } },
+        { "type": "fabric", "settings": { "title": "Dobby Jacquard", "handle": "dobby-jacquard", "season": "All Season", "tagline": "Geometric loom texture", "fallback_asset": "fabric-dobby-jacquard.webp" } },
+        { "type": "fabric", "settings": { "title": "Organza", "handle": "organza", "season": "Formal", "tagline": "Sheer heirloom canvas", "fallback_asset": "fabric-organza.webp" } },
+        { "type": "fabric", "settings": { "title": "Jacquard", "handle": "jacquard", "season": "Festive", "tagline": "Loom-woven motifs", "fallback_asset": "fabric-jacquard.webp" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

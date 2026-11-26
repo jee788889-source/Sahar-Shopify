@@ -1,0 +1,409 @@
+{
+  "brand": {
+    "name": "Needle Touch",
+    "tagline": "Clothing Brand · Crafted Heritage, Contemporary Form",
+    "domain": "needletouch.pk",
+    "email": "concierge@needletouch.pk",
+    "whatsapp": "+923000004120",
+    "phone_calls": "+923000004121",
+    "address": "18-B Gulberg III, MM Alam Road, Lahore, Pakistan",
+    "currency": "PKR",
+    "currency_symbol": "Rs. ",
+    "demo_notice": "Needle Touch Clothing Brand"
+  },
+  "collections": [
+    {
+      "handle": "new-arrivals",
+      "title": "New Arrivals",
+      "description": "Our latest seasonal releases—tactile winter khaddar co-ords, crisp chikankari ensembles, and limited-run printed unstitched suits.",
+      "sub_pills": [
+        {
+          "label": "Ready to Wear",
+          "url": "/collections/ready-to-wear"
+        },
+        {
+          "label": "Unstitched",
+          "url": "/collections/unstitched"
+        },
+        {
+          "label": "Winter Edit",
+          "url": "/collections/winter"
+        }
+      ]
+    },
+    {
+      "handle": "winter",
+      "title": "Winter '26",
+      "description": "Warm handloom khaddar, brushed marina twill, and rich winter viscose silhouettes designed for crisp Pakistani evenings.",
+      "sub_pills": [
+        {
+          "label": "Khaddar",
+          "url": "/collections/khaddar"
+        },
+        {
+          "label": "Marina Twill",
+          "url": "/collections/marina-twill"
+        },
+        {
+          "label": "Viscose",
+          "url": "/collections/viscose"
+        }
+      ]
+    },
+    {
+      "handle": "wedding-edit",
+      "title": "The Wedding Edit",
+      "description": "Heirloom organza, micro-velvet, and raw silk formals finished with fine resham, tilla, and zari handwork.",
+      "sub_pills": [
+        {
+          "label": "Organza",
+          "url": "/collections/organza"
+        },
+        {
+          "label": "Raw Silk",
+          "url": "/collections/raw-silk"
+        },
+        {
+          "label": "Velvet",
+          "url": "/collections/velvet"
+        }
+      ]
+    },
+    {
+      "handle": "ready-to-wear",
+      "title": "Ready To Wear",
+      "description": "Effortless stitched pret tailored in breathable natural weaves, from everyday 2-piece co-ords to 3-piece luxury ensembles.",
+      "sub_pills": [
+        {
+          "label": "Luxury",
+          "url": "/collections/luxury"
+        },
+        {
+          "label": "Essentials",
+          "url": "/collections/essentials"
+        },
+        {
+          "label": "2 Pc",
+          "url": "/collections/ready-to-wear?pieces=2+Pc"
+        },
+        {
+          "label": "3 Pc",
+          "url": "/collections/ready-to-wear?pieces=3+Pc"
+        }
+      ]
+    },
+    {
+      "handle": "unstitched",
+      "title": "Unstitched",
+      "description": "Generous 3-piece textile lengths paired with woven shawls, chiffon dupattas, and artisanal embroidery panels for custom tailoring.",
+      "sub_pills": [
+        {
+          "label": "Luxury",
+          "url": "/collections/luxury"
+        },
+        {
+          "label": "Essentials",
+          "url": "/collections/essentials"
+        },
+        {
+          "label": "Printed",
+          "url": "/collections/unstitched?type=Printed"
+        },
+        {
+          "label": "Embroidered",
+          "url": "/collections/unstitched?type=Embroidered"
+        }
+      ]
+    },
+    {
+      "handle": "essentials",
+      "title": "Pret Essentials",
+      "description": "Clean silhouettes, tonal embroideries, and everyday poise in soft khaddar, crepe, and cambric.",
+      "sub_pills": []
+    },
+    {
+      "handle": "luxury",
+      "title": "Luxury Pret & Formals",
+      "description": "Statement occasion wear crafted in sheer organza, velvet, raw silk, and woven jacquard.",
+      "sub_pills": []
+    },
+    {
+      "handle": "matching-separates",
+      "title": "Matching Separates",
+      "description": "Versatile solid and subtle-embroidered co-ord sets built to mix, layer, and travel effortlessly.",
+      "sub_pills": []
+    },
+    {
+      "handle": "occasion-wear",
+      "title": "Occasion Wear by Needle Touch",
+      "description": "Curated evening ensembles blending heritage craft with quiet architectural draping.",
+      "sub_pills": []
+    },
+    {
+      "handle": "sale",
+      "title": "Seasonal Archive Sale",
+      "description": "Selected ready-to-wear and unstitched pieces at up to 50% off while seasonal stock lasts.",
+      "sub_pills": []
+    },
+    {
+      "handle": "all",
+      "title": "All Collections",
+      "description": "Explore the complete Needle Touch wardrobe across Ready-to-Wear, Unstitched, Winter, Occasion Wear, and Gift Cards.",
+      "sub_pills": []
+    },
+    {
+      "handle": "khaddar",
+      "title": "Khaddar",
+      "description": "Hand-loomed winter cotton prized for warmth, natural texture, and crisp tailored drape.",
+      "sub_pills": []
+    },
+    {
+      "handle": "crepe",
+      "title": "Crepe",
+      "description": "Fluid matte-finish weave with effortless all-season fall and minimal creasing.",
+      "sub_pills": []
+    },
+    {
+      "handle": "viscose",
+      "title": "Viscose",
+      "description": "Soft, silk-adjacent winter twill offering rich color saturation and gentle warmth.",
+      "sub_pills": []
+    },
+    {
+      "handle": "marina-twill",
+      "title": "Marina Twill",
+      "description": "Fine brushed diagonal weave blended for cozy winter coverage without bulk.",
+      "sub_pills": []
+    },
+    {
+      "handle": "cambric",
+      "title": "Cambric",
+      "description": "Smooth, tightly woven cotton ideal for intricate chikankari and structured pret.",
+      "sub_pills": []
+    },
+    {
+      "handle": "lawn",
+      "title": "Lawn",
+      "description": "Ultra-fine combed cotton for airy comfort and crisp warm-weather tailoring.",
+      "sub_pills": []
+    },
+    {
+      "handle": "organza",
+      "title": "Organza",
+      "description": "Luminous sheer silk-weave canvas suited for delicate zari, resham, and festive layering.",
+      "sub_pills": []
+    },
+    {
+      "handle": "raw-silk",
+      "title": "Raw Silk",
+      "description": "Textured slub silk delivering sculptural trouser drape and heirloom formal presence.",
+      "sub_pills": []
+    },
+    {
+      "handle": "velvet",
+      "title": "Velvet",
+      "description": "Plush deep-pile micro velvet crafted for winter wedding evenings.",
+      "sub_pills": []
+    },
+    {
+      "handle": "jacquard",
+      "title": "Jacquard",
+      "description": "Loom-woven tonal motifs giving rich surface depth without heavy embellishment.",
+      "sub_pills": []
+    },
+    {
+      "handle": "cross-hatch",
+      "title": "Cross Hatch",
+      "description": "Structured winter cross-hatch cotton prized for textured dimension and durability.",
+      "sub_pills": []
+    },
+    {
+      "handle": "cotton",
+      "title": "Cotton",
+      "description": "Combed breathable natural cotton crafted for effortless all-day wear.",
+      "sub_pills": []
+    },
+    {
+      "handle": "self-jacquard",
+      "title": "Self Jacquard",
+      "description": "Self-patterned botanical and geometric jacquard weaves with luminous drape.",
+      "sub_pills": []
+    },
+    {
+      "handle": "dobby-jacquard",
+      "title": "Dobby Jacquard",
+      "description": "Fine geometric dobby motifs woven cleanly on artisan looms.",
+      "sub_pills": []
+    }
+  ],
+  "fabrics": [
+    {
+      "handle": "khaddar",
+      "title": "Khaddar",
+      "image": "fabric-khaddar.webp",
+      "season": "Winter",
+      "tagline": "Handloomed winter warmth"
+    },
+    {
+      "handle": "crepe",
+      "title": "Crepe",
+      "image": "fabric-crepe.webp",
+      "season": "All Season",
+      "tagline": "Fluid matte drape"
+    },
+    {
+      "handle": "cross-hatch",
+      "title": "Cross Hatch",
+      "image": "fabric-cross-hatch.webp",
+      "season": "Winter",
+      "tagline": "Structured textured cotton"
+    },
+    {
+      "handle": "viscose",
+      "title": "Viscose",
+      "image": "fabric-viscose.webp",
+      "season": "Fall / Winter",
+      "tagline": "Soft silk-touch twill"
+    },
+    {
+      "handle": "marina-twill",
+      "title": "Marina Twill",
+      "image": "fabric-marina.webp",
+      "season": "Winter",
+      "tagline": "Brushed cozy weave"
+    },
+    {
+      "handle": "cambric",
+      "title": "Cambric",
+      "image": "fabric-cambric.webp",
+      "season": "All Season",
+      "tagline": "Crisp chikankari cotton"
+    },
+    {
+      "handle": "cotton",
+      "title": "Cotton",
+      "image": "fabric-cotton.webp",
+      "season": "All Season",
+      "tagline": "Breathable pure weave"
+    },
+    {
+      "handle": "self-jacquard",
+      "title": "Self Jacquard",
+      "image": "fabric-self-jacquard.webp",
+      "season": "Festive",
+      "tagline": "Subtle woven motif"
+    },
+    {
+      "handle": "lawn",
+      "title": "Lawn",
+      "image": "fabric-lawn.webp",
+      "season": "Summer",
+      "tagline": "Airy combed cotton"
+    },
+    {
+      "handle": "raw-silk",
+      "title": "Raw Silk",
+      "image": "fabric-raw-silk.webp",
+      "season": "Formal",
+      "tagline": "Sculptural festive silk"
+    },
+    {
+      "handle": "velvet",
+      "title": "Velvet",
+      "image": "fabric-velvet.webp",
+      "season": "Winter Formal",
+      "tagline": "Deep-pile evening luxury"
+    },
+    {
+      "handle": "dobby-jacquard",
+      "title": "Dobby Jacquard",
+      "image": "fabric-dobby-jacquard.webp",
+      "season": "All Season",
+      "tagline": "Geometric loom texture"
+    },
+    {
+      "handle": "organza",
+      "title": "Organza",
+      "image": "fabric-organza.webp",
+      "season": "Formal",
+      "tagline": "Sheer heirloom canvas"
+    },
+    {
+      "handle": "jacquard",
+      "title": "Jacquard",
+      "image": "fabric-jacquard.webp",
+      "season": "Festive / Winter",
+      "tagline": "Loom-woven motifs"
+    }
+  ],
+  "discounts": {
+    "NEEDLE10": {
+      "type": "percent",
+      "value": 10,
+      "label": "10% Welcome Privilege"
+    },
+    "PREPAIDFREE": {
+      "type": "shipping",
+      "value": 150,
+      "label": "Free Shipping Applied"
+    }
+  },
+  "pages_to_create_in_admin": [
+    {
+      "title": "About Us",
+      "handle": "about-us",
+      "template_suffix": "about"
+    },
+    {
+      "title": "Contact Us",
+      "handle": "contact-us",
+      "template_suffix": "contact"
+    },
+    {
+      "title": "FAQs",
+      "handle": "faqs",
+      "template_suffix": "faqs"
+    },
+    {
+      "title": "Shop by Fabric",
+      "handle": "fabric",
+      "template_suffix": "fabric"
+    },
+    {
+      "title": "Track Order",
+      "handle": "track-order",
+      "template_suffix": "order-tracking"
+    },
+    {
+      "title": "Wishlist",
+      "handle": "wishlist",
+      "template_suffix": "wishlist"
+    },
+    {
+      "title": "Exchange & Return Policy",
+      "handle": "exchange-return-policy",
+      "template_suffix": ""
+    },
+    {
+      "title": "Payment Policy",
+      "handle": "payment-policy",
+      "template_suffix": ""
+    },
+    {
+      "title": "Shipping Policy",
+      "handle": "shipping-policy",
+      "template_suffix": ""
+    },
+    {
+      "title": "Privacy Policy",
+      "handle": "privacy-policy",
+      "template_suffix": ""
+    },
+    {
+      "title": "Terms & Conditions",
+      "handle": "terms-conditions",
+      "template_suffix": ""
+    }
+  ],
+  "provisional_demo_notice": "All products, SKUs, inventory counts, and PKR prices are provisional demonstration records."
+}

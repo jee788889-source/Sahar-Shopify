@@ -1,0 +1,69 @@
+Handle,SKU,Option1,Color,Fabric,Pieces,Price_PKR,Compare_At_PKR,Inventory_Qty
+neelum-embroidered-khaddar,NT-AWK-01-XS,XS,Navy Blue,Khaddar,Shirt/Culottes,7990,,12
+neelum-embroidered-khaddar,NT-AWK-01-S,S,Navy Blue,Khaddar,Shirt/Culottes,7990,,18
+neelum-embroidered-khaddar,NT-AWK-01-M,M,Navy Blue,Khaddar,Shirt/Culottes,7990,,15
+neelum-embroidered-khaddar,NT-AWK-01-L,L,Navy Blue,Khaddar,Shirt/Culottes,7990,,9
+neelum-embroidered-khaddar,NT-AWK-01-XL,XL,Navy Blue,Khaddar,Shirt/Culottes,7990,,6
+sadaf-crimson-resham,NT-AWK-02-XS,XS,Crimson Berry,Khaddar,Shirt/Farshi Shalwar,8490,,10
+sadaf-crimson-resham,NT-AWK-02-S,S,Crimson Berry,Khaddar,Shirt/Farshi Shalwar,8490,,14
+sadaf-crimson-resham,NT-AWK-02-M,M,Crimson Berry,Khaddar,Shirt/Farshi Shalwar,8490,,11
+sadaf-crimson-resham,NT-AWK-02-L,L,Crimson Berry,Khaddar,Shirt/Farshi Shalwar,8490,,8
+sadaf-crimson-resham,NT-AWK-02-XL,XL,Crimson Berry,Khaddar,Shirt/Farshi Shalwar,8490,,5
+shabnam-onyx-scallop,NT-AWK-03-XS,XS,Jet Black,Khaddar,Shirt/Culottes,8990,,14
+shabnam-onyx-scallop,NT-AWK-03-S,S,Jet Black,Khaddar,Shirt/Culottes,8990,,20
+shabnam-onyx-scallop,NT-AWK-03-M,M,Jet Black,Khaddar,Shirt/Culottes,8990,,16
+shabnam-onyx-scallop,NT-AWK-03-L,L,Jet Black,Khaddar,Shirt/Culottes,8990,,12
+shabnam-onyx-scallop,NT-AWK-03-XL,XL,Jet Black,Khaddar,Shirt/Culottes,8990,,7
+gulnar-terracotta-pret,NT-AWK-04-XS,XS,Terracotta,Khaddar,Shirt/Culottes,7990,,8
+gulnar-terracotta-pret,NT-AWK-04-S,S,Terracotta,Khaddar,Shirt/Culottes,7990,,13
+gulnar-terracotta-pret,NT-AWK-04-M,M,Terracotta,Khaddar,Shirt/Culottes,7990,,14
+gulnar-terracotta-pret,NT-AWK-04-L,L,Terracotta,Khaddar,Shirt/Culottes,7990,,10
+gulnar-terracotta-pret,NT-AWK-04-XL,XL,Terracotta,Khaddar,Shirt/Culottes,7990,,6
+zoya-sage-crepe-coord,NT-CR-05-XS,XS,Sage Olive,Crepe,Shirt/Trouser,6990,,11
+zoya-sage-crepe-coord,NT-CR-05-S,S,Sage Olive,Crepe,Shirt/Trouser,6990,,15
+zoya-sage-crepe-coord,NT-CR-05-M,M,Sage Olive,Crepe,Shirt/Trouser,6990,,17
+zoya-sage-crepe-coord,NT-CR-05-L,L,Sage Olive,Crepe,Shirt/Trouser,6990,,12
+zoya-sage-crepe-coord,NT-CR-05-XL,XL,Sage Olive,Crepe,Shirt/Trouser,6990,,9
+mehtab-ivory-chikankari,NT-CH-06-XS,XS,Ivory,Cambric,Shirt/Trouser/Dupatta,11490,,7
+mehtab-ivory-chikankari,NT-CH-06-S,S,Ivory,Cambric,Shirt/Trouser/Dupatta,11490,,12
+mehtab-ivory-chikankari,NT-CH-06-M,M,Ivory,Cambric,Shirt/Trouser/Dupatta,11490,,10
+mehtab-ivory-chikankari,NT-CH-06-L,L,Ivory,Cambric,Shirt/Trouser/Dupatta,11490,,8
+mehtab-ivory-chikankari,NT-CH-06-XL,XL,Ivory,Cambric,Shirt/Trouser/Dupatta,11490,,4
+noorani-silver-tissue-formal,NT-WE-07-XS,XS,Steel Grey,Organza,Shirt/Trouser/Dupatta,25990,,4
+noorani-silver-tissue-formal,NT-WE-07-S,S,Steel Grey,Organza,Shirt/Trouser/Dupatta,25990,,0
+noorani-silver-tissue-formal,NT-WE-07-M,M,Steel Grey,Organza,Shirt/Trouser/Dupatta,25990,,0
+noorani-silver-tissue-formal,NT-WE-07-L,L,Steel Grey,Organza,Shirt/Trouser/Dupatta,25990,,3
+noorani-silver-tissue-formal,NT-WE-07-XL,XL,Steel Grey,Organza,Shirt/Trouser/Dupatta,25990,,2
+chandni-emerald-velvet,NT-WE-08-XS,XS,Emerald Pine,Velvet,Shirt/Trouser/Shawl,28990,,3
+chandni-emerald-velvet,NT-WE-08-S,S,Emerald Pine,Velvet,Shirt/Trouser/Shawl,28990,,5
+chandni-emerald-velvet,NT-WE-08-M,M,Emerald Pine,Velvet,Shirt/Trouser/Shawl,28990,,4
+chandni-emerald-velvet,NT-WE-08-L,L,Emerald Pine,Velvet,Shirt/Trouser/Shawl,28990,,3
+chandni-emerald-velvet,NT-WE-08-XL,XL,Emerald Pine,Velvet,Shirt/Trouser/Shawl,28990,,2
+mahrukh-rose-zari-suit,NT-WE-09-XS,XS,Antique Rose,Raw Silk,Shirt/Trouser/Dupatta,19593,27990,2
+mahrukh-rose-zari-suit,NT-WE-09-S,S,Antique Rose,Raw Silk,Shirt/Trouser/Dupatta,19593,27990,4
+mahrukh-rose-zari-suit,NT-WE-09-M,M,Antique Rose,Raw Silk,Shirt/Trouser/Dupatta,19593,27990,3
+mahrukh-rose-zari-suit,NT-WE-09-L,L,Antique Rose,Raw Silk,Shirt/Trouser/Dupatta,19593,27990,0
+mahrukh-rose-zari-suit,NT-WE-09-XL,XL,Antique Rose,Raw Silk,Shirt/Trouser/Dupatta,19593,27990,2
+badam-beige-unstitched,NT-US-10,Unstitched,Beige Sand,Lawn,Shirt/Dupatta/Trouser,7693,10990,24
+kesar-mustard-marina,NT-US-11,Unstitched,Ochre Mustard,Marina Twill,Shirt/Shawl/Trouser,6490,,30
+feroza-teal-jacquard,NT-US-12,Unstitched,Peacock Teal,Jacquard,Shirt/Dupatta/Trouser,9990,,19
+afsana-plum-viscose,NT-US-13,Unstitched,Deep Plum,Viscose,Shirt/Shawl/Trouser,7290,,22
+sitara-champagne-bridal,NT-WE-14-XS,XS,Champagne Gold,Organza,Shirt/Trouser/Dupatta,14995,29990,0
+sitara-champagne-bridal,NT-WE-14-S,S,Champagne Gold,Organza,Shirt/Trouser/Dupatta,14995,29990,0
+sitara-champagne-bridal,NT-WE-14-M,M,Champagne Gold,Organza,Shirt/Trouser/Dupatta,14995,29990,0
+sitara-champagne-bridal,NT-WE-14-L,L,Champagne Gold,Organza,Shirt/Trouser/Dupatta,14995,29990,0
+sitara-champagne-bridal,NT-WE-14-XL,XL,Champagne Gold,Organza,Shirt/Trouser/Dupatta,14995,29990,0
+roshni-cobalt-kurta,NT-ES-15-XS,XS,Cobalt Blue,Lawn,Shirt,3493,4990,9
+roshni-cobalt-kurta,NT-ES-15-S,S,Cobalt Blue,Lawn,Shirt,3493,4990,15
+roshni-cobalt-kurta,NT-ES-15-M,M,Cobalt Blue,Lawn,Shirt,3493,4990,12
+roshni-cobalt-kurta,NT-ES-15-L,L,Cobalt Blue,Lawn,Shirt,3493,4990,8
+roshni-cobalt-kurta,NT-ES-15-XL,XL,Cobalt Blue,Lawn,Shirt,3493,4990,5
+needle-touch-gift-card,NT-GC-01-1,"Rs. 5,000",Ivory & Gold,Digital,Digital Voucher,5000,,999
+needle-touch-gift-card,NT-GC-01-2,"Rs. 10,000",Ivory & Gold,Digital,Digital Voucher,10000,,999
+needle-touch-gift-card,NT-GC-01-3,"Rs. 15,000",Ivory & Gold,Digital,Digital Voucher,15000,,999
+needle-touch-gift-card,NT-GC-01-4,"Rs. 25,000",Ivory & Gold,Digital,Digital Voucher,25000,,999
+gulshan-blush-separates,NT-MS-17-Shirt & Shalwar - XS,Shirt & Shalwar - XS,Antique Rose,Crepe,Shirt & Shalwar / Dupatta,9990,,10
+gulshan-blush-separates,NT-MS-17-Shirt & Shalwar - S,Shirt & Shalwar - S,Antique Rose,Crepe,Shirt & Shalwar / Dupatta,9990,,14
+gulshan-blush-separates,NT-MS-17-Shirt & Shalwar - M,Shirt & Shalwar - M,Antique Rose,Crepe,Shirt & Shalwar / Dupatta,9990,,12
+gulshan-blush-separates,NT-MS-17-Shirt & Shalwar - L,Shirt & Shalwar - L,Antique Rose,Crepe,Shirt & Shalwar / Dupatta,10490,,8
+gulshan-blush-separates,NT-MS-17-Dupatta - Free Size,Dupatta - Free Size,Antique Rose,Crepe,Shirt & Shalwar / Dupatta,3990,,18

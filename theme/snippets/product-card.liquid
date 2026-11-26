@@ -1,0 +1,142 @@
+{%- liquid
+  assign card_product = product
+  assign first_variant = card_product.selected_or_first_available_variant | default: card_product.variants.first
+  assign primary_img = card_product.featured_image | default: card_product.images.first
+  assign secondary_img = card_product.images[1] | default: primary_img
+  assign compare_at = card_product.compare_at_price | default: 0
+  assign current_price = card_product.price | default: 0
+  assign discount_pct = 0
+  if compare_at > current_price and compare_at > 0
+    assign diff = compare_at | minus: current_price
+    assign discount_pct = diff | times: 100 | divided_by: compare_at | round
+  endif
+  assign piece_subtitle = card_product.metafields.needle_touch.pieces | default: card_product.type
+  assign is_rtw = false
+  if card_product.variants.size > 1 and card_product.options_with_values.first.name != 'Denomination' and card_product.type != 'Gift Card'
+    assign is_rtw = true
+  endif
+-%}
+
+<article class="z-card" data-product-handle="{{ card_product.handle }}" data-product-id="{{ card_product.id }}">
+  <div class="z-card__media" data-card-images='[{%- for img in card_product.images -%}{{ img | image_url: width: 800 | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}]' data-card-idx="0">
+    <a href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}">
+      {%- if primary_img -%}
+        <img
+          class="z-card__img z-card__img--primary"
+          src="{{ primary_img | image_url: width: 800 }}"
+          alt="{{ card_product.title | escape }}"
+          width="800"
+          height="1200"
+          decoding="async"
+        >
+      {%- else -%}
+        <img
+          class="z-card__img z-card__img--primary"
+          src="{{ 'prod-neelum-1.webp' | asset_url }}"
+          alt="{{ card_product.title | escape }}"
+          width="800"
+          height="1200"
+          decoding="async"
+        >
+      {%- endif -%}
+
+      {%- if secondary_img and secondary_img != primary_img -%}
+        <img
+          class="z-card__img z-card__img--secondary"
+          src="{{ secondary_img | image_url: width: 800 }}"
+          alt="{{ card_product.title | escape }} alternate view"
+          width="800"
+          height="1200"
+          decoding="async"
+        >
+      {%- endif -%}
+    </a>
+
+    <div class="z-card__badges">
+      {%- if card_product.type != blank -%}
+        <span class="z-badge z-badge--category">{{ card_product.type }}</span>
+      {%- else -%}
+        <span></span>
+      {%- endif -%}
+
+      {%- if card_product.available == false -%}
+        <span class="z-badge z-badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif discount_pct > 0 -%}
+        <span class="z-badge z-badge--sale">{{ discount_pct }}% Off</span>
+      {%- elsif card_product.tags contains 'new' or card_product.tags contains 'New' -%}
+        <span class="z-badge z-badge--new">New</span>
+      {%- endif -%}
+    </div>
+
+    <div class="z-card__tools">
+      {%- if settings.enable_quick_view -%}
+        <button
+          type="button"
+          class="z-card__tool-btn"
+          data-quick-view="{{ card_product.handle }}"
+          aria-label="{{ 'products.product.quick_view' | t }}: {{ card_product.title | escape }}"
+          title="{{ 'products.product.quick_view' | t }}"
+        >
+          {%- render 'icons', icon: 'eye' -%}
+        </button>
+      {%- endif -%}
+      {%- if settings.enable_wishlist -%}
+        <button
+          type="button"
+          class="z-card__tool-btn"
+          data-wishlist-toggle="{{ card_product.handle }}"
+          aria-label="{{ 'products.product.wishlist_add' | t }}: {{ card_product.title | escape }}"
+          title="{{ 'products.product.wishlist_add' | t }}"
+        >
+          {%- render 'icons', icon: 'heart' -%}
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- if card_product.images.size > 1 -%}
+      <button type="button" class="z-card__arrow z-card__arrow--prev" data-card-slide="-1" aria-label="Previous image">
+        {%- render 'icons', icon: 'chevron-left' -%}
+      </button>
+      <button type="button" class="z-card__arrow z-card__arrow--next" data-card-slide="1" aria-label="Next image">
+        {%- render 'icons', icon: 'chevron-right' -%}
+      </button>
+    {%- endif -%}
+
+    {%- if settings.enable_quick_size_bar and card_product.available -%}
+      <div class="z-card__quickbar">
+        {%- if is_rtw -%}
+          {%- for variant in card_product.variants -%}
+            <button
+              type="button"
+              class="z-card__size-btn"
+              data-quick-add-variant="{{ variant.id }}"
+              {% unless variant.available %}disabled{% endunless %}
+              aria-label="Add {{ card_product.title | escape }} size {{ variant.title | escape }}"
+            >
+              {{ variant.option1 | default: variant.title }}
+            </button>
+          {%- endfor -%}
+        {%- else -%}
+          <button
+            type="button"
+            class="z-card__add-pill"
+            data-quick-add-variant="{{ first_variant.id }}"
+          >
+            {%- render 'icons', icon: 'bag' -%}
+            <span>ADD</span>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="z-card__info">
+    <a class="z-card__title" href="{{ card_product.url }}">{{ card_product.title }}</a>
+    {%- if piece_subtitle != blank -%}
+      <div class="z-card__pieces">{{ piece_subtitle }}</div>
+    {%- endif -%}
+    <div class="z-card__price">
+      {%- render 'price', product: card_product -%}
+    </div>
+  </div>
+</article>

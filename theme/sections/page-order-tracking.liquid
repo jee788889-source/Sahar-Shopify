@@ -1,0 +1,27 @@
+<div class="z-page-banner">
+  <h1>Track Your Order</h1>
+</div>
+<section class="z-container">
+  <div class="z-form-card">
+    <p style="margin-bottom: 18px;">Enter your Needle Touch order number (e.g. <strong>#NT-1042</strong>) and email address to view live dispatch status.</p>
+    <form id="z-track-order-form">
+      <div class="z-field">
+        <label for="TrackOrderId">Order Number</label>
+        <input type="text" id="TrackOrderId" placeholder="#NT-1042" required>
+      </div>
+      <div class="z-field">
+        <label for="TrackEmail">Email or Phone</label>
+        <input type="text" id="TrackEmail" placeholder="concierge@needletouch.pk" required>
+      </div>
+      <button type="submit" class="z-btn z-btn--primary z-btn--full">Track Shipment</button>
+    </form>
+    <div id="z-track-result" style="margin-top: 20px; padding: 14px; background: var(--z-surface-warm); display: none;"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Order Tracking",
+  "settings": []
+}
+{% endschema %}

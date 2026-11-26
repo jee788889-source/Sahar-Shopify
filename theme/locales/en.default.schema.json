@@ -1,0 +1,13 @@
+{
+  "settings_schema": {
+    "brand": {
+      "name": "Brand & Logos"
+    },
+    "colors": {
+      "name": "Colors"
+    },
+    "typography": {
+      "name": "Typography"
+    }
+  }
+}

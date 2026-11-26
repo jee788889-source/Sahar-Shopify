@@ -1,0 +1,167 @@
+{
+  "sections": {
+    "hero_slideshow": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "fallback_asset": "hero-khaddar-coords.webp",
+            "title": "PRET",
+            "script_subtitle": "Essentials",
+            "caption": "EMBROIDERED KHADDAR CO-ORDS",
+            "cta_label": "SHOP NOW",
+            "cta_link": "/collections/ready-to-wear"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "fallback_asset": "hero-winter-edit.webp",
+            "title": "WINTER '26",
+            "script_subtitle": "Embroidered Edit",
+            "caption": "SHAWL & KHADDAR THREE-PIECE",
+            "cta_label": "SHOP NOW",
+            "cta_link": "/collections/winter"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "fallback_asset": "hero-solid-crepe.webp",
+            "title": "SOLID CREPE",
+            "script_subtitle": "Minimalist Pret",
+            "caption": "SOLIDS | 2 PIECE",
+            "cta_label": "SHOP NOW",
+            "cta_link": "/collections/essentials"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2", "slide_3"],
+      "settings": {
+        "autoplay": true
+      }
+    },
+    "new_arrivals": {
+      "type": "new-arrivals-carousel",
+      "settings": {
+        "heading": "New Arrivals",
+        "view_all_label": "View All",
+        "collection": "new-arrivals",
+        "products_limit": 8
+      }
+    },
+    "split_unstitched_rtw": {
+      "type": "editorial-split-banner",
+      "blocks": {
+        "unstitched": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "banner-unstitched.webp",
+            "title": "UNSTITCHED",
+            "cta_label": "SHOP NOW",
+            "link": "/collections/unstitched"
+          }
+        },
+        "rtw": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "banner-rtw.webp",
+            "title": "READY TO WEAR",
+            "cta_label": "SHOP NOW",
+            "link": "/collections/ready-to-wear"
+          }
+        }
+      },
+      "block_order": ["unstitched", "rtw"]
+    },
+    "split_essentials_luxury": {
+      "type": "editorial-split-banner",
+      "blocks": {
+        "essentials": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "banner-essentials.webp",
+            "title": "ESSENTIALS",
+            "cta_label": "SHOP NOW",
+            "link": "/collections/essentials"
+          }
+        },
+        "luxury": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "banner-luxury.webp",
+            "title": "LUXURY",
+            "cta_label": "SHOP NOW",
+            "link": "/collections/luxury"
+          }
+        }
+      },
+      "block_order": ["essentials", "luxury"]
+    },
+    "matching_separates": {
+      "type": "editorial-full-banner",
+      "settings": {
+        "fallback_asset": "banner-separates.webp",
+        "title": "MATCHING SEPARATES",
+        "cta_label": "SHOP NOW",
+        "link": "/collections/matching-separates"
+      }
+    },
+    "shop_by_fabric": {
+      "type": "shop-by-fabric",
+      "blocks": {
+        "khaddar": { "type": "fabric", "settings": { "collection": "khaddar", "fallback_asset": "fabric-khaddar.webp", "title": "Khaddar", "link": "/collections/khaddar" } },
+        "crepe": { "type": "fabric", "settings": { "collection": "crepe", "fallback_asset": "fabric-crepe.webp", "title": "Crepe", "link": "/collections/crepe" } },
+        "cross-hatch": { "type": "fabric", "settings": { "collection": "cross-hatch", "fallback_asset": "fabric-cross-hatch.webp", "title": "Cross Hatch", "link": "/collections/cross-hatch" } },
+        "viscose": { "type": "fabric", "settings": { "collection": "viscose", "fallback_asset": "fabric-viscose.webp", "title": "Viscose", "link": "/collections/viscose" } },
+        "marina-twill": { "type": "fabric", "settings": { "collection": "marina-twill", "fallback_asset": "fabric-marina.webp", "title": "Marina Twill", "link": "/collections/marina-twill" } },
+        "cambric": { "type": "fabric", "settings": { "collection": "cambric", "fallback_asset": "fabric-cambric.webp", "title": "Cambric", "link": "/collections/cambric" } },
+        "cotton": { "type": "fabric", "settings": { "collection": "cotton", "fallback_asset": "fabric-cotton.webp", "title": "Cotton", "link": "/collections/cotton" } },
+        "self-jacquard": { "type": "fabric", "settings": { "collection": "self-jacquard", "fallback_asset": "fabric-self-jacquard.webp", "title": "Self Jacquard", "link": "/collections/self-jacquard" } },
+        "lawn": { "type": "fabric", "settings": { "collection": "lawn", "fallback_asset": "fabric-lawn.webp", "title": "Lawn", "link": "/collections/lawn" } },
+        "raw-silk": { "type": "fabric", "settings": { "collection": "raw-silk", "fallback_asset": "fabric-raw-silk.webp", "title": "Raw Silk", "link": "/collections/raw-silk" } },
+        "velvet": { "type": "fabric", "settings": { "collection": "velvet", "fallback_asset": "fabric-velvet.webp", "title": "Velvet", "link": "/collections/velvet" } },
+        "dobby-jacquard": { "type": "fabric", "settings": { "collection": "dobby-jacquard", "fallback_asset": "fabric-dobby-jacquard.webp", "title": "Dobby Jacquard", "link": "/collections/dobby-jacquard" } },
+        "organza": { "type": "fabric", "settings": { "collection": "organza", "fallback_asset": "fabric-organza.webp", "title": "Organza", "link": "/collections/organza" } },
+        "jacquard": { "type": "fabric", "settings": { "collection": "jacquard", "fallback_asset": "fabric-jacquard.webp", "title": "Jacquard", "link": "/collections/jacquard" } }
+      },
+      "block_order": ["khaddar", "crepe", "cross-hatch", "viscose", "marina-twill", "cambric", "cotton", "self-jacquard", "lawn", "raw-silk", "velvet", "dobby-jacquard", "organza", "jacquard"],
+      "settings": {
+        "heading": "Shop by Fabric",
+        "view_all_label": "View All"
+      }
+    },
+    "occasion_wear": {
+      "type": "editorial-full-banner",
+      "settings": {
+        "fallback_asset": "hero-occasion-wear.webp",
+        "title": "OCCASION WEAR BY NEEDLE TOUCH",
+        "cta_label": "SHOP NOW",
+        "link": "/collections/occasion-wear"
+      }
+    },
+    "customer_reviews": {
+      "type": "customer-reviews",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "author": "Ayesha K.", "quote": "The khaddar texture and tonal embroidery on the Neelum co-ord feel truly boutique. Zero shrinkage after wash.", "rating": 5 } },
+        "r2": { "type": "review", "settings": { "author": "Mahnoor R.", "quote": "Ordered Noorani for a dholki in Islamabad—delivered in 3 days and the organza drape looks effortless.", "rating": 5 } },
+        "r3": { "type": "review", "settings": { "author": "Sana T.", "quote": "Love how true-to-size the Ready-to-Wear cuts are. The Sage Crepe set is my new travel staple.", "rating": 5 } }
+      },
+      "block_order": ["r1", "r2", "r3"],
+      "settings": {
+        "heading": "Customer Reviews"
+      }
+    }
+  },
+  "order": [
+    "hero_slideshow",
+    "new_arrivals",
+    "split_unstitched_rtw",
+    "split_essentials_luxury",
+    "matching_separates",
+    "shop_by_fabric",
+    "occasion_wear",
+    "customer_reviews"
+  ]
+}

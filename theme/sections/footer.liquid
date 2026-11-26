@@ -1,0 +1,114 @@
+{%- liquid
+  assign col1_links = linklists[section.settings.col1_menu].links
+  assign col2_links = linklists[section.settings.col2_menu].links
+-%}
+
+<footer class="z-footer">
+  <div class="z-container">
+    <div class="z-footer__grid">
+      <div>
+        <h3 class="z-footer__title">{{ section.settings.col1_title }}</h3>
+        {%- if settings.logo_dark != blank -%}
+          <img class="z-footer__logo" src="{{ settings.logo_dark | image_url: width: 240 }}" alt="{{ settings.brand_name | default: shop.name | escape }}" width="140" height="68" loading="lazy">
+        {%- else -%}
+          <img class="z-footer__logo" src="{{ 'needle-touch-logo-dark.png' | asset_url }}" alt="{{ settings.brand_name | default: 'Needle Touch' }}" width="140" height="68" loading="lazy">
+        {%- endif -%}
+        <ul class="z-footer__list">
+          {%- for link in col1_links -%}
+            <li><a class="z-footer__link" href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="z-footer__title">{{ section.settings.col2_title }}</h3>
+        <ul class="z-footer__list">
+          {%- for link in col2_links -%}
+            <li><a class="z-footer__link" href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="z-footer__title">{{ section.settings.col3_title }}</h3>
+        <ul class="z-footer__list">
+          <li><a class="z-footer__link" href="/pages/contact-us">Contact us</a></li>
+          <li><a class="z-footer__link" href="/pages/track-order">Track Order</a></li>
+          <li class="z-footer__care-item">
+            <span>For Chats:</span>
+            <a href="https://wa.me/{{ settings.whatsapp_number | default: '923000004120' }}" target="_blank" rel="noopener">+{{ settings.whatsapp_number | default: '923000004120' }}</a>
+          </li>
+          <li class="z-footer__care-item">
+            <span>For Calls:</span>
+            <a href="tel:{{ settings.phone_calls | default: '+923000004121' }}">{{ settings.phone_calls | default: '+92 300 000 4121' }}</a>
+          </li>
+          <li class="z-footer__care-item">
+            <a href="mailto:{{ settings.support_email | default: 'concierge@needletouch.pk' }}">{{ settings.support_email | default: 'concierge@needletouch.pk' }}</a>
+          </li>
+          {%- if settings.instagram_url != blank or settings.facebook_url != blank or settings.tiktok_url != blank or settings.pinterest_url != blank or settings.youtube_url != blank -%}
+          <li class="z-footer__socials">
+            {%- if settings.instagram_url != blank -%}
+              <a href="{{ settings.instagram_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram (@itx._.mian.ali)" title="@itx._.mian.ali">{%- render 'icons', icon: 'instagram' -%}</a>
+            {%- endif -%}
+            {%- if settings.facebook_url != blank -%}
+              <a href="{{ settings.facebook_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{%- render 'icons', icon: 'facebook' -%}</a>
+            {%- endif -%}
+            {%- if settings.tiktok_url != blank -%}
+              <a href="{{ settings.tiktok_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">{%- render 'icons', icon: 'tiktok' -%}</a>
+            {%- endif -%}
+            {%- if settings.pinterest_url != blank -%}
+              <a href="{{ settings.pinterest_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">{%- render 'icons', icon: 'pinterest' -%}</a>
+            {%- endif -%}
+            {%- if settings.youtube_url != blank -%}
+              <a href="{{ settings.youtube_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">{%- render 'icons', icon: 'youtube' -%}</a>
+            {%- endif -%}
+          </li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="z-footer__title">{{ section.settings.col4_title }}</h3>
+        <p style="margin-bottom: 10px;">{{ section.settings.newsletter_text }}</p>
+        <form class="z-footer__newsletter-form" data-newsletter-form>
+          <label for="z-footer-email" class="z-sr-only">Email address</label>
+          <input id="z-footer-email" class="z-footer__newsletter-input" type="email" name="contact[email]" placeholder="{{ 'sections.footer.newsletter_placeholder' | t }}" required>
+          <button type="submit" class="z-footer__newsletter-btn" aria-label="Subscribe">
+            {%- render 'icons', icon: 'arrow-right' -%}
+          </button>
+        </form>
+        <div class="z-newsletter-msg" style="margin-top: 8px; font-size: 12.5px; color: var(--z-success); display: none;"></div>
+      </div>
+    </div>
+
+    <div class="z-footer__bottom">
+      <div class="z-footer__payments">
+        <img src="{{ 'payment-mastercard.svg' | asset_url }}" alt="Mastercard" width="44" height="28" loading="lazy">
+        <img src="{{ 'payment-visa.svg' | asset_url }}" alt="Visa" width="44" height="28" loading="lazy">
+        <img src="{{ 'payment-cod.svg' | asset_url }}" alt="Cash on Delivery" width="44" height="28" loading="lazy">
+      </div>
+      <div class="z-footer__legal-row">
+        <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: 'Needle Touch' }}. All rights reserved.</span>
+        {%- assign dev_credit = settings.developer_attribution | default: 'Developed by Ali Hamza' -%}
+        {%- if dev_credit != blank -%}
+          <span class="z-footer__dev-credit">{{ dev_credit }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "col1_title", "label": "Column 1 heading", "default": "About the brand" },
+    { "type": "link_list", "id": "col1_menu", "label": "Column 1 menu", "default": "footer-about" },
+    { "type": "text", "id": "col2_title", "label": "Column 2 heading", "default": "Information" },
+    { "type": "link_list", "id": "col2_menu", "label": "Column 2 menu", "default": "footer-info" },
+    { "type": "text", "id": "col3_title", "label": "Column 3 heading", "default": "Customer Care" },
+    { "type": "text", "id": "col4_title", "label": "Column 4 heading", "default": "Newsletter Signup" },
+    { "type": "text", "id": "newsletter_text", "label": "Newsletter prompt", "default": "Subscribe to our newsletter" }
+  ]
+}
+{% endschema %}

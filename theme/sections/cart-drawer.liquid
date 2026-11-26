@@ -1,0 +1,102 @@
+<aside class="z-drawer z-drawer--right" id="z-cart-drawer" aria-label="Shopping Cart" aria-hidden="true">
+  <div class="z-drawer__head">
+    <h2 class="z-drawer__title">{{ 'cart.general.title' | t }}</h2>
+    <button type="button" class="z-drawer__close" data-close-drawers aria-label="{{ 'general.accessibility.close' | t }}">
+      {%- render 'icons', icon: 'close' -%}
+    </button>
+  </div>
+
+  <div class="z-drawer__body" id="z-cart-drawer-body">
+    <div data-cart-items>
+      {%- if cart.item_count == 0 -%}
+        <div style="text-align: center; padding: 48px 16px;">
+          <p style="margin-bottom: 18px; color: var(--z-ink-body);">{{ 'cart.general.empty' | t }}</p>
+          <a href="/collections/all" class="z-btn z-btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
+        </div>
+      {%- else -%}
+        {%- for item in cart.items -%}
+          <div class="z-cart-item" data-cart-line="{{ forloop.index }}">
+            <img class="z-cart-item__img" src="{{ item.image | image_url: width: 240 }}" alt="{{ item.product_title | escape }}" width="82" height="123" loading="lazy">
+            <div>
+              <a class="z-cart-item__title" href="{{ item.url }}">{{ item.product_title }}</a>
+              {%- unless item.product.has_only_default_variant -%}
+                <div class="z-cart-item__variant">{{ item.variant_title }}</div>
+              {%- endunless -%}
+              <div class="z-cart-item__price">{{ item.final_line_price | money_without_trailing_zeros }}</div>
+              <div class="z-cart-item__controls">
+                <div class="z-qty-mini">
+                  <button type="button" data-cart-qty="{{ forloop.index }}" data-delta="-1" aria-label="Decrease quantity">&minus;</button>
+                  <span>{{ item.quantity }}</span>
+                  <button type="button" data-cart-qty="{{ forloop.index }}" data-delta="1" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" data-cart-remove="{{ forloop.index }}" aria-label="{{ 'cart.general.remove' | t }}" title="{{ 'cart.general.remove' | t }}">
+                  {%- render 'icons', icon: 'trash' -%}
+                </button>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <button type="button" class="z-cart-note-toggle" data-cart-note-toggle>
+      {{ 'cart.general.order_note' | t }}
+    </button>
+    <div id="z-cart-note-panel" style="display: none; margin-bottom: 14px;">
+      <textarea id="z-cart-note-input" rows="3" style="width: 100%; padding: 10px; border: 1px solid var(--z-border);" placeholder="{{ 'cart.general.note_placeholder' | t }}">{{ cart.note }}</textarea>
+      <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <button type="button" class="z-btn z-btn--primary" style="flex: 1;" data-save-cart-note>{{ 'cart.general.save_note' | t }}</button>
+        <button type="button" class="z-btn z-btn--outline" data-cart-note-toggle>{{ 'cart.general.cancel' | t }}</button>
+      </div>
+    </div>
+
+    <div class="z-cart-upsell">
+      <div class="z-cart-upsell__heading">{{ 'cart.general.upsell_title' | t }}</div>
+      <div id="z-cart-upsell-list" style="display: grid; gap: 8px;">
+        {%- assign upsell_coll = collections['new-arrivals'] | default: collections.all -%}
+        {%- for prod in upsell_coll.products limit: 2 -%}
+          <div class="z-cart-upsell__card">
+            <img src="{{ prod.featured_image | image_url: width: 140 }}" alt="{{ prod.title | escape }}" width="58" height="87" loading="lazy">
+            <div>
+              <a href="{{ prod.url }}" style="font-size: 13px; font-weight: 500; display: block;">{{ prod.title }}</a>
+              <div style="font-size: 12.5px; color: var(--z-ink-price);">{%- render 'price', product: prod -%}</div>
+            </div>
+            <button type="button" data-quick-view="{{ prod.handle }}" aria-label="{{ 'products.product.quick_view' | t }}" style="width: 32px; height: 32px; background: #000; color: #fff; display: inline-flex; align-items: center; justify-content: center;">
+              {%- render 'icons', icon: 'eye' -%}
+            </button>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="z-drawer__foot">
+    <div class="z-cart-subtotal">
+      <span>{{ 'cart.general.subtotal' | t }}:</span>
+      <span data-cart-subtotal>{{ cart.total_price | money_without_trailing_zeros }}</span>
+    </div>
+
+    {%- if settings.enable_cart_terms -%}
+      <label class="z-terms-check">
+        <input type="checkbox" id="z-drawer-terms" checked>
+        <span>I agree with the <a href="/pages/terms-conditions">terms and conditions</a>.</span>
+      </label>
+    {%- endif -%}
+
+    <div class="z-cart-foot-btns">
+      <a href="/cart" class="z-btn z-btn--outline z-btn--full">VIEW SHOPPING BAG</a>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="z-btn z-btn--primary z-btn--full" data-checkout-btn>
+          {{ 'cart.general.checkout' | t }}
+        </button>
+      </form>
+    </div>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": []
+}
+{% endschema %}

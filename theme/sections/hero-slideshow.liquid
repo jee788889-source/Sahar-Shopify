@@ -1,0 +1,131 @@
+<section class="z-hero" data-hero-slider>
+  <div class="z-hero__track">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign slide_img = block.settings.fallback_asset | default: 'hero-khaddar-coords.webp'
+      -%}
+      <div class="z-hero__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <img
+            class="z-hero__img"
+            src="{{ block.settings.image | image_url: width: 1920 }}"
+            alt="{{ block.settings.title | escape }}"
+            width="1600"
+            height="900"
+            {% if forloop.first %}fetchpriority="high"{% else %}decoding="async"{% endif %}
+          >
+        {%- else -%}
+          <img
+            class="z-hero__img"
+            src="{{ slide_img | asset_url }}"
+            alt="{{ block.settings.title | escape }}"
+            width="1600"
+            height="900"
+            {% if forloop.first %}fetchpriority="high"{% else %}decoding="async"{% endif %}
+          >
+        {%- endif -%}
+        <div class="z-hero__scrim"></div>
+        <div class="z-hero__content">
+          {%- if block.settings.title != blank -%}
+            <h2 class="z-hero__title">{{ block.settings.title }}</h2>
+          {%- endif -%}
+          {%- if block.settings.script_subtitle != blank -%}
+            <div class="z-hero__script">{{ block.settings.script_subtitle }}</div>
+          {%- endif -%}
+          {%- if block.settings.caption != blank -%}
+            <div class="z-hero__sub">{{ block.settings.caption }}</div>
+          {%- endif -%}
+          {%- if block.settings.cta_label != blank -%}
+            <a class="z-btn z-btn--pill" href="{{ block.settings.cta_link | default: '/collections/new-arrivals' }}">
+              {{ block.settings.cta_label }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <button type="button" class="z-hero__arrow z-hero__arrow--prev" data-hero-prev aria-label="{{ 'general.accessibility.previous' | t }}">
+      {%- render 'icons', icon: 'chevron-left' -%}
+    </button>
+    <button type="button" class="z-hero__arrow z-hero__arrow--next" data-hero-next aria-label="{{ 'general.accessibility.next' | t }}">
+      {%- render 'icons', icon: 'chevron-right' -%}
+    </button>
+    <div class="z-hero__dots">
+      {%- for block in section.blocks -%}
+        <button type="button" class="z-hero__dot{% if forloop.first %} is-active{% endif %}" data-hero-dot="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero Slideshow",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate slides",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Campaign Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Desktop Banner Image" },
+        { "type": "text", "id": "fallback_asset", "label": "Bundled Asset Filename", "default": "hero-khaddar-coords.webp" },
+        { "type": "text", "id": "title", "label": "Headline", "default": "PRET" },
+        { "type": "text", "id": "script_subtitle", "label": "Italic Subheading", "default": "Essentials" },
+        { "type": "text", "id": "caption", "label": "Collection Tagline", "default": "EMBROIDERED KHADDAR CO-ORDS" },
+        { "type": "text", "id": "cta_label", "label": "Button Label", "default": "SHOP NOW" },
+        { "type": "url", "id": "cta_link", "label": "Button Link", "default": "/collections/ready-to-wear" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Slideshow",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "fallback_asset": "hero-khaddar-coords.webp",
+            "title": "PRET",
+            "script_subtitle": "Essentials",
+            "caption": "EMBROIDERED KHADDAR CO-ORDS",
+            "cta_label": "SHOP NOW",
+            "cta_link": "/collections/ready-to-wear"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "fallback_asset": "hero-winter-edit.webp",
+            "title": "WINTER '26",
+            "script_subtitle": "Embroidered Edit",
+            "caption": "SHAWL & KHADDAR THREE-PIECE",
+            "cta_label": "SHOP NOW",
+            "cta_link": "/collections/winter"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "fallback_asset": "hero-solid-crepe.webp",
+            "title": "SOLID CREPE",
+            "script_subtitle": "Minimalist Pret",
+            "caption": "EFFORTLESS TWO-PIECE SILHOUETTES",
+            "cta_label": "SHOP NOW",
+            "cta_link": "/collections/essentials"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

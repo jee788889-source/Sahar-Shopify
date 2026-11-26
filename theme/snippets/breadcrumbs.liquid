@@ -1,0 +1,9 @@
+<nav class="z-breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a>
+  <span aria-hidden="true">&rsaquo;</span>
+  {%- if template.name == 'product' and collection -%}
+    <a href="{{ collection.url }}">{{ collection.title }}</a>
+    <span aria-hidden="true">&rsaquo;</span>
+  {%- endif -%}
+  <span>{{ current_title }}</span>
+</nav>

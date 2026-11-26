@@ -1,0 +1,84 @@
+<div class="z-page-banner">
+  <h1>{{ 'customer.account.title' | t }}</h1>
+</div>
+<section class="z-container" style="padding-bottom: 72px;">
+  {%- if customer != blank -%}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--z-border); padding-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+      <div>
+        <strong style="font-size: 18px;">{{ customer.name | default: 'Needle Touch Member' }}</strong>
+        <div style="font-size: 13.5px; color: var(--z-ink-body);">{{ customer.email }}</div>
+      </div>
+      <a href="{{ routes.account_logout_url | default: '/account/logout' }}" class="z-btn z-btn--outline">{{ 'customer.account.logout' | t }}</a>
+    </div>
+
+    <div class="z-cart-summary-grid" style="margin-bottom: 24px;">
+      <div>
+        <h2 style="font-size: 20px; margin-top: 0;">{{ 'customer.account.orders_title' | t }}</h2>
+        <div id="z-account-orders">
+          {%- if customer.orders.size > 0 -%}
+            <table class="z-cart-table">
+              <thead><tr><th>Order</th><th>Date</th><th>Payment</th><th>Fulfillment &amp; Tracking</th><th>Total</th></tr></thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td><a href="{{ order.customer_url }}" style="text-decoration: underline;">{{ order.name }}</a></td>
+                    <td>{{ order.created_at | date: '%b %d, %Y' }}</td>
+                    <td>{{ order.financial_status_label }}</td>
+                    <td>
+                      {{ order.fulfillment_status_label }}
+                      {%- if order.tracking_number != blank -%}
+                        <div style="font-size: 12px; color: var(--z-ink-body); margin-top: 2px;">
+                          {{ order.courier_name | default: 'Courier' }}: {{ order.tracking_number }}
+                          {%- if order.tracking_url != blank -%} &bull; <a href="{{ order.tracking_url | escape }}" target="_blank" rel="noopener" style="text-decoration: underline;">Track</a>{%- endif -%}
+                        </div>
+                      {%- endif -%}
+                    </td>
+                    <td>{{ order.total_price | money_without_trailing_zeros }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          {%- else -%}
+            <p>{{ 'customer.account.no_orders' | t }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div style="border: 1px solid var(--z-border); padding: 20px; align-self: start;">
+        <h2 style="font-size: 18px; margin-top: 0;">Saved Delivery Addresses</h2>
+        {%- if customer.default_address != blank -%}
+          <p style="font-size: 13.5px; line-height: 1.7;">
+            {{ customer.default_address.address1 }}<br>
+            {{ customer.default_address.city }}{% if customer.default_address.province != blank %}, {{ customer.default_address.province }}{% elsif customer.default_address.zoneCode != blank %}, {{ customer.default_address.zoneCode }}{% endif %}<br>
+            {{ customer.default_address.country | default: customer.default_address.territoryCode }} {{ customer.default_address.zip }}<br>
+            {% if customer.default_address.phone != blank %}Phone: {{ customer.default_address.phone }}{% elsif customer.default_address.phoneNumber != blank %}Phone: {{ customer.default_address.phoneNumber }}{% endif %}
+          </p>
+        {%- else -%}
+          <p style="font-size: 13.5px; color: var(--z-ink-body);">No saved delivery address on your Shopify customer profile yet.</p>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- else -%}
+    <div class="z-form-card" style="max-width: 640px; text-align: center;">
+      <h2 style="margin-top: 0; font-size: 24px;">Shopify Customer Account</h2>
+      <p style="color: var(--z-ink-body); margin-bottom: 20px; line-height: 1.6;">
+        Customer sign-in, email verification codes, saved addresses, and order history use Shopify&rsquo;s passwordless New Customer Accounts (no TOTP Authenticator or local password database).
+        {%- unless shopify_connected -%}
+          <br><br><strong>Requires Shopify Customer Accounts Setup:</strong> Set <code>SHOPIFY_STORE_DOMAIN</code>, <code>SHOPIFY_SHOP_ID</code>, and <code>SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID</code> on the server and whitelist <code>/account/callback</code>.
+        {%- endunless -%}
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="{{ routes.account_login_url | default: '/account/login' }}" class="z-btn z-btn--primary">Sign In</a>
+        <a href="{{ routes.account_register_url | default: '/account/register' }}" class="z-btn z-btn--outline">Create Account</a>
+        <a href="/pages/track-order" class="z-btn z-btn--outline">Track an Order</a>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Customer Account",
+  "settings": []
+}
+{% endschema %}

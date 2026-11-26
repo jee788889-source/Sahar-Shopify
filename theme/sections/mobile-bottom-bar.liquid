@@ -1,0 +1,30 @@
+<nav class="z-mobile-bar" aria-label="Mobile Quick Navigation">
+  <button type="button" class="z-mobile-bar__item" data-open-drawer="z-mobile-nav-drawer">
+    {%- render 'icons', icon: 'menu' -%}
+    <span>Menu</span>
+  </button>
+  <button type="button" class="z-mobile-bar__item" data-open-drawer="z-search-drawer">
+    {%- render 'icons', icon: 'search' -%}
+    <span>Search</span>
+  </button>
+  <a class="z-mobile-bar__item" href="{{ routes.root_url | default: '/' }}">
+    {%- render 'icons', icon: 'home' -%}
+    <span>Home</span>
+  </a>
+  <a class="z-mobile-bar__item" href="{{ routes.account_url | default: '/account' }}">
+    {%- render 'icons', icon: 'account' -%}
+    <span>Account</span>
+  </a>
+  <a class="z-mobile-bar__item" href="/pages/wishlist">
+    {%- render 'icons', icon: 'heart' -%}
+    <span>Wishlist</span>
+    <span class="z-icon-count" data-wishlist-count style="top: 4px; right: 14px;">0</span>
+  </a>
+</nav>
+
+{% schema %}
+{
+  "name": "Mobile Bottom Bar",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,12 @@
+{%- assign target = product -%}
+{%- assign price = target.price | default: 0 -%}
+{%- assign compare_at = target.compare_at_price | default: 0 -%}
+
+<span class="z-price-wrap">
+  {%- if compare_at > price -%}
+    <span class="z-price--compare">{{ compare_at | money_without_trailing_zeros }}</span>
+    <span class="z-price--sale">{{ price | money_without_trailing_zeros }}</span>
+  {%- else -%}
+    <span>{{ price | money_without_trailing_zeros }}</span>
+  {%- endif -%}
+</span>

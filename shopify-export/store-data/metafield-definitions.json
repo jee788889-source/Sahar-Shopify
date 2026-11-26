@@ -1,0 +1,76 @@
+{
+  "metafields": [
+    {
+      "namespace": "needle_touch",
+      "key": "pieces",
+      "name": "Piece Composition",
+      "type": "single_line_text_field",
+      "owner_type": "PRODUCT",
+      "example": "Shirt/Culottes"
+    },
+    {
+      "namespace": "needle_touch",
+      "key": "piece_count",
+      "name": "Piece Count",
+      "type": "single_line_text_field",
+      "owner_type": "PRODUCT",
+      "example": "2 Pc"
+    },
+    {
+      "namespace": "needle_touch",
+      "key": "fabric",
+      "name": "Primary Fabric",
+      "type": "single_line_text_field",
+      "owner_type": "PRODUCT",
+      "example": "Khaddar"
+    },
+    {
+      "namespace": "needle_touch",
+      "key": "work_type",
+      "name": "Embellishment Type",
+      "type": "single_line_text_field",
+      "owner_type": "PRODUCT",
+      "example": "Embroidered"
+    },
+    {
+      "namespace": "needle_touch",
+      "key": "color",
+      "name": "Color Name",
+      "type": "single_line_text_field",
+      "owner_type": "PRODUCT",
+      "example": "Navy Blue"
+    },
+    {
+      "namespace": "needle_touch",
+      "key": "color_hex",
+      "name": "Color Swatch Hex",
+      "type": "color",
+      "owner_type": "PRODUCT",
+      "example": "#1B2E4B"
+    },
+    {
+      "namespace": "needle_touch",
+      "key": "fabric_breakdown",
+      "name": "Fabric Breakdown JSON",
+      "type": "json",
+      "owner_type": "PRODUCT",
+      "example": "[{\"part\":\"Shirt\",\"material\":\"Handloom Khaddar\"}]"
+    },
+    {
+      "namespace": "needle_touch",
+      "key": "size_chart_code",
+      "name": "Size Chart Code",
+      "type": "single_line_text_field",
+      "owner_type": "PRODUCT",
+      "example": "NT-RTW-COORDS"
+    },
+    {
+      "namespace": "needle_touch",
+      "key": "sub_pills",
+      "name": "Collection Sub-Filter Pills",
+      "type": "json",
+      "owner_type": "COLLECTION",
+      "example": "[{\"label\":\"Luxury\",\"url\":\"/collections/luxury\"}]"
+    }
+  ]
+}

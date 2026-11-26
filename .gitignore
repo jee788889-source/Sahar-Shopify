@@ -1,0 +1,12 @@
+node_modules/
+assets/_staging/
+assets/_uploaded_inspect/
+assets/uploads/
+assets/logo/_verify_*.png
+store-data/*.db*
+store-data/backups/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

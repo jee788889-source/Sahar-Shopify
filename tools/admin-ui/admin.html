@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Needle Touch &ndash; Store Management Dashboard</title>
+  <link rel="icon" type="image/png" href="/assets/needle-touch-favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Halant:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+</head>
+<body>
+  <div class="ad-shell">
+    <aside class="ad-sidebar" id="ad-sidebar">
+      <div class="ad-brand">
+        <img src="/assets/needle-touch-logo.png" alt="Needle Touch" id="ad-sidebar-logo">
+        <small>Store Management</small>
+      </div>
+      <nav class="ad-nav" id="ad-nav">
+        <div class="ad-nav-group">Catalog &amp; Commerce</div>
+        <button class="ad-nav-btn is-active" data-tab="overview">Overview</button>
+        <button class="ad-nav-btn" data-tab="products">Products &amp; Pricing</button>
+        <button class="ad-nav-btn" data-tab="collections">Collections &amp; Fabrics</button>
+        <button class="ad-nav-btn" data-tab="orders">Orders &amp; Inquiries</button>
+        <button class="ad-nav-btn" data-tab="customers">Customers (Shopify)</button>
+
+        <div class="ad-nav-group">Storefront &amp; Content</div>
+        <button class="ad-nav-btn" data-tab="homepage">Homepage Builder</button>
+        <button class="ad-nav-btn" data-tab="pages">Pages &amp; Privacy Policy</button>
+        <button class="ad-nav-btn" data-tab="navigation">Navigation Menus</button>
+        <button class="ad-nav-btn" data-tab="media">Media Library</button>
+        <button class="ad-nav-btn" data-tab="brand">Brand, Social &amp; WhatsApp</button>
+
+        <div class="ad-nav-group">Platform &amp; Security</div>
+        <button class="ad-nav-btn" data-tab="commerce-settings">Shipping, Payments &amp; SEO</button>
+        <button class="ad-nav-btn" data-tab="shopify">Shopify Integration</button>
+        <button class="ad-nav-btn" data-tab="security">Security, RBAC &amp; Sessions</button>
+        <button class="ad-nav-btn" data-tab="export">Export &amp; Backups</button>
+      </nav>
+    </aside>
+
+    <div class="ad-main">
+      <header class="ad-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="ad-btn ad-btn--out ad-btn--sm" id="ad-mobile-menu-btn">Menu</button>
+          <strong id="ad-view-title" style="font-size:16px;">Overview</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span id="ad-user-badge" style="font-size:12.5px;color:#555;"></span>
+          <a href="/" target="_blank" class="ad-btn ad-btn--out ad-btn--sm">Open Storefront</a>
+          <button type="button" class="ad-btn ad-btn--sm" id="ad-logout-btn">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="ad-content" id="ad-content">
+        <div class="ad-card">Loading Needle Touch dashboard...</div>
+      </main>
+    </div>
+  </div>
+
+  <div class="ad-modal-wrap" id="ad-modal-wrap">
+    <div class="ad-modal" id="ad-modal-body"></div>
+  </div>
+  <div class="ad-toast" id="ad-toast"></div>
+
+  <script src="/admin-assets/admin.js"></script>
+</body>
+</html>

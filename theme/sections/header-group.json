@@ -1,0 +1,67 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement_bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "enabled": true,
+        "text": "Pret Essentials Emb Khaddar Co-ords live now",
+        "link": "/collections/ready-to-wear",
+        "bg_color": "#fef9e8",
+        "text_color": "#000000"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "transparent_on_home": true,
+        "enable_sticky": true,
+        "menu": "main-menu"
+      },
+      "blocks": {
+        "tile_new": {
+          "type": "mega_tile",
+          "settings": {
+            "menu_title": "New Arrivals",
+            "fallback_asset": "banner-rtw.webp",
+            "label": "View All New Arrivals",
+            "link": "/collections/new-arrivals"
+          }
+        },
+        "tile_rtw": {
+          "type": "mega_tile",
+          "settings": {
+            "menu_title": "Ready to Wear",
+            "fallback_asset": "banner-essentials.webp",
+            "label": "View All Pret",
+            "link": "/collections/ready-to-wear"
+          }
+        },
+        "tile_unstitched": {
+          "type": "mega_tile",
+          "settings": {
+            "menu_title": "Unstitched",
+            "fallback_asset": "banner-unstitched.webp",
+            "label": "View All Unstitched",
+            "link": "/collections/unstitched"
+          }
+        },
+        "tile_fabric": {
+          "type": "mega_tile",
+          "settings": {
+            "menu_title": "Fabric",
+            "fallback_asset": "fabric-jacquard.webp",
+            "label": "Explore All Fabrics",
+            "link": "/pages/fabric"
+          }
+        }
+      },
+      "block_order": ["tile_new", "tile_rtw", "tile_unstitched", "tile_fabric"]
+    }
+  },
+  "order": [
+    "announcement_bar",
+    "header"
+  ]
+}

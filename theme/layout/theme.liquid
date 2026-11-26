@@ -1,0 +1,111 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  {%- render 'meta-tags',
+    page_title: page_title,
+    shop: shop,
+    page_description: page_description,
+    canonical_url: canonical_url,
+    current_page: current_page,
+    current_tags: current_tags,
+    page_image: page_image,
+    template: template
+  -%}
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- else -%}
+    <link rel="icon" type="image/png" href="{{ 'needle-touch-favicon.png' | asset_url }}">
+  {%- endif -%}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Halant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  {{ content_for_header }}
+
+  {{ 'tokens.css' | asset_url | stylesheet_tag }}
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  {{ 'sections.css' | asset_url | stylesheet_tag }}
+  {{ 'product.css' | asset_url | stylesheet_tag }}
+  {{ 'drawers.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    :root {
+      --z-bg: {{ settings.color_bg | default: '#ffffff' }};
+      --z-surface-warm: {{ settings.color_surface_warm | default: '#fef9e8' }};
+      --z-surface-soft: {{ settings.color_surface_soft | default: '#f5f5f5' }};
+      --z-ink-primary: {{ settings.color_ink_primary | default: '#000000' }};
+      --z-ink-dark: {{ settings.color_ink_dark | default: '#222222' }};
+      --z-ink-body: {{ settings.color_ink_body | default: '#767676' }};
+      --z-accent-sand: {{ settings.color_accent_sand | default: '#baa586' }};
+      --z-sale-badge: {{ settings.color_sale | default: '#ec0101' }};
+      --z-new-badge: {{ settings.color_new_badge | default: '#164e63' }};
+      --z-font-size-base: {{ settings.base_font_size | default: 14 }}px;
+    }
+  </style>
+
+  {%- render 'structured-data',
+    template: template,
+    product: product,
+    shop: shop,
+    cart: cart
+  -%}
+</head>
+<body class="template-{{ template.name | default: 'index' }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
+  <a class="z-skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+  {%- sections 'header-group' -%}
+
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {%- sections 'footer-group' -%}
+
+  {%- section 'cart-drawer' -%}
+  {%- section 'search-drawer' -%}
+  {%- section 'mobile-nav-drawer' -%}
+  {%- section 'quick-view-modal' -%}
+  {%- section 'newsletter-modal' -%}
+  {%- section 'mobile-bottom-bar' -%}
+
+  {%- render 'size-chart-modal' -%}
+
+  {%- if settings.show_currency_pill -%}
+    <div class="z-float-currency" aria-label="Store Currency">
+      <span>PKR</span>
+    </div>
+  {%- endif -%}
+
+  {%- if settings.enable_whatsapp_button != false and settings.whatsapp_number != blank -%}
+    <a class="z-float-whatsapp" href="https://wa.me/{{ settings.whatsapp_number | replace: '+', '' | replace: ' ', '' | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ settings.whatsapp_label | default: 'Chat with us' | escape }}">
+      {%- render 'icons', icon: 'whatsapp' -%}
+      <span class="z-float-whatsapp__label">{{ settings.whatsapp_label | default: 'Chat with us' }}</span>
+    </a>
+  {%- endif -%}
+
+  <div class="z-backdrop" id="z-backdrop" aria-hidden="true"></div>
+  <div class="z-toast" id="z-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.NeedleTouchConfig = {
+      routes: {
+        root: {{ routes.root_url | json }},
+        cartUrl: {{ routes.cart_url | json }},
+        cartAddUrl: {{ routes.cart_add_url | json }},
+        cartChangeUrl: {{ routes.cart_change_url | json }},
+        cartUpdateUrl: {{ routes.cart_update_url | json }},
+        searchUrl: {{ routes.search_url | json }}
+      },
+      currency: {{ cart.currency.iso_code | default: 'PKR' | json }},
+      whatsapp: {{ settings.whatsapp_number | default: '923000004120' | json }},
+      enableTerms: {{ settings.enable_cart_terms | default: true | json }},
+      showNewsletterModal: {{ settings.show_newsletter_modal | default: true | json }}
+    };
+  </script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

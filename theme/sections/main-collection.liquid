@@ -1,0 +1,168 @@
+{%- liquid
+  assign sub_pills = collection.metafields.needle_touch.sub_pills
+-%}
+
+<section class="z-container" data-collection-page>
+  <div class="z-collection-head">
+    <h1 class="z-collection-head__title">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <p class="z-collection-head__desc">{{ collection.description }}</p>
+    {%- endif -%}
+
+    {%- if collection.handle == 'ready-to-wear' -%}
+      <div class="z-subpills">
+        <a class="z-subpill" href="/collections/luxury">Luxury</a>
+        <a class="z-subpill" href="/collections/essentials">Essentials</a>
+        <a class="z-subpill" href="/collections/ready-to-wear?pieces=2+Pc">2 Pc</a>
+        <a class="z-subpill" href="/collections/ready-to-wear?pieces=3+Pc">3 Pc</a>
+      </div>
+    {%- elsif collection.handle == 'unstitched' -%}
+      <div class="z-subpills">
+        <a class="z-subpill" href="/collections/luxury">Luxury</a>
+        <a class="z-subpill" href="/collections/essentials">Essentials</a>
+        <a class="z-subpill" href="/collections/unstitched?type=Printed">Printed</a>
+        <a class="z-subpill" href="/collections/unstitched?type=Embroidered">Embroidered</a>
+      </div>
+    {%- elsif collection.handle == 'winter' -%}
+      <div class="z-subpills">
+        <a class="z-subpill" href="/collections/khaddar">Khaddar</a>
+        <a class="z-subpill" href="/collections/marina-twill">Marina Twill</a>
+        <a class="z-subpill" href="/collections/viscose">Viscose</a>
+      </div>
+    {%- elsif collection.handle == 'wedding-edit' -%}
+      <div class="z-subpills">
+        <a class="z-subpill" href="/collections/organza">Organza</a>
+        <a class="z-subpill" href="/collections/raw-silk">Raw Silk</a>
+        <a class="z-subpill" href="/collections/velvet">Velvet</a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="z-collection-toolbar">
+    <button type="button" class="z-filter-trigger" data-open-drawer="z-filter-drawer">
+      {%- render 'icons', icon: 'filter' -%}
+      <span>{{ 'collections.general.filter' | t }}</span>
+    </button>
+
+    <div>
+      <label for="z-sort-by" class="z-sr-only">{{ 'collections.general.sort_by' | t }}</label>
+      <select id="z-sort-by" class="z-sort-select" data-collection-sort>
+        <option value="featured">Featured</option>
+        <option value="best-selling">Best selling</option>
+        <option value="title-ascending">Alphabetically, A-Z</option>
+        <option value="title-descending">Alphabetically, Z-A</option>
+        <option value="price-ascending">Price, low to high</option>
+        <option value="price-descending">Price, high to low</option>
+        <option value="created-descending">Date, new to old</option>
+        <option value="created-ascending">Date, old to new</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="z-active-filters" id="z-active-filters" hidden></div>
+
+  <div class="z-product-grid" id="z-collection-grid">
+    {%- for product in collection.products -%}
+      <div
+        class="z-collection-item"
+        data-price="{{ product.price | divided_by: 100 }}"
+        data-title="{{ product.title | escape }}"
+        data-fabric="{{ product.metafields.needle_touch.fabric | default: '' | escape }}"
+        data-pieces="{{ product.metafields.needle_touch.piece_count | default: '' | escape }}"
+        data-work="{{ product.metafields.needle_touch.work_type | default: '' | escape }}"
+        data-color="{{ product.metafields.needle_touch.color | default: '' | escape }}"
+        data-available="{{ product.available }}"
+        data-sizes="{%- for v in product.variants -%}{% if v.available %}{{ v.option1 | default: v.title }},{% endif %}{%- endfor -%}"
+        data-index="{{ forloop.index0 }}"
+      >
+        {%- render 'product-card', product: product -%}
+      </div>
+    {%- else -%}
+      <p style="grid-column: 1 / -1; text-align: center; padding: 48px 0;">{{ 'collections.general.empty' | t }}</p>
+    {%- endfor -%}
+  </div>
+
+  <div class="z-collection-footer">
+    <div class="z-collection-footer__count" id="z-collection-count">
+      You've viewed <span id="z-shown-count">{{ collection.products.size }}</span> of <span id="z-total-count">{{ collection.products.size }}</span> products
+    </div>
+    <button type="button" class="z-btn z-btn--outline" id="z-load-more-btn" hidden>{{ 'collections.general.load_more' | t }}</button>
+  </div>
+</section>
+
+<!-- Slide-in Filter Drawer -->
+<aside class="z-drawer z-drawer--left" id="z-filter-drawer" aria-label="Collection Filters" aria-hidden="true">
+  <div class="z-drawer__head">
+    <h2 class="z-drawer__title">{{ 'collections.general.filter' | t }}</h2>
+    <button type="button" class="z-drawer__close" data-close-drawers aria-label="{{ 'general.accessibility.close' | t }}">
+      {%- render 'icons', icon: 'close' -%}
+    </button>
+  </div>
+  <div class="z-drawer__body">
+    <div class="z-filter-group">
+      <div class="z-filter-group__title">Price (PKR)</div>
+      <div class="z-filter-price-row">
+        <input type="number" id="z-filter-min-price" placeholder="Min Rs. 0" min="0" value="0">
+        <input type="number" id="z-filter-max-price" placeholder="Max Rs. 35000" min="0" value="35000">
+      </div>
+      <button type="button" class="z-btn z-btn--primary z-btn--full" data-apply-filters>{{ 'collections.general.apply' | t }}</button>
+    </div>
+
+    <div class="z-filter-group">
+      <div class="z-filter-group__title">Shop by Pieces</div>
+      <div class="z-filter-options">
+        <label class="z-filter-check"><input type="checkbox" name="pieces" value="1 Pc"> 1 Piece</label>
+        <label class="z-filter-check"><input type="checkbox" name="pieces" value="2 Pc"> 2 Piece</label>
+        <label class="z-filter-check"><input type="checkbox" name="pieces" value="3 Pc"> 3 Piece</label>
+      </div>
+    </div>
+
+    <div class="z-filter-group">
+      <div class="z-filter-group__title">Size</div>
+      <div class="z-filter-options">
+        <label class="z-filter-check"><input type="checkbox" name="size" value="XS"> XS</label>
+        <label class="z-filter-check"><input type="checkbox" name="size" value="S"> S</label>
+        <label class="z-filter-check"><input type="checkbox" name="size" value="M"> M</label>
+        <label class="z-filter-check"><input type="checkbox" name="size" value="L"> L</label>
+        <label class="z-filter-check"><input type="checkbox" name="size" value="XL"> XL</label>
+        <label class="z-filter-check"><input type="checkbox" name="size" value="Unstitched"> Unstitched</label>
+      </div>
+    </div>
+
+    <div class="z-filter-group">
+      <div class="z-filter-group__title">Fabric</div>
+      <div class="z-filter-options">
+        <label class="z-filter-check"><input type="checkbox" name="fabric" value="Khaddar"> Khaddar</label>
+        <label class="z-filter-check"><input type="checkbox" name="fabric" value="Crepe"> Crepe</label>
+        <label class="z-filter-check"><input type="checkbox" name="fabric" value="Viscose"> Viscose</label>
+        <label class="z-filter-check"><input type="checkbox" name="fabric" value="Marina Twill"> Marina Twill</label>
+        <label class="z-filter-check"><input type="checkbox" name="fabric" value="Cambric"> Cambric</label>
+        <label class="z-filter-check"><input type="checkbox" name="fabric" value="Lawn"> Lawn</label>
+        <label class="z-filter-check"><input type="checkbox" name="fabric" value="Organza"> Organza</label>
+        <label class="z-filter-check"><input type="checkbox" name="fabric" value="Raw Silk"> Raw Silk</label>
+        <label class="z-filter-check"><input type="checkbox" name="fabric" value="Velvet"> Velvet</label>
+        <label class="z-filter-check"><input type="checkbox" name="fabric" value="Jacquard"> Jacquard</label>
+      </div>
+    </div>
+
+    <div class="z-filter-group">
+      <div class="z-filter-group__title">Availability</div>
+      <div class="z-filter-options">
+        <label class="z-filter-check"><input type="checkbox" name="availability" value="in-stock"> In stock only</label>
+      </div>
+    </div>
+  </div>
+  <div class="z-drawer__foot" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+    <button type="button" class="z-btn z-btn--outline" data-clear-filters>{{ 'collections.general.clear_all' | t }}</button>
+    <button type="button" class="z-btn z-btn--primary" data-apply-filters data-close-drawers>{{ 'collections.general.apply' | t }}</button>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "min": 8, "max": 24, "step": 4, "label": "Products per page", "default": 12 }
+  ]
+}
+{% endschema %}

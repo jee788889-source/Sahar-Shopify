@@ -1,0 +1,113 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "open_menu": "Open menu",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "search": {
+      "title": "Search Our Site",
+      "placeholder": "Search for embroidered khaddar, unstitched, formal...",
+      "submit": "Search",
+      "trending": "TRENDING SEARCHES",
+      "no_results": "No pieces found matching \"{{ terms }}\". Try searching by fabric or category.",
+      "view_all": "View all results ({{ count }})"
+    },
+    "breadcrumbs": {
+      "home": "Home"
+    }
+  },
+  "sections": {
+    "announcement": {
+      "default_text": "Pret Essentials Emb Khaddar Co-ords live now"
+    },
+    "header": {
+      "account": "Account",
+      "wishlist": "Wishlist",
+      "cart": "Shopping Bag",
+      "search": "Search"
+    },
+    "footer": {
+      "newsletter_placeholder": "Your email address",
+      "newsletter_success": "Thank you for joining Needle Touch's private preview list."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add To Cart",
+      "added": "Added to Bag",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quick_view": "Quick View",
+      "wishlist_add": "Add to Wishlist",
+      "wishlist_remove": "Saved in Wishlist",
+      "size_chart": "Size Chart",
+      "order_whatsapp": "Order Via WhatsApp",
+      "quantity": "Quantity",
+      "sku": "SKU",
+      "color": "Color",
+      "size": "Size",
+      "view_full": "View Full Details",
+      "immediate_delivery": "Available For Immediate Delivery"
+    }
+  },
+  "collections": {
+    "general": {
+      "filter": "Filter",
+      "sort_by": "Sort by",
+      "clear_all": "Clear All",
+      "apply": "APPLY",
+      "load_more": "Load More",
+      "empty": "No garments match your selected filters.",
+      "viewing_count": "You've viewed {{ shown }} of {{ total }} products"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "SHOPPING CART",
+      "page_title": "Shopping Cart",
+      "empty": "Your shopping bag is currently empty.",
+      "continue_shopping": "CONTINUE SHOPPING",
+      "checkout": "CHECKOUT",
+      "subtotal": "Subtotal",
+      "order_note": "Add Order Note",
+      "edit_note": "Edit Order Note",
+      "note_placeholder": "How can we help you? (e.g. gift wrap, tailoring request, preferred delivery window)",
+      "save_note": "Save",
+      "cancel": "Cancel",
+      "coupon_label": "Coupon:",
+      "coupon_note": "Coupon code will work on checkout page",
+      "estimate_shipping": "Estimate shipping",
+      "upsell_title": "You may also like",
+      "similar_title": "Similar Items",
+      "remove": "Remove"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Customer Login",
+      "email": "Email",
+      "password": "Password",
+      "sign_in": "Sign In",
+      "forgot_password": "Forgot your password?",
+      "create_account": "Create account"
+    },
+    "register": {
+      "title": "Create Account",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create Account"
+    },
+    "account": {
+      "title": "My Account",
+      "logout": "Log Out",
+      "orders_title": "Order History",
+      "no_orders": "You haven't placed any orders yet.",
+      "details": "Account Details"
+    }
+  }
+}

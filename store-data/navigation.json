@@ -1,0 +1,191 @@
+{
+  "main-menu": {
+    "handle": "main-menu",
+    "title": "Main Menu",
+    "links": [
+      {
+        "title": "New Arrivals",
+        "url": "/collections/new-arrivals",
+        "links": [
+          {
+            "title": "Collections",
+            "url": "/collections/new-arrivals",
+            "links": [
+              { "title": "Pret Essentials - Khaddar", "url": "/collections/ready-to-wear" },
+              { "title": "Pret Essentials - Solids", "url": "/collections/essentials" },
+              { "title": "Winter '26 - Embroidered", "url": "/collections/winter" },
+              { "title": "Winter Edit '26 - Unstitched", "url": "/collections/unstitched" }
+            ]
+          },
+          {
+            "title": "Categories",
+            "url": "/collections/all",
+            "links": [
+              { "title": "Unstitched", "url": "/collections/unstitched" },
+              { "title": "Ready to Wear", "url": "/collections/ready-to-wear" },
+              { "title": "Matching Separates", "url": "/collections/matching-separates" }
+            ]
+          },
+          {
+            "title": "Items",
+            "url": "/collections/ready-to-wear",
+            "links": [
+              { "title": "Shirt", "url": "/collections/ready-to-wear?pieces=1+Pc" },
+              { "title": "Shirt & Trousers", "url": "/collections/ready-to-wear?pieces=2+Pc" },
+              { "title": "Shirt, Trouser & Dupatta", "url": "/collections/ready-to-wear?pieces=3+Pc" }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Winter ❄️",
+        "url": "/collections/winter",
+        "links": []
+      },
+      {
+        "title": "The Wedding Edit",
+        "url": "/collections/wedding-edit",
+        "links": []
+      },
+      {
+        "title": "Ready to Wear",
+        "url": "/collections/ready-to-wear",
+        "links": [
+          {
+            "title": "Collections",
+            "url": "/collections/ready-to-wear",
+            "links": [
+              { "title": "Pret Essentials - Khaddar Co-ords", "url": "/collections/ready-to-wear" },
+              { "title": "Pret Essentials - Solids", "url": "/collections/essentials" },
+              { "title": "Luxury Pret Formals", "url": "/collections/luxury" },
+              { "title": "Matching Separates", "url": "/collections/matching-separates" }
+            ]
+          },
+          {
+            "title": "Items",
+            "url": "/collections/ready-to-wear",
+            "links": [
+              { "title": "Shirt", "url": "/collections/ready-to-wear?pieces=1+Pc" },
+              { "title": "Shirt & Trousers", "url": "/collections/ready-to-wear?pieces=2+Pc" },
+              { "title": "Shirt, Trouser & Dupatta", "url": "/collections/ready-to-wear?pieces=3+Pc" }
+            ]
+          },
+          {
+            "title": "Types",
+            "url": "/collections/ready-to-wear",
+            "links": [
+              { "title": "Solids", "url": "/collections/ready-to-wear?type=Solids" },
+              { "title": "Printed", "url": "/collections/ready-to-wear?type=Printed" },
+              { "title": "Embroidered", "url": "/collections/ready-to-wear?type=Embroidered" }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unstitched",
+        "url": "/collections/unstitched",
+        "links": [
+          {
+            "title": "Collections",
+            "url": "/collections/unstitched",
+            "links": [
+              { "title": "Winter Edit '26 - Unstitched", "url": "/collections/winter" },
+              { "title": "Jacquard Heritage", "url": "/collections/jacquard" },
+              { "title": "Viscose Fall Edit", "url": "/collections/viscose" }
+            ]
+          },
+          {
+            "title": "Types",
+            "url": "/collections/unstitched",
+            "links": [
+              { "title": "Embroidered", "url": "/collections/unstitched?type=Embroidered" },
+              { "title": "Printed", "url": "/collections/unstitched?type=Printed" },
+              { "title": "Luxury", "url": "/collections/luxury" },
+              { "title": "Essentials", "url": "/collections/essentials" }
+            ]
+          },
+          {
+            "title": "By Fabric",
+            "url": "/pages/fabric",
+            "links": [
+              { "title": "Marina Twill", "url": "/collections/marina-twill" },
+              { "title": "Lawn", "url": "/collections/lawn" },
+              { "title": "Cambric", "url": "/collections/cambric" }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Fabric",
+        "url": "/pages/fabric",
+        "links": [
+          {
+            "title": "Winter Weaves",
+            "url": "/collections/winter",
+            "links": [
+              { "title": "Khaddar", "url": "/collections/khaddar" },
+              { "title": "Viscose", "url": "/collections/viscose" },
+              { "title": "Marina Twill", "url": "/collections/marina-twill" },
+              { "title": "Velvet", "url": "/collections/velvet" }
+            ]
+          },
+          {
+            "title": "All-Season",
+            "url": "/pages/fabric",
+            "links": [
+              { "title": "Crepe", "url": "/collections/crepe" },
+              { "title": "Cambric", "url": "/collections/cambric" },
+              { "title": "Lawn", "url": "/collections/lawn" }
+            ]
+          },
+          {
+            "title": "Festive Silks",
+            "url": "/collections/wedding-edit",
+            "links": [
+              { "title": "Organza", "url": "/collections/organza" },
+              { "title": "Raw Silk", "url": "/collections/raw-silk" },
+              { "title": "Jacquard", "url": "/collections/jacquard" }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sale",
+        "url": "/collections/sale",
+        "links": []
+      },
+      {
+        "title": "Gift Card",
+        "url": "/products/needle-touch-gift-card",
+        "links": [
+          { "title": "Shop E-Gift Card", "url": "/products/needle-touch-gift-card", "links": [] },
+          { "title": "Gift Card Balance", "url": "/pages/gift-card-balance", "links": [] }
+        ]
+      }
+    ]
+  },
+  "footer-about": {
+    "handle": "footer-about",
+    "title": "About the brand",
+    "links": [
+      { "title": "About us", "url": "/pages/about-us" },
+      { "title": "FAQs", "url": "/pages/faqs" },
+      { "title": "Look Book", "url": "/pages/lookbook" },
+      { "title": "Catalog", "url": "/pages/catalog" },
+      { "title": "Fabric Guide", "url": "/pages/fabric-guide" },
+      { "title": "Size Guide", "url": "/pages/size-guide" }
+    ]
+  },
+  "footer-info": {
+    "handle": "footer-info",
+    "title": "Information",
+    "links": [
+      { "title": "My Account", "url": "/account" },
+      { "title": "Exchange & Returns", "url": "/pages/exchange-returns" },
+      { "title": "Payments", "url": "/pages/payment-policy" },
+      { "title": "Shipping Information", "url": "/pages/shipping-information" },
+      { "title": "Privacy Policy", "url": "/pages/privacy-policy" },
+      { "title": "Terms & Conditions", "url": "/pages/terms-and-conditions" }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+<div class="z-modal" id="z-quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="z-qv-title" aria-hidden="true">
+  <div class="z-modal__dialog">
+    <button type="button" class="z-modal__close" data-close-modal="z-quick-view-modal" aria-label="{{ 'general.accessibility.close' | t }}">
+      {%- render 'icons', icon: 'close' -%}
+    </button>
+    <div class="z-qv-grid" id="z-qv-content">
+      <div class="z-qv-media">
+        <div class="z-qv-stage">
+          <img id="z-qv-img" src="{{ 'prod-neelum-1.webp' | asset_url }}" alt="Product preview" width="800" height="1200">
+          <button type="button" class="z-card__arrow z-card__arrow--prev z-qv-arrow" data-qv-slide="-1" aria-label="Previous image">
+            {%- render 'icons', icon: 'chevron-left' -%}
+          </button>
+          <button type="button" class="z-card__arrow z-card__arrow--next z-qv-arrow" data-qv-slide="1" aria-label="Next image">
+            {%- render 'icons', icon: 'chevron-right' -%}
+          </button>
+        </div>
+        <div class="z-qv-thumbs" id="z-qv-thumbs"></div>
+      </div>
+      <div class="z-qv-body">
+        <div id="z-qv-sku" style="font-size: 12px; color: var(--z-ink-body); margin-bottom: 6px;"></div>
+        <h2 id="z-qv-title" style="font-size: 26px; margin-bottom: 8px;"></h2>
+        <div id="z-qv-price" style="font-size: 20px; margin-bottom: 14px;"></div>
+        <p id="z-qv-desc" style="font-size: 13.5px; color: var(--z-ink-body); margin-bottom: 18px;"></p>
+
+        <div class="z-option-group">
+          <div class="z-option-group__head">
+            <span class="z-option-group__label">Option: <span id="z-qv-selected-size"></span></span>
+          </div>
+          <div class="z-size-pills" id="z-qv-sizes"></div>
+        </div>
+
+        <div class="z-pdp-actions" style="margin-top: 20px;">
+          <div class="z-qty-box">
+            <button type="button" data-qv-qty="-1" aria-label="Decrease">&minus;</button>
+            <input type="number" id="z-qv-qty" value="1" min="1" aria-label="Quantity">
+            <button type="button" data-qv-qty="1" aria-label="Increase">+</button>
+          </div>
+          <button type="button" class="z-btn z-btn--primary" id="z-qv-add-btn">{{ 'products.product.add_to_cart' | t }}</button>
+          <button type="button" class="z-wishlist-square" id="z-qv-wishlist-btn" aria-label="{{ 'products.product.wishlist_add' | t }}">
+            {%- render 'icons', icon: 'heart' -%}
+          </button>
+        </div>
+
+        <a id="z-qv-full-link" href="#" style="display: inline-block; margin-top: 12px; font-size: 13px; text-decoration: underline;">
+          {{ 'products.product.view_full' | t }} &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Quick View Modal",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "col1_title": "About the brand",
+        "col1_menu": "footer-about",
+        "col2_title": "Information",
+        "col2_menu": "footer-info",
+        "col3_title": "Customer Care",
+        "col4_title": "Newsletter Signup",
+        "newsletter_text": "Subscribe to our newsletter"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

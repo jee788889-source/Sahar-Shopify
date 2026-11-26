@@ -1,0 +1,267 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Needle Touch Atelier OS 2.0",
+    "theme_version": "1.0.0",
+    "theme_author": "Needle Touch Digital Studio",
+    "theme_documentation_url": "https://needletouch.pk/pages/faqs",
+    "theme_support_url": "https://needletouch.pk/pages/contact-us"
+  },
+  {
+    "name": "Brand & Logos",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand Name",
+        "default": "Needle Touch"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_dark",
+        "label": "Logo (Dark / Sticky Header & Footer)"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_light",
+        "label": "Logo (Light / Transparent Hero Header)"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 70,
+        "max": 180,
+        "step": 2,
+        "unit": "px",
+        "label": "Desktop logo width",
+        "default": 116
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Page background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_warm",
+        "label": "Warm cream surface (Announcement, Reviews, Cart header)",
+        "default": "#fef9e8"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_soft",
+        "label": "Soft neutral surface (Footer, Checkout summary)",
+        "default": "#f5f5f5"
+      },
+      {
+        "type": "color",
+        "id": "color_ink_primary",
+        "label": "Primary accent & button background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_ink_dark",
+        "label": "Dark heading & card title text",
+        "default": "#222222"
+      },
+      {
+        "type": "color",
+        "id": "color_ink_body",
+        "label": "Body & secondary text",
+        "default": "#767676"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_sand",
+        "label": "Warm sand hover accent",
+        "default": "#baa586"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale price & badge highlight",
+        "default": "#ec0101"
+      },
+      {
+        "type": "color",
+        "id": "color_new_badge",
+        "label": "New badge background",
+        "default": "#164e63"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Editorial Heading Font",
+        "default": "halant_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "UI & Product Card Font",
+        "default": "figtree_n4"
+      },
+      {
+        "type": "range",
+        "id": "base_font_size",
+        "min": 13,
+        "max": 16,
+        "step": 1,
+        "unit": "px",
+        "label": "Base body size",
+        "default": 14
+      }
+    ]
+  },
+  {
+    "name": "Product Cards & Features",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_quick_view",
+        "label": "Enable Quick View modal",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_wishlist",
+        "label": "Enable Wishlist",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_quick_size_bar",
+        "label": "Enable quick-size add bar on product cards",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_newsletter_modal",
+        "label": "Show scroll-triggered newsletter popup",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_currency_pill",
+        "label": "Show floating PKR currency badge",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Customer Care & WhatsApp",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_whatsapp_button",
+        "label": "Show WhatsApp support button",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp Number (without +)",
+        "default": "923000004120"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_label",
+        "label": "WhatsApp Support Label",
+        "default": "Chat with us"
+      },
+      {
+        "type": "text",
+        "id": "phone_calls",
+        "label": "Customer Care Call Number",
+        "default": "+92 300 000 4121"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Customer Care Email",
+        "default": "concierge@needletouch.pk"
+      },
+      {
+        "type": "text",
+        "id": "shipping_rate_label",
+        "label": "Local Shipping Notice",
+        "default": "Rs. 150 delivery (free if paid online)"
+      },
+      {
+        "type": "text",
+        "id": "cod_limit_note",
+        "label": "COD Limit Notice",
+        "default": "COD is only applicable on local orders below 30,000 PKR."
+      },
+      {
+        "type": "text",
+        "id": "developer_attribution",
+        "label": "Footer Developer Attribution",
+        "default": "Developed by Ali Hamza"
+      },
+      {
+        "type": "text",
+        "id": "instagram_url",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "facebook_url",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "tiktok_url",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "text",
+        "id": "pinterest_url",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "text",
+        "id": "youtube_url",
+        "label": "YouTube URL"
+      }
+    ]
+  },
+  {
+    "name": "Cart & Checkout Terms",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_cart_terms",
+        "label": "Require terms & conditions checkbox before checkout",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_terms_text",
+        "label": "Terms & Conditions label",
+        "default": "I agree with the terms and conditions."
+      },
+      {
+        "type": "url",
+        "id": "cart_terms_url",
+        "label": "Terms & Conditions page"
+      }
+    ]
+  }
+]

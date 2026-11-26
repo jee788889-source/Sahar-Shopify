@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Sign In &ndash; Needle Touch</title>
+  <link rel="icon" type="image/png" href="/assets/needle-touch-favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Halant:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+      background: radial-gradient(circle at top, #2c070d 0%, #140507 65%, #0c0405 100%);
+      font-family: 'Figtree', sans-serif; color: #181818;
+    }
+    .login-card {
+      width: 100%; max-width: 460px; background: #ffffff; padding: 38px 32px 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45); border: 1px solid rgba(212, 175, 90, 0.35);
+    }
+    .logo-wrap { text-align: center; margin-bottom: 20px; }
+    .logo-wrap img { height: 64px; width: auto; margin: 0 auto; }
+    h1 { font-family: 'Halant', serif; font-size: 26px; font-weight: 500; text-align: center; margin: 0 0 6px; color: #111; }
+    .sub { text-align: center; font-size: 13px; color: #666; margin: 0 0 22px; }
+    .fld { margin-bottom: 14px; }
+    .fld label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; color: #333; }
+    .pw-row { position: relative; }
+    .fld input { width: 100%; padding: 11px 12px; border: 1px solid #d4d4d4; font-size: 14px; outline: none; }
+    .fld input:focus { border-color: #140507; }
+    .pw-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: 0; font-size: 12px; font-weight: 600; color: #555; cursor: pointer; }
+    .btn { width: 100%; background: #140507; color: #fef9e8; border: 0; padding: 13px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+    .btn:hover { background: #2c070d; }
+    .err { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; padding: 10px 12px; font-size: 13px; margin-bottom: 14px; display: none; }
+    .info { background: #fef9e8; border: 1px solid #e7d9b0; color: #5c4813; padding: 10px 12px; font-size: 12.5px; margin-bottom: 14px; display: none; }
+    .secret-box { background: #f8f7f4; border: 1px solid #ddd6c7; padding: 12px; font-family: monospace; font-size: 12px; word-break: break-all; margin-bottom: 12px; }
+    .codes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .foot { margin-top: 18px; display: flex; justify-content: space-between; font-size: 12.5px; color: #666; }
+    .foot a { color: #111; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="logo-wrap">
+      <img src="/assets/needle-touch-logo-dark.png" alt="Needle Touch Clothing Brand">
+    </div>
+    <h1 id="auth-title">Store Management Console</h1>
+    <p class="sub" id="auth-sub">Sign in with your authorized administrator credentials</p>
+
+    <div class="err" id="auth-err"></div>
+    <div class="info" id="auth-info"></div>
+    <div class="info" id="setup-guide" style="display:none;background:#f8f7f4;border-color:#d8c8a2;color:#3f3213;line-height:1.5;">
+      <strong>Independent Owner Provisioning:</strong> Create your own strong Owner password (Argon2id hashed; never stored in plaintext). Shopify store API tokens and customer accounts remain strictly separate. Public setup permanently locks immediately after completion.
+    </div>
+
+    <!-- Step 1: Owner Setup / Sign In -->
+    <form id="auth-form">
+      <div class="fld" id="name-fld" style="display: none;">
+        <label for="owner-name">Full Name</label>
+        <input type="text" id="owner-name" placeholder="Owner Full Name" autocomplete="name">
+      </div>
+      <div class="fld" id="username-fld" style="display: none;">
+        <label for="owner-username">Owner Username (optional, 3–32 chars)</label>
+        <input type="text" id="owner-username" placeholder="e.g. nt_owner" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="auth-email" id="auth-email-lbl">Owner Email or Username</label>
+        <input type="text" id="auth-email" autocomplete="username" required placeholder="owner@needletouch.pk">
+      </div>
+      <div class="fld">
+        <label for="auth-password">Password</label>
+        <div class="pw-row">
+          <input type="password" id="auth-password" autocomplete="current-password" required placeholder="Min 10 chars, upper, lower, digit, symbol">
+          <button type="button" class="pw-toggle" id="pw-toggle-btn">Show</button>
+        </div>
+      </div>
+      <div class="fld" id="confirm-pw-fld" style="display: none;">
+        <label for="owner-confirm-pw">Confirm Password</label>
+        <input type="password" id="owner-confirm-pw" autocomplete="new-password" placeholder="Re-enter your Owner password">
+      </div>
+      <button type="submit" class="btn" id="auth-submit">Sign In</button>
+    </form>
+
+    <!-- Step 2a: Mandatory TOTP MFA Verification -->
+    <form id="mfa-verify-form" style="display:none;">
+      <div class="fld">
+        <label for="mfa-verify-code">Authenticator 6-Digit Code (or Recovery Code)</label>
+        <input type="text" id="mfa-verify-code" autocomplete="one-time-code" required placeholder="123456 or A1B2C3-D4E5F6">
+      </div>
+      <button type="submit" class="btn">Verify &amp; Enter Console</button>
+    </form>
+
+    <!-- Step 2b: Mandatory TOTP MFA First-Run Enrollment -->
+    <form id="mfa-enroll-form" style="display:none;">
+      <div class="info" style="display:block;">Add this secret key to Google Authenticator, 1Password, or Authy, save your single-use recovery codes safely, then enter the 6-digit code to finish provisioning.</div>
+      <div class="secret-box">
+        <div><strong>Base32 Secret:</strong> <span id="mfa-secret-val"></span></div>
+        <div style="margin-top:6px;"><strong>OTPAuth URI:</strong> <span id="mfa-uri-val"></span></div>
+        <div style="margin-top:8px;"><strong>Single-Use Recovery Codes:</strong><div class="codes-grid" id="mfa-recovery-list"></div></div>
+      </div>
+      <div class="fld">
+        <label for="mfa-enroll-code">Confirm 6-Digit Authenticator Code</label>
+        <input type="text" id="mfa-enroll-code" inputmode="numeric" maxlength="6" required placeholder="6-digit TOTP code">
+      </div>
+      <button type="submit" class="btn">Activate Mandatory MFA &amp; Continue</button>
+    </form>
+
+    <!-- One-Time Token Password Reset -->
+    <form id="reset-form" style="display:none;">
+      <div class="fld"><label for="reset-token">One-Time Reset Token (issued by Owner)</label><input type="text" id="reset-token" required></div>
+      <div class="fld"><label for="reset-new-pw">New Strong Password (min 10 chars)</label><input type="password" id="reset-new-pw" required></div>
+      <button type="submit" class="btn">Complete Password Reset</button>
+    </form>
+
+    <div class="foot">
+      <a href="/" target="_blank">View Storefront</a>
+      <a href="#" id="forgot-link">Reset Password w/ Token</a>
+    </div>
+  </div>
+
+  <script>
+    let needsSetup = false;
+    let csrfToken = '';
+
+    function showErr(msg) {
+      const box = document.getElementById('auth-err');
+      box.style.display = 'block';
+      box.textContent = msg;
+    }
+
+    async function beginMfaEnrollment() {
+      document.getElementById('auth-form').style.display = 'none';
+      document.getElementById('mfa-verify-form').style.display = 'none';
+      document.getElementById('auth-title').textContent = 'Mandatory MFA Setup';
+      document.getElementById('auth-sub').textContent = 'Owner and Administrator accounts require authenticator TOTP MFA.';
+      const res = await fetch('/api/admin/auth/mfa/enroll-init', {
+        method: 'POST', headers: { 'X-CSRF-Token': csrfToken }
+      });
+      const data = await res.json();
+      if (!data.ok) { showErr(data.error || 'Could not initialize MFA.'); return; }
+      document.getElementById('mfa-secret-val').textContent = data.secret;
+      document.getElementById('mfa-uri-val').textContent = data.otpAuthUri;
+      document.getElementById('mfa-recovery-list').innerHTML = (data.recoveryCodes || []).map((c) => `<span>${c}</span>`).join('');
+      document.getElementById('mfa-enroll-form').style.display = 'block';
+    }
+
+    function showMfaVerify() {
+      document.getElementById('auth-form').style.display = 'none';
+      document.getElementById('mfa-enroll-form').style.display = 'none';
+      document.getElementById('auth-title').textContent = 'Two-Factor Verification';
+      document.getElementById('auth-sub').textContent = 'Enter the 6-digit code from your authenticator app or a recovery code.';
+      document.getElementById('mfa-verify-form').style.display = 'block';
+    }
+
+    async function checkAuthState() {
+      try {
+        const res = await fetch('/api/admin/auth/status');
+        const data = await res.json();
+        csrfToken = data.csrfToken || '';
+        if (data.authenticated) {
+          if (data.mfaEnrollmentRequired) return beginMfaEnrollment();
+          window.location.href = '/admin';
+          return;
+        }
+        if (data.mfaPending) {
+          return showMfaVerify();
+        }
+        if (data.needsSetup) {
+          needsSetup = true;
+          document.getElementById('auth-title').textContent = 'Initial Owner Setup';
+          document.getElementById('auth-sub').textContent = 'Dedicated one-time Store Owner provisioning (closes permanently after setup).';
+          document.getElementById('setup-guide').style.display = 'block';
+          document.getElementById('name-fld').style.display = 'block';
+          document.getElementById('owner-name').required = true;
+          document.getElementById('username-fld').style.display = 'block';
+          document.getElementById('auth-email-lbl').textContent = 'Owner Email';
+          document.getElementById('auth-email').type = 'email';
+          document.getElementById('auth-password').autocomplete = 'new-password';
+          document.getElementById('confirm-pw-fld').style.display = 'block';
+          document.getElementById('owner-confirm-pw').required = true;
+          document.getElementById('auth-submit').textContent = 'Create Owner Account';
+          const info = document.getElementById('auth-info');
+          info.style.display = 'block';
+          info.textContent = 'Password policy: at least 10 characters with uppercase, lowercase, number, and symbol.';
+        }
+      } catch {}
+    }
+
+    document.getElementById('pw-toggle-btn').addEventListener('click', () => {
+      const inp = document.getElementById('auth-password');
+      const btn = document.getElementById('pw-toggle-btn');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    });
+
+    document.getElementById('forgot-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('auth-form').style.display = 'none';
+      document.getElementById('mfa-verify-form').style.display = 'none';
+      document.getElementById('reset-form').style.display = 'block';
+      document.getElementById('auth-title').textContent = 'Reset Password';
+      document.getElementById('auth-sub').textContent = 'Enter a one-time reset token issued by your Store Owner.';
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('auth-err').style.display = 'none';
+      const password = document.getElementById('auth-password').value;
+      const confirmPassword = document.getElementById('owner-confirm-pw').value;
+      if (needsSetup && password !== confirmPassword) {
+        return showErr('Password and Confirm Password do not match.');
+      }
+      const payload = needsSetup ? {
+        name: document.getElementById('owner-name').value.trim(),
+        username: document.getElementById('owner-username').value.trim(),
+        email: document.getElementById('auth-email').value.trim(),
+        password,
+        confirmPassword
+      } : {
+        email: document.getElementById('auth-email').value.trim(),
+        password
+      };
+      const endpoint = needsSetup ? '/api/admin/auth/setup' : '/api/admin/auth/login';
+      const res = await fetch(endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) return showErr(data.error || 'Authentication failed.');
+      csrfToken = data.csrfToken || '';
+      if (data.mfaRequired) return showMfaVerify();
+      if (data.mfaEnrollmentRequired) return beginMfaEnrollment();
+      window.location.href = '/admin';
+    });
+
+    document.getElementById('mfa-verify-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('auth-err').style.display = 'none';
+      const res = await fetch('/api/admin/auth/mfa/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+        body: JSON.stringify({ code: document.getElementById('mfa-verify-code').value.trim() })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) return showErr(data.error || 'Invalid MFA code.');
+      window.location.href = '/admin';
+    });
+
+    document.getElementById('mfa-enroll-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('auth-err').style.display = 'none';
+      const res = await fetch('/api/admin/auth/mfa/enroll-confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+        body: JSON.stringify({ code: document.getElementById('mfa-enroll-code').value.trim() })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) return showErr(data.error || 'Verification failed.');
+      window.location.href = '/admin';
+    });
+
+    document.getElementById('reset-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('auth-err').style.display = 'none';
+      const res = await fetch('/api/admin/auth/reset-password', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token: document.getElementById('reset-token').value.trim(),
+          newPassword: document.getElementById('reset-new-pw').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) return showErr(data.error || 'Reset failed.');
+      window.location.reload();
+    });
+
+    checkAuthState();
+  </script>
+</body>
+</html>

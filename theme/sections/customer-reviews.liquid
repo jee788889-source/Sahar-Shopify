@@ -1,0 +1,48 @@
+<section class="z-reviews z-reveal">
+  <div class="z-container z-reviews__wrap">
+    <h2 class="z-reviews__heading">{{ section.settings.heading }}</h2>
+    <div class="z-reviews__grid">
+      {%- for block in section.blocks limit: 3 -%}
+        <article class="z-review-card" {{ block.shopify_attributes }}>
+          <div class="z-review-card__author">{{ block.settings.author }}</div>
+          <p class="z-review-card__quote">{{ block.settings.quote }}</p>
+          <div class="z-review-card__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {%- for i in (1..block.settings.rating) -%}
+              {%- render 'icons', icon: 'star' -%}
+            {%- endfor -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer Reviews" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "author", "label": "Customer Name", "default": "Ayesha K." },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The khaddar texture and tonal embroidery feel truly boutique. Zero shrinkage after wash." },
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "label": "Star Rating", "default": 5 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Reviews",
+      "blocks": [
+        { "type": "review", "settings": { "author": "Ayesha K.", "quote": "The khaddar texture and tonal embroidery on the Neelum co-ord feel truly boutique. Zero shrinkage after wash.", "rating": 5 } },
+        { "type": "review", "settings": { "author": "Mahnoor R.", "quote": "Ordered Noorani for a dholki in Islamabad—delivered in 3 days and the organza drape looks effortless.", "rating": 5 } },
+        { "type": "review", "settings": { "author": "Sana T.", "quote": "Love how true-to-size the Ready-to-Wear cuts are. The Sage Crepe set is my new travel staple.", "rating": 5 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,179 @@
+{%- liquid
+  assign is_home = false
+  if template.name == 'index' and section.settings.transparent_on_home
+    assign is_home = true
+  endif
+  assign main_menu = linklists[section.settings.menu]
+-%}
+
+<div class="z-header-wrap">
+  <header
+    id="z-site-header"
+    class="z-header{% if is_home %} z-header--transparent{% endif %}"
+    data-sticky="{{ section.settings.enable_sticky }}"
+  >
+    <div class="z-container z-header__inner">
+      <button type="button" class="z-header__burger" data-open-drawer="z-mobile-nav-drawer" aria-label="{{ 'general.accessibility.open_menu' | t }}">
+        {%- render 'icons', icon: 'menu' -%}
+      </button>
+
+      <a href="{{ routes.root_url }}" class="z-header__logo" aria-label="{{ settings.brand_name | default: shop.name }}">
+        {%- if settings.logo_dark != blank -%}
+          <img class="z-logo-dark" src="{{ settings.logo_dark | image_url: width: 280 }}" alt="{{ shop.name | escape }}" width="160" height="78">
+        {%- else -%}
+          <img class="z-logo-dark" src="{{ 'needle-touch-logo-dark.png' | asset_url }}" alt="{{ settings.brand_name | default: 'Needle Touch' }}" width="160" height="78">
+        {%- endif -%}
+
+        {%- if settings.logo_light != blank -%}
+          <img class="z-logo-light" src="{{ settings.logo_light | image_url: width: 280 }}" alt="{{ shop.name | escape }}" width="160" height="78">
+        {%- else -%}
+          <img class="z-logo-light" src="{{ 'needle-touch-logo-light.png' | asset_url }}" alt="{{ settings.brand_name | default: 'Needle Touch' }}" width="160" height="78">
+        {%- endif -%}
+      </a>
+
+      <nav class="z-nav" aria-label="Main Navigation">
+        <ul class="z-nav__list">
+          {%- for link in main_menu.links -%}
+            {%- liquid
+              assign has_children = false
+              if link.links.size > 0
+                assign has_children = true
+              endif
+              assign has_grandchildren = false
+              for child in link.links
+                if child.links.size > 0
+                  assign has_grandchildren = true
+                endif
+              endfor
+              assign is_sale = false
+              assign lower_title = link.title | downcase
+              if lower_title contains 'sale'
+                assign is_sale = true
+              endif
+            -%}
+
+            <li class="z-nav__item{% if has_children and has_grandchildren == false %} z-nav__item--has-dropdown{% endif %}">
+              <a class="z-nav__link{% if is_sale %} z-nav__link--sale{% endif %}" href="{{ link.url }}">
+                <span>{{ link.title }}</span>
+                {%- if has_children -%}
+                  {%- render 'icons', icon: 'chevron-down' -%}
+                {%- endif -%}
+              </a>
+
+              {%- if has_children and has_grandchildren -%}
+                <div class="z-mega">
+                  <div class="z-mega__grid">
+                    {%- for child in link.links limit: 3 -%}
+                      <div>
+                        <div class="z-mega__col-title">{{ child.title }}</div>
+                        <ul class="z-mega__links">
+                          {%- for grand in child.links -%}
+                            <li>
+                              <a class="z-mega__link" href="{{ grand.url }}">
+                                {{ grand.title }}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    {%- endfor -%}
+
+                    {%- assign tile_block = nil -%}
+                    {%- for block in section.blocks -%}
+                      {%- if block.settings.menu_title == link.title -%}
+                        {%- assign tile_block = block -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+
+                    {%- if tile_block -%}
+                      {%- assign tile_asset = tile_block.settings.fallback_asset | default: 'banner-rtw.webp' -%}
+                      <a class="z-mega__tile" href="{{ tile_block.settings.link | default: link.url }}">
+                        {%- if tile_block.settings.image != blank -%}
+                          <img src="{{ tile_block.settings.image | image_url: width: 440 }}" alt="{{ tile_block.settings.label | escape }}" width="220" height="275" loading="lazy">
+                        {%- else -%}
+                          <img src="{{ tile_asset | asset_url }}" alt="{{ tile_block.settings.label | escape }}" width="220" height="275" loading="lazy">
+                        {%- endif -%}
+                        <span class="z-mega__tile-label">{{ tile_block.settings.label | default: 'View All' }}</span>
+                      </a>
+                    {%- else -%}
+                      <a class="z-mega__tile" href="{{ link.url }}">
+                        <img src="{{ 'banner-rtw.webp' | asset_url }}" alt="{{ link.title | escape }}" width="220" height="275" loading="lazy">
+                        <span class="z-mega__tile-label">View All {{ link.title }}</span>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- elsif has_children -%}
+                <div class="z-mega z-mega--compact">
+                  <ul class="z-mega__links">
+                    {%- for child in link.links -%}
+                      <li><a class="z-mega__link" href="{{ child.url }}">{{ child.title }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <div class="z-header__actions">
+        <button type="button" class="z-icon-btn" data-open-drawer="z-search-drawer" aria-label="{{ 'sections.header.search' | t }}">
+          {%- render 'icons', icon: 'search' -%}
+        </button>
+        <a href="{{ routes.account_url | default: '/account' }}" class="z-icon-btn z-header__action--desktop-only" aria-label="{{ 'sections.header.account' | t }}">
+          {%- render 'icons', icon: 'account' -%}
+        </a>
+        {%- if settings.enable_wishlist -%}
+          <a href="/pages/wishlist" class="z-icon-btn z-header__action--desktop-only" aria-label="{{ 'sections.header.wishlist' | t }}">
+            {%- render 'icons', icon: 'heart' -%}
+            <span class="z-icon-count" data-wishlist-count>0</span>
+          </a>
+        {%- endif -%}
+        <button type="button" class="z-icon-btn" data-open-drawer="z-cart-drawer" aria-label="{{ 'sections.header.cart' | t }}">
+          {%- render 'icons', icon: 'bag' -%}
+          <span class="z-icon-count" data-cart-count>{{ cart.item_count | default: 0 }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "transparent_on_home",
+      "label": "Transparent header over homepage hero",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Enable sticky header on scroll up",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main navigation menu",
+      "default": "main-menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_tile",
+      "name": "Mega Menu Promo Tile",
+      "settings": [
+        { "type": "text", "id": "menu_title", "label": "Top-level Menu Title", "default": "Ready to Wear" },
+        { "type": "image_picker", "id": "image", "label": "Promo Image" },
+        { "type": "text", "id": "fallback_asset", "label": "Bundled Asset Fallback", "default": "banner-rtw.webp" },
+        { "type": "text", "id": "label", "label": "Tile Label", "default": "View All" },
+        { "type": "url", "id": "link", "label": "Tile Link" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1604 @@
+{
+  "brand": {
+    "name": "Needle Touch",
+    "tagline": "Clothing Brand · Crafted Heritage, Contemporary Form",
+    "domain": "needletouch.pk",
+    "email": "concierge@needletouch.pk",
+    "whatsapp": "+923000004120",
+    "phone_calls": "+923000004121",
+    "address": "18-B Gulberg III, MM Alam Road, Lahore, Pakistan",
+    "currency": "PKR",
+    "currency_symbol": "Rs. ",
+    "demo_notice": "Needle Touch Clothing Brand"
+  },
+  "collections": [
+    {
+      "handle": "new-arrivals",
+      "title": "New Arrivals",
+      "description": "Our latest seasonal releases—tactile winter khaddar co-ords, crisp chikankari ensembles, and limited-run printed unstitched suits.",
+      "sub_pills": [
+        {
+          "label": "Ready to Wear",
+          "url": "/collections/ready-to-wear"
+        },
+        {
+          "label": "Unstitched",
+          "url": "/collections/unstitched"
+        },
+        {
+          "label": "Winter Edit",
+          "url": "/collections/winter"
+        }
+      ]
+    },
+    {
+      "handle": "winter",
+      "title": "Winter '26",
+      "description": "Warm handloom khaddar, brushed marina twill, and rich winter viscose silhouettes designed for crisp Pakistani evenings.",
+      "sub_pills": [
+        {
+          "label": "Khaddar",
+          "url": "/collections/khaddar"
+        },
+        {
+          "label": "Marina Twill",
+          "url": "/collections/marina-twill"
+        },
+        {
+          "label": "Viscose",
+          "url": "/collections/viscose"
+        }
+      ]
+    },
+    {
+      "handle": "wedding-edit",
+      "title": "The Wedding Edit",
+      "description": "Heirloom organza, micro-velvet, and raw silk formals finished with fine resham, tilla, and zari handwork.",
+      "sub_pills": [
+        {
+          "label": "Organza",
+          "url": "/collections/organza"
+        },
+        {
+          "label": "Raw Silk",
+          "url": "/collections/raw-silk"
+        },
+        {
+          "label": "Velvet",
+          "url": "/collections/velvet"
+        }
+      ]
+    },
+    {
+      "handle": "ready-to-wear",
+      "title": "Ready To Wear",
+      "description": "Effortless stitched pret tailored in breathable natural weaves, from everyday 2-piece co-ords to 3-piece luxury ensembles.",
+      "sub_pills": [
+        {
+          "label": "Luxury",
+          "url": "/collections/luxury"
+        },
+        {
+          "label": "Essentials",
+          "url": "/collections/essentials"
+        },
+        {
+          "label": "2 Pc",
+          "url": "/collections/ready-to-wear?pieces=2+Pc"
+        },
+        {
+          "label": "3 Pc",
+          "url": "/collections/ready-to-wear?pieces=3+Pc"
+        }
+      ]
+    },
+    {
+      "handle": "unstitched",
+      "title": "Unstitched",
+      "description": "Generous 3-piece textile lengths paired with woven shawls, chiffon dupattas, and artisanal embroidery panels for custom tailoring.",
+      "sub_pills": [
+        {
+          "label": "Luxury",
+          "url": "/collections/luxury"
+        },
+        {
+          "label": "Essentials",
+          "url": "/collections/essentials"
+        },
+        {
+          "label": "Printed",
+          "url": "/collections/unstitched?type=Printed"
+        },
+        {
+          "label": "Embroidered",
+          "url": "/collections/unstitched?type=Embroidered"
+        }
+      ]
+    },
+    {
+      "handle": "essentials",
+      "title": "Pret Essentials",
+      "description": "Clean silhouettes, tonal embroideries, and everyday poise in soft khaddar, crepe, and cambric.",
+      "sub_pills": []
+    },
+    {
+      "handle": "luxury",
+      "title": "Luxury Pret & Formals",
+      "description": "Statement occasion wear crafted in sheer organza, velvet, raw silk, and woven jacquard.",
+      "sub_pills": []
+    },
+    {
+      "handle": "matching-separates",
+      "title": "Matching Separates",
+      "description": "Versatile solid and subtle-embroidered co-ord sets built to mix, layer, and travel effortlessly.",
+      "sub_pills": []
+    },
+    {
+      "handle": "occasion-wear",
+      "title": "Occasion Wear by Needle Touch",
+      "description": "Curated evening ensembles blending heritage craft with quiet architectural draping.",
+      "sub_pills": []
+    },
+    {
+      "handle": "sale",
+      "title": "Seasonal Archive Sale",
+      "description": "Selected ready-to-wear and unstitched pieces at up to 50% off while seasonal stock lasts.",
+      "sub_pills": []
+    },
+    {
+      "handle": "all",
+      "title": "All Collections",
+      "description": "Explore the complete Needle Touch wardrobe across Ready-to-Wear, Unstitched, Winter, Occasion Wear, and Gift Cards.",
+      "sub_pills": []
+    },
+    {
+      "handle": "khaddar",
+      "title": "Khaddar",
+      "description": "Hand-loomed winter cotton prized for warmth, natural texture, and crisp tailored drape.",
+      "sub_pills": []
+    },
+    {
+      "handle": "crepe",
+      "title": "Crepe",
+      "description": "Fluid matte-finish weave with effortless all-season fall and minimal creasing.",
+      "sub_pills": []
+    },
+    {
+      "handle": "viscose",
+      "title": "Viscose",
+      "description": "Soft, silk-adjacent winter twill offering rich color saturation and gentle warmth.",
+      "sub_pills": []
+    },
+    {
+      "handle": "marina-twill",
+      "title": "Marina Twill",
+      "description": "Fine brushed diagonal weave blended for cozy winter coverage without bulk.",
+      "sub_pills": []
+    },
+    {
+      "handle": "cambric",
+      "title": "Cambric",
+      "description": "Smooth, tightly woven cotton ideal for intricate chikankari and structured pret.",
+      "sub_pills": []
+    },
+    {
+      "handle": "lawn",
+      "title": "Lawn",
+      "description": "Ultra-fine combed cotton for airy comfort and crisp warm-weather tailoring.",
+      "sub_pills": []
+    },
+    {
+      "handle": "organza",
+      "title": "Organza",
+      "description": "Luminous sheer silk-weave canvas suited for delicate zari, resham, and festive layering.",
+      "sub_pills": []
+    },
+    {
+      "handle": "raw-silk",
+      "title": "Raw Silk",
+      "description": "Textured slub silk delivering sculptural trouser drape and heirloom formal presence.",
+      "sub_pills": []
+    },
+    {
+      "handle": "velvet",
+      "title": "Velvet",
+      "description": "Plush deep-pile micro velvet crafted for winter wedding evenings.",
+      "sub_pills": []
+    },
+    {
+      "handle": "jacquard",
+      "title": "Jacquard",
+      "description": "Loom-woven tonal motifs giving rich surface depth without heavy embellishment.",
+      "sub_pills": []
+    },
+    {
+      "handle": "cross-hatch",
+      "title": "Cross Hatch",
+      "description": "Structured winter cross-hatch cotton prized for textured dimension and durability.",
+      "sub_pills": []
+    },
+    {
+      "handle": "cotton",
+      "title": "Cotton",
+      "description": "Combed breathable natural cotton crafted for effortless all-day wear.",
+      "sub_pills": []
+    },
+    {
+      "handle": "self-jacquard",
+      "title": "Self Jacquard",
+      "description": "Self-patterned botanical and geometric jacquard weaves with luminous drape.",
+      "sub_pills": []
+    },
+    {
+      "handle": "dobby-jacquard",
+      "title": "Dobby Jacquard",
+      "description": "Fine geometric dobby motifs woven cleanly on artisan looms.",
+      "sub_pills": []
+    }
+  ],
+  "products": [
+    {
+      "id": 9001001,
+      "handle": "neelum-embroidered-khaddar",
+      "title": "Neelum Embroidered Khaddar",
+      "sku_prefix": "NT-AWK-01",
+      "category_badge": "Ready to Wear",
+      "badge": "New",
+      "badge_type": "new",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt/Culottes",
+      "piece_count": "2 Pc",
+      "fabric": "Khaddar",
+      "work_type": "Embroidered",
+      "tier": "Essentials",
+      "color": "Navy Blue",
+      "color_hex": "#1B2E4B",
+      "price": 7990,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "new-arrivals",
+        "ready-to-wear",
+        "winter",
+        "essentials",
+        "khaddar",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Handloom Khaddar"
+        },
+        {
+          "part": "Culottes",
+          "material": "Handloom Khaddar"
+        }
+      ],
+      "description": "A deep navy khaddar two-piece co-ord detailed with tonal botanical resham embroidery along the sleeves, placket, and culotte hems. Finished with delicate tassel ties and crisp side slits.",
+      "images": [
+        "prod-neelum-1.webp",
+        "prod-neelum-2.webp",
+        "prod-neelum-3.webp",
+        "prod-neelum-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": true,
+          "inventory": 12
+        },
+        {
+          "size": "S",
+          "available": true,
+          "inventory": 18
+        },
+        {
+          "size": "M",
+          "available": true,
+          "inventory": 15
+        },
+        {
+          "size": "L",
+          "available": true,
+          "inventory": 9
+        },
+        {
+          "size": "XL",
+          "available": true,
+          "inventory": 6
+        }
+      ],
+      "size_chart_code": "NT-RTW-COORDS"
+    },
+    {
+      "id": 9001002,
+      "handle": "sadaf-crimson-resham",
+      "title": "Sadaf Crimson Resham",
+      "sku_prefix": "NT-AWK-02",
+      "category_badge": "Ready to Wear",
+      "badge": "New",
+      "badge_type": "new",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt/Farshi Shalwar",
+      "piece_count": "2 Pc",
+      "fabric": "Khaddar",
+      "work_type": "Embroidered",
+      "tier": "Essentials",
+      "color": "Crimson Berry",
+      "color_hex": "#6E1D2F",
+      "price": 8490,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "new-arrivals",
+        "ready-to-wear",
+        "winter",
+        "essentials",
+        "khaddar",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Winter Khaddar"
+        },
+        {
+          "part": "Shalwar",
+          "material": "Winter Khaddar"
+        }
+      ],
+      "description": "Rich crimson-berry khaddar tunic featuring fine ivory floral embroidery along the V-neckline and scalloped hem, paired with a fluid farshi shalwar.",
+      "images": [
+        "prod-sadaf-1.webp",
+        "prod-sadaf-2.webp",
+        "prod-sadaf-3.webp",
+        "prod-sadaf-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": true,
+          "inventory": 10
+        },
+        {
+          "size": "S",
+          "available": true,
+          "inventory": 14
+        },
+        {
+          "size": "M",
+          "available": true,
+          "inventory": 11
+        },
+        {
+          "size": "L",
+          "available": true,
+          "inventory": 8
+        },
+        {
+          "size": "XL",
+          "available": true,
+          "inventory": 5
+        }
+      ],
+      "size_chart_code": "NT-RTW-COORDS"
+    },
+    {
+      "id": 9001003,
+      "handle": "shabnam-onyx-scallop",
+      "title": "Shabnam Onyx Scallop",
+      "sku_prefix": "NT-AWK-03",
+      "category_badge": "Ready to Wear",
+      "badge": "New",
+      "badge_type": "new",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt/Culottes",
+      "piece_count": "2 Pc",
+      "fabric": "Khaddar",
+      "work_type": "Embroidered",
+      "tier": "Essentials",
+      "color": "Jet Black",
+      "color_hex": "#161616",
+      "price": 8990,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "new-arrivals",
+        "ready-to-wear",
+        "winter",
+        "essentials",
+        "matching-separates",
+        "khaddar",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Combed Khaddar"
+        },
+        {
+          "part": "Culottes",
+          "material": "Combed Khaddar"
+        }
+      ],
+      "description": "Signature jet-black khaddar co-ord elevated with dusty plum and silver threadwork on wide cuffs and scalloped borders—built for effortless day-to-evening dressing.",
+      "images": [
+        "prod-shabnam-1.webp",
+        "prod-shabnam-2.webp",
+        "prod-shabnam-3.webp",
+        "prod-shabnam-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": true,
+          "inventory": 14
+        },
+        {
+          "size": "S",
+          "available": true,
+          "inventory": 20
+        },
+        {
+          "size": "M",
+          "available": true,
+          "inventory": 16
+        },
+        {
+          "size": "L",
+          "available": true,
+          "inventory": 12
+        },
+        {
+          "size": "XL",
+          "available": true,
+          "inventory": 7
+        }
+      ],
+      "size_chart_code": "NT-RTW-COORDS"
+    },
+    {
+      "id": 9001004,
+      "handle": "gulnar-terracotta-pret",
+      "title": "Gulnar Terracotta Pret",
+      "sku_prefix": "NT-AWK-04",
+      "category_badge": "Ready to Wear",
+      "badge": "New",
+      "badge_type": "new",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt/Culottes",
+      "piece_count": "2 Pc",
+      "fabric": "Khaddar",
+      "work_type": "Embroidered",
+      "tier": "Essentials",
+      "color": "Terracotta",
+      "color_hex": "#A84C38",
+      "price": 7990,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "new-arrivals",
+        "ready-to-wear",
+        "winter",
+        "essentials",
+        "khaddar",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Khaddar"
+        },
+        {
+          "part": "Culottes",
+          "material": "Khaddar"
+        }
+      ],
+      "description": "Earthy sun-baked terracotta khaddar shirt with delicate antique-beige vine motifs and matching wide-leg culottes.",
+      "images": [
+        "prod-gulnar-1.webp",
+        "prod-gulnar-2.webp",
+        "prod-gulnar-3.webp",
+        "prod-gulnar-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": true,
+          "inventory": 8
+        },
+        {
+          "size": "S",
+          "available": true,
+          "inventory": 13
+        },
+        {
+          "size": "M",
+          "available": true,
+          "inventory": 14
+        },
+        {
+          "size": "L",
+          "available": true,
+          "inventory": 10
+        },
+        {
+          "size": "XL",
+          "available": true,
+          "inventory": 6
+        }
+      ],
+      "size_chart_code": "NT-RTW-COORDS"
+    },
+    {
+      "id": 9001005,
+      "handle": "zoya-sage-crepe-coord",
+      "title": "Zoya Sage Crepe Co-ord",
+      "sku_prefix": "NT-CR-05",
+      "category_badge": "Ready to Wear",
+      "badge": "New",
+      "badge_type": "new",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt/Trouser",
+      "piece_count": "2 Pc",
+      "fabric": "Crepe",
+      "work_type": "Solids",
+      "tier": "Essentials",
+      "color": "Sage Olive",
+      "color_hex": "#6E7F6E",
+      "price": 6990,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "new-arrivals",
+        "ready-to-wear",
+        "essentials",
+        "matching-separates",
+        "crepe",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Matte Solid Crepe"
+        },
+        {
+          "part": "Trouser",
+          "material": "Matte Solid Crepe"
+        }
+      ],
+      "description": "Tailored sage-olive solid crepe tunic featuring a clean concealed placket, cuffed sleeves, and high-waisted pleated trousers.",
+      "images": [
+        "prod-zoya-1.webp",
+        "prod-zoya-2.webp",
+        "prod-zoya-3.webp",
+        "prod-zoya-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": true,
+          "inventory": 11
+        },
+        {
+          "size": "S",
+          "available": true,
+          "inventory": 15
+        },
+        {
+          "size": "M",
+          "available": true,
+          "inventory": 17
+        },
+        {
+          "size": "L",
+          "available": true,
+          "inventory": 12
+        },
+        {
+          "size": "XL",
+          "available": true,
+          "inventory": 9
+        }
+      ],
+      "size_chart_code": "NT-RTW-COORDS"
+    },
+    {
+      "id": 9001006,
+      "handle": "mehtab-ivory-chikankari",
+      "title": "Mehtab Ivory Chikankari",
+      "sku_prefix": "NT-CH-06",
+      "category_badge": "Ready to Wear",
+      "badge": "New",
+      "badge_type": "new",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt/Trouser/Dupatta",
+      "piece_count": "3 Pc",
+      "fabric": "Cambric",
+      "work_type": "Embroidered",
+      "tier": "Essentials",
+      "color": "Ivory",
+      "color_hex": "#F1ECE1",
+      "price": 11490,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "new-arrivals",
+        "ready-to-wear",
+        "essentials",
+        "cambric",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Cambric Chikankari"
+        },
+        {
+          "part": "Trouser",
+          "material": "Cotton Cambric"
+        },
+        {
+          "part": "Dupatta",
+          "material": "Dyed Organza"
+        }
+      ],
+      "description": "All-over ivory schiffli chikankari cambric shirt trimmed with fine crochet lace, paired with straight cambric trousers and a gossamer organza dupatta.",
+      "images": [
+        "prod-mehtab-1.webp",
+        "prod-mehtab-2.webp",
+        "prod-mehtab-3.webp",
+        "prod-mehtab-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": true,
+          "inventory": 7
+        },
+        {
+          "size": "S",
+          "available": true,
+          "inventory": 12
+        },
+        {
+          "size": "M",
+          "available": true,
+          "inventory": 10
+        },
+        {
+          "size": "L",
+          "available": true,
+          "inventory": 8
+        },
+        {
+          "size": "XL",
+          "available": true,
+          "inventory": 4
+        }
+      ],
+      "size_chart_code": "NT-RTW-3PC"
+    },
+    {
+      "id": 9001007,
+      "handle": "noorani-silver-tissue-formal",
+      "title": "Noorani Silver Tissue Formal",
+      "sku_prefix": "NT-WE-07",
+      "category_badge": "Ready to Wear",
+      "badge": null,
+      "badge_type": "",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt/Trouser/Dupatta",
+      "piece_count": "3 Pc",
+      "fabric": "Organza",
+      "work_type": "Embroidered",
+      "tier": "Luxury",
+      "color": "Steel Grey",
+      "color_hex": "#7D8287",
+      "price": 25990,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "ready-to-wear",
+        "wedding-edit",
+        "occasion-wear",
+        "luxury",
+        "organza",
+        "raw-silk",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Organza with Viscose Silk Lining"
+        },
+        {
+          "part": "Trouser",
+          "material": "Raw Silk Dull"
+        },
+        {
+          "part": "Dupatta",
+          "material": "Tissue Silk"
+        }
+      ],
+      "description": "A luminous steel-grey organza formal layered with metallic zari florals and delicate pearl-thread accents, paired with tailored raw silk flared trousers and a scalloped tissue silk dupatta.",
+      "images": [
+        "prod-noorani-1.webp",
+        "prod-noorani-2.webp",
+        "prod-noorani-3.webp",
+        "prod-noorani-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": true,
+          "inventory": 4
+        },
+        {
+          "size": "S",
+          "available": false,
+          "inventory": 0
+        },
+        {
+          "size": "M",
+          "available": false,
+          "inventory": 0
+        },
+        {
+          "size": "L",
+          "available": true,
+          "inventory": 3
+        },
+        {
+          "size": "XL",
+          "available": true,
+          "inventory": 2
+        }
+      ],
+      "size_chart_code": "NT-LUX-3PC"
+    },
+    {
+      "id": 9001008,
+      "handle": "chandni-emerald-velvet",
+      "title": "Chandni Emerald Velvet",
+      "sku_prefix": "NT-WE-08",
+      "category_badge": "Ready to Wear",
+      "badge": "New",
+      "badge_type": "new",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt/Trouser/Shawl",
+      "piece_count": "3 Pc",
+      "fabric": "Velvet",
+      "work_type": "Embroidered",
+      "tier": "Luxury",
+      "color": "Emerald Pine",
+      "color_hex": "#144533",
+      "price": 28990,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "ready-to-wear",
+        "wedding-edit",
+        "occasion-wear",
+        "winter",
+        "luxury",
+        "velvet",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Micro Silk Velvet"
+        },
+        {
+          "part": "Trouser",
+          "material": "Raw Silk"
+        },
+        {
+          "part": "Shawl",
+          "material": "Embroidered Organza Velvet"
+        }
+      ],
+      "description": "Sumptuous emerald micro-velvet shirt hand-worked in antique gold tilla along the neckline and cuffs, completed with raw silk trousers and a bordered formal shawl.",
+      "images": [
+        "prod-chandni-1.webp",
+        "prod-chandni-2.webp",
+        "prod-chandni-3.webp",
+        "prod-chandni-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": true,
+          "inventory": 3
+        },
+        {
+          "size": "S",
+          "available": true,
+          "inventory": 5
+        },
+        {
+          "size": "M",
+          "available": true,
+          "inventory": 4
+        },
+        {
+          "size": "L",
+          "available": true,
+          "inventory": 3
+        },
+        {
+          "size": "XL",
+          "available": true,
+          "inventory": 2
+        }
+      ],
+      "size_chart_code": "NT-LUX-3PC"
+    },
+    {
+      "id": 9001009,
+      "handle": "mahrukh-rose-zari-suit",
+      "title": "Mahrukh Rose Gold Zari",
+      "sku_prefix": "NT-WE-09",
+      "category_badge": "Ready to Wear",
+      "badge": "30% Off",
+      "badge_type": "sale",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt/Trouser/Dupatta",
+      "piece_count": "3 Pc",
+      "fabric": "Raw Silk",
+      "work_type": "Embroidered",
+      "tier": "Luxury",
+      "color": "Antique Rose",
+      "color_hex": "#B57B7B",
+      "price": 19593,
+      "compare_at_price": 27990,
+      "available": true,
+      "collections": [
+        "ready-to-wear",
+        "wedding-edit",
+        "occasion-wear",
+        "luxury",
+        "sale",
+        "raw-silk",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Pure Raw Silk"
+        },
+        {
+          "part": "Trouser",
+          "material": "Raw Silk"
+        },
+        {
+          "part": "Dupatta",
+          "material": "Crushed Tissue Organza"
+        }
+      ],
+      "description": "Soft antique-rose raw silk shirt adorned with heritage dabka-inspired zari motifs and scalloped organza dupatta borders.",
+      "images": [
+        "prod-mahrukh-1.webp",
+        "prod-mahrukh-2.webp",
+        "prod-mahrukh-3.webp",
+        "prod-mahrukh-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": true,
+          "inventory": 2
+        },
+        {
+          "size": "S",
+          "available": true,
+          "inventory": 4
+        },
+        {
+          "size": "M",
+          "available": true,
+          "inventory": 3
+        },
+        {
+          "size": "L",
+          "available": false,
+          "inventory": 0
+        },
+        {
+          "size": "XL",
+          "available": true,
+          "inventory": 2
+        }
+      ],
+      "size_chart_code": "NT-LUX-3PC"
+    },
+    {
+      "id": 9001010,
+      "handle": "badam-beige-unstitched",
+      "title": "Badam Beige Unstitched",
+      "sku_prefix": "NT-US-10",
+      "category_badge": "Unstitched",
+      "badge": "30% Off",
+      "badge_type": "sale",
+      "vendor": "Needle Touch",
+      "product_type": "Unstitched",
+      "pieces": "Shirt/Dupatta/Trouser",
+      "piece_count": "3 Pc",
+      "fabric": "Lawn",
+      "work_type": "Embroidered",
+      "tier": "Essentials",
+      "color": "Beige Sand",
+      "color_hex": "#D8C9B6",
+      "price": 7693,
+      "compare_at_price": 10990,
+      "available": true,
+      "collections": [
+        "unstitched",
+        "new-arrivals",
+        "essentials",
+        "sale",
+        "lawn",
+        "cambric",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Embroidered Lawn (3.0M)"
+        },
+        {
+          "part": "Trouser",
+          "material": "Dyed Cambric (2.5M)"
+        },
+        {
+          "part": "Dupatta",
+          "material": "Embroidered Chiffon (2.5M)"
+        }
+      ],
+      "description": "Warm sand-beige unstitched 3-piece crafted for tailored custom silhouettes.\n• Embroidered Lawn Front: 1.30M\n• Dyed Lawn Back: 1.30M\n• Embroidered Sleeves: 0.66M\n• Chiffon Dupatta: 2.50M\n• Dyed Cambric Trouser: 2.50M",
+      "images": [
+        "prod-badam-1.webp",
+        "prod-badam-2.webp",
+        "prod-badam-3.webp",
+        "prod-badam-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "Unstitched",
+          "available": true,
+          "inventory": 24
+        }
+      ],
+      "size_chart_code": null
+    },
+    {
+      "id": 9001011,
+      "handle": "kesar-mustard-marina",
+      "title": "Kesar Mustard Marina",
+      "sku_prefix": "NT-US-11",
+      "category_badge": "Unstitched",
+      "badge": "New",
+      "badge_type": "new",
+      "vendor": "Needle Touch",
+      "product_type": "Unstitched",
+      "pieces": "Shirt/Shawl/Trouser",
+      "piece_count": "3 Pc",
+      "fabric": "Marina Twill",
+      "work_type": "Embroidered",
+      "tier": "Essentials",
+      "color": "Ochre Mustard",
+      "color_hex": "#C48A2C",
+      "price": 6490,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "unstitched",
+        "winter",
+        "new-arrivals",
+        "essentials",
+        "marina-twill",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Embroidered Marina Twill (3.0M)"
+        },
+        {
+          "part": "Trouser",
+          "material": "Dyed Marina (2.5M)"
+        },
+        {
+          "part": "Shawl",
+          "material": "Woven Wool-Blend Shawl (2.5M)"
+        }
+      ],
+      "description": "Sunlit ochre marina twill winter 3-piece accompanied by a contrasting woven heritage shawl.\n• Front & Back Marina: 2.60M\n• Embroidered Sleeves & Neckline Motif\n• Woven Wool-Blend Shawl: 2.50M\n• Dyed Marina Trouser: 2.50M",
+      "images": [
+        "prod-kesar-1.webp",
+        "prod-kesar-2.webp",
+        "prod-kesar-3.webp",
+        "prod-kesar-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "Unstitched",
+          "available": true,
+          "inventory": 30
+        }
+      ],
+      "size_chart_code": null
+    },
+    {
+      "id": 9001012,
+      "handle": "feroza-teal-jacquard",
+      "title": "Feroza Teal Jacquard",
+      "sku_prefix": "NT-US-12",
+      "category_badge": "Unstitched",
+      "badge": null,
+      "badge_type": "",
+      "vendor": "Needle Touch",
+      "product_type": "Unstitched",
+      "pieces": "Shirt/Dupatta/Trouser",
+      "piece_count": "3 Pc",
+      "fabric": "Jacquard",
+      "work_type": "Embroidered",
+      "tier": "Luxury",
+      "color": "Peacock Teal",
+      "color_hex": "#1B5E63",
+      "price": 9990,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "unstitched",
+        "winter",
+        "luxury",
+        "jacquard",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Self-Woven Jacquard (3.0M)"
+        },
+        {
+          "part": "Trouser",
+          "material": "Dyed Viscose (2.5M)"
+        },
+        {
+          "part": "Dupatta",
+          "material": "Jacquard Silk (2.5M)"
+        }
+      ],
+      "description": "Deep peacock-teal loom-woven jacquard 3-piece enriched with metallic selvedge detailing and an embroidered neckline patti.",
+      "images": [
+        "prod-feroza-1.webp",
+        "prod-feroza-2.webp",
+        "prod-feroza-3.webp",
+        "prod-feroza-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "Unstitched",
+          "available": true,
+          "inventory": 19
+        }
+      ],
+      "size_chart_code": null
+    },
+    {
+      "id": 9001013,
+      "handle": "afsana-plum-viscose",
+      "title": "Afsana Plum Viscose",
+      "sku_prefix": "NT-US-13",
+      "category_badge": "Unstitched",
+      "badge": "New",
+      "badge_type": "new",
+      "vendor": "Needle Touch",
+      "product_type": "Unstitched",
+      "pieces": "Shirt/Shawl/Trouser",
+      "piece_count": "3 Pc",
+      "fabric": "Viscose",
+      "work_type": "Printed",
+      "tier": "Essentials",
+      "color": "Deep Plum",
+      "color_hex": "#4E243B",
+      "price": 7290,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "unstitched",
+        "winter",
+        "new-arrivals",
+        "essentials",
+        "viscose",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Printed Winter Viscose (3.0M)"
+        },
+        {
+          "part": "Trouser",
+          "material": "Dyed Viscose (2.5M)"
+        },
+        {
+          "part": "Shawl",
+          "material": "Printed Viscose Shawl (2.5M)"
+        }
+      ],
+      "description": "Rich plum botanical-printed winter viscose 3-piece with embroidered hem border and a fluid printed viscose shawl.",
+      "images": [
+        "prod-afsana-1.webp",
+        "prod-afsana-2.webp",
+        "prod-afsana-3.webp",
+        "prod-afsana-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "Unstitched",
+          "available": true,
+          "inventory": 22
+        }
+      ],
+      "size_chart_code": null
+    },
+    {
+      "id": 9001014,
+      "handle": "sitara-champagne-bridal",
+      "title": "Sitara Champagne Formal",
+      "sku_prefix": "NT-WE-14",
+      "category_badge": "Ready to Wear",
+      "badge": "50% Off",
+      "badge_type": "sale",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt/Trouser/Dupatta",
+      "piece_count": "3 Pc",
+      "fabric": "Organza",
+      "work_type": "Embroidered",
+      "tier": "Luxury",
+      "color": "Champagne Gold",
+      "color_hex": "#CBB282",
+      "price": 14995,
+      "compare_at_price": 29990,
+      "available": false,
+      "collections": [
+        "ready-to-wear",
+        "wedding-edit",
+        "luxury",
+        "sale",
+        "organza",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Embroidered Silk Organza"
+        },
+        {
+          "part": "Trouser",
+          "material": "Raw Silk"
+        },
+        {
+          "part": "Dupatta",
+          "material": "Tissue Organza"
+        }
+      ],
+      "description": "Champagne gold archive festive ensemble in silk organza with tonal tilla work (archived seasonal piece).",
+      "images": [
+        "prod-sitara-1.webp",
+        "prod-sitara-2.webp",
+        "prod-sitara-3.webp",
+        "prod-sitara-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": false,
+          "inventory": 0
+        },
+        {
+          "size": "S",
+          "available": false,
+          "inventory": 0
+        },
+        {
+          "size": "M",
+          "available": false,
+          "inventory": 0
+        },
+        {
+          "size": "L",
+          "available": false,
+          "inventory": 0
+        },
+        {
+          "size": "XL",
+          "available": false,
+          "inventory": 0
+        }
+      ],
+      "size_chart_code": "NT-LUX-3PC"
+    },
+    {
+      "id": 9001015,
+      "handle": "roshni-cobalt-kurta",
+      "title": "Roshni Cobalt Kurta",
+      "sku_prefix": "NT-ES-15",
+      "category_badge": "Ready to Wear",
+      "badge": "30% Off",
+      "badge_type": "sale",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt",
+      "piece_count": "1 Pc",
+      "fabric": "Lawn",
+      "work_type": "Printed",
+      "tier": "Essentials",
+      "color": "Cobalt Blue",
+      "color_hex": "#1D4E89",
+      "price": 3493,
+      "compare_at_price": 4990,
+      "available": true,
+      "collections": [
+        "ready-to-wear",
+        "essentials",
+        "matching-separates",
+        "sale",
+        "lawn",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt",
+          "material": "Combed Printed Lawn"
+        }
+      ],
+      "description": "Relaxed-fit cobalt blue printed lawn single kurta trimmed with contrast piping at the neckline and sleeves.",
+      "images": [
+        "prod-roshni-1.webp",
+        "prod-roshni-2.webp",
+        "prod-roshni-3.webp",
+        "prod-roshni-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "available": true,
+          "inventory": 9
+        },
+        {
+          "size": "S",
+          "available": true,
+          "inventory": 15
+        },
+        {
+          "size": "M",
+          "available": true,
+          "inventory": 12
+        },
+        {
+          "size": "L",
+          "available": true,
+          "inventory": 8
+        },
+        {
+          "size": "XL",
+          "available": true,
+          "inventory": 5
+        }
+      ],
+      "size_chart_code": "NT-RTW-COORDS"
+    },
+    {
+      "id": 9001016,
+      "handle": "needle-touch-gift-card",
+      "title": "Needle Touch E-Gift Card",
+      "sku_prefix": "NT-GC-01",
+      "category_badge": "Gift Card",
+      "badge": null,
+      "badge_type": "",
+      "vendor": "Needle Touch",
+      "product_type": "Gift Card",
+      "pieces": "Digital Voucher",
+      "piece_count": "Gift",
+      "fabric": "Digital",
+      "work_type": "Solids",
+      "tier": "Gift Card",
+      "color": "Ivory & Gold",
+      "color_hex": "#FEF9E8",
+      "price": 5000,
+      "compare_at_price": null,
+      "available": true,
+      "is_gift_card": true,
+      "collections": [
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Delivery",
+          "material": "Instant Email or Scheduled Gift Delivery"
+        }
+      ],
+      "description": "Give the freedom of choice with a Needle Touch Digital Gift Card—redeemable across all Ready-to-Wear, Unstitched, and Wedding Edit collections online.",
+      "images": [
+        "gift-card-art.webp"
+      ],
+      "denominations": [
+        {
+          "label": "Rs. 5,000",
+          "price": 5000
+        },
+        {
+          "label": "Rs. 10,000",
+          "price": 10000
+        },
+        {
+          "label": "Rs. 15,000",
+          "price": 15000
+        },
+        {
+          "label": "Rs. 25,000",
+          "price": 25000
+        }
+      ],
+      "sizes": [
+        {
+          "size": "Rs. 5,000",
+          "price": 5000,
+          "available": true,
+          "inventory": 999
+        },
+        {
+          "size": "Rs. 10,000",
+          "price": 10000,
+          "available": true,
+          "inventory": 999
+        },
+        {
+          "size": "Rs. 15,000",
+          "price": 15000,
+          "available": true,
+          "inventory": 999
+        },
+        {
+          "size": "Rs. 25,000",
+          "price": 25000,
+          "available": true,
+          "inventory": 999
+        }
+      ],
+      "size_chart_code": null
+    },
+    {
+      "id": 9001017,
+      "handle": "gulshan-blush-separates",
+      "title": "Gulshan Blush Separates",
+      "sku_prefix": "NT-MS-17",
+      "category_badge": "Ready to Wear",
+      "badge": "New",
+      "badge_type": "new",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "pieces": "Shirt & Shalwar / Dupatta",
+      "piece_count": "2 Pc",
+      "fabric": "Crepe",
+      "work_type": "Embroidered",
+      "tier": "Essentials",
+      "color": "Antique Rose",
+      "color_hex": "#B57B7B",
+      "price": 9990,
+      "compare_at_price": null,
+      "available": true,
+      "collections": [
+        "new-arrivals",
+        "ready-to-wear",
+        "matching-separates",
+        "essentials",
+        "crepe",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Shirt & Shalwar",
+          "material": "Embroidered Matte Crepe"
+        },
+        {
+          "part": "Dupatta (Optional Separate)",
+          "material": "Tissue Organza"
+        }
+      ],
+      "description": "Shop as a tailored two-piece Shirt & Shalwar set or add the matching scalloped Tissue Organza Dupatta separately.",
+      "images": [
+        "prod-mahrukh-1.webp",
+        "prod-mahrukh-2.webp",
+        "prod-mahrukh-3.webp",
+        "prod-mahrukh-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "Shirt & Shalwar - XS",
+          "price": 9990,
+          "available": true,
+          "inventory": 10,
+          "image_url": "/assets/prod-mahrukh-1.webp"
+        },
+        {
+          "size": "Shirt & Shalwar - S",
+          "price": 9990,
+          "available": true,
+          "inventory": 14,
+          "image_url": "/assets/prod-mahrukh-1.webp"
+        },
+        {
+          "size": "Shirt & Shalwar - M",
+          "price": 9990,
+          "available": true,
+          "inventory": 12,
+          "image_url": "/assets/prod-mahrukh-1.webp"
+        },
+        {
+          "size": "Shirt & Shalwar - L",
+          "price": 10490,
+          "available": true,
+          "inventory": 8,
+          "image_url": "/assets/prod-mahrukh-1.webp"
+        },
+        {
+          "size": "Dupatta - Free Size",
+          "price": 3990,
+          "available": true,
+          "inventory": 18,
+          "image_url": "/assets/prod-mahrukh-3.webp"
+        }
+      ],
+      "size_chart_code": "NT-RTW-COORDS"
+    }
+  ],
+  "fabrics": [
+    {
+      "handle": "khaddar",
+      "title": "Khaddar",
+      "image": "fabric-khaddar.webp",
+      "season": "Winter",
+      "tagline": "Handloomed winter warmth"
+    },
+    {
+      "handle": "crepe",
+      "title": "Crepe",
+      "image": "fabric-crepe.webp",
+      "season": "All Season",
+      "tagline": "Fluid matte drape"
+    },
+    {
+      "handle": "cross-hatch",
+      "title": "Cross Hatch",
+      "image": "fabric-cross-hatch.webp",
+      "season": "Winter",
+      "tagline": "Structured textured cotton"
+    },
+    {
+      "handle": "viscose",
+      "title": "Viscose",
+      "image": "fabric-viscose.webp",
+      "season": "Fall / Winter",
+      "tagline": "Soft silk-touch twill"
+    },
+    {
+      "handle": "marina-twill",
+      "title": "Marina Twill",
+      "image": "fabric-marina.webp",
+      "season": "Winter",
+      "tagline": "Brushed cozy weave"
+    },
+    {
+      "handle": "cambric",
+      "title": "Cambric",
+      "image": "fabric-cambric.webp",
+      "season": "All Season",
+      "tagline": "Crisp chikankari cotton"
+    },
+    {
+      "handle": "cotton",
+      "title": "Cotton",
+      "image": "fabric-cotton.webp",
+      "season": "All Season",
+      "tagline": "Breathable pure weave"
+    },
+    {
+      "handle": "self-jacquard",
+      "title": "Self Jacquard",
+      "image": "fabric-self-jacquard.webp",
+      "season": "Festive",
+      "tagline": "Subtle woven motif"
+    },
+    {
+      "handle": "lawn",
+      "title": "Lawn",
+      "image": "fabric-lawn.webp",
+      "season": "Summer",
+      "tagline": "Airy combed cotton"
+    },
+    {
+      "handle": "raw-silk",
+      "title": "Raw Silk",
+      "image": "fabric-raw-silk.webp",
+      "season": "Formal",
+      "tagline": "Sculptural festive silk"
+    },
+    {
+      "handle": "velvet",
+      "title": "Velvet",
+      "image": "fabric-velvet.webp",
+      "season": "Winter Formal",
+      "tagline": "Deep-pile evening luxury"
+    },
+    {
+      "handle": "dobby-jacquard",
+      "title": "Dobby Jacquard",
+      "image": "fabric-dobby-jacquard.webp",
+      "season": "All Season",
+      "tagline": "Geometric loom texture"
+    },
+    {
+      "handle": "organza",
+      "title": "Organza",
+      "image": "fabric-organza.webp",
+      "season": "Formal",
+      "tagline": "Sheer heirloom canvas"
+    },
+    {
+      "handle": "jacquard",
+      "title": "Jacquard",
+      "image": "fabric-jacquard.webp",
+      "season": "Festive / Winter",
+      "tagline": "Loom-woven motifs"
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Ayesha K.",
+      "rating": 5,
+      "quote": "The khaddar texture and tonal embroidery on the Neelum co-ord feel truly boutique. Zero shrinkage after wash."
+    },
+    {
+      "author": "Mahnoor R.",
+      "rating": 5,
+      "quote": "Ordered Noorani for a dholki in Islamabad—delivered in 3 days and the organza drape looks effortless."
+    },
+    {
+      "author": "Sana T.",
+      "rating": 4,
+      "quote": "Love how true-to-size the Ready-to-Wear cuts are. The Sage Crepe set is my new travel staple."
+    },
+    {
+      "author": "Zoya M.",
+      "rating": 5,
+      "quote": "Generous unstitched fabric length in Kesar Marina and the wool-blend shawl is wonderfully soft."
+    }
+  ],
+  "discounts": {
+    "NEEDLE10": {
+      "type": "percent",
+      "value": 10,
+      "label": "10% Welcome Privilege"
+    },
+    "PREPAIDFREE": {
+      "type": "shipping",
+      "value": 150,
+      "label": "Free Shipping Applied"
+    }
+  }
+}

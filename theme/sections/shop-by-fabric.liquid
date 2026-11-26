@@ -1,0 +1,101 @@
+<section class="z-fabric-section z-reveal">
+  <div class="z-fabric-section__head">
+    <h2 class="z-fabric-section__title">{{ section.settings.heading }}</h2>
+    <a class="z-fabric-section__link" href="/pages/fabric-guide">{{ section.settings.view_all_label }}</a>
+  </div>
+
+  <div class="z-carousel z-fabric-carousel" data-carousel>
+    <button type="button" class="z-carousel__nav z-carousel__nav--prev" data-carousel-prev aria-label="{{ 'general.accessibility.previous' | t }}">
+      {%- render 'icons', icon: 'chevron-left' -%}
+    </button>
+    <div class="z-carousel__track" data-carousel-track>
+      {%- if section.settings.fabric_collections != blank -%}
+        {%- for fab_col in section.settings.fabric_collections -%}
+          <div class="z-carousel__slide">
+            <a class="z-fabric-card" href="{{ fab_col.url }}">
+              {%- if fab_col.featured_image != blank -%}
+                <img src="{{ fab_col.featured_image | image_url: width: 800 }}" alt="{{ fab_col.title | escape }}" width="600" height="900" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'fabric-khaddar.webp' | asset_url }}" alt="{{ fab_col.title | escape }}" width="600" height="900" loading="lazy">
+              {%- endif -%}
+              <div class="z-fabric-card__overlay">
+                <div class="z-fabric-card__name">{{ fab_col.title }}</div>
+              </div>
+            </a>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign col_handle = block.settings.collection | default: block.id
+            assign fab_col = collections[col_handle]
+            assign fab_img = block.settings.fallback_asset | default: 'fabric-khaddar.webp'
+          -%}
+          <div class="z-carousel__slide" {{ block.shopify_attributes }}>
+            <a class="z-fabric-card" href="{{ fab_col.url | default: block.settings.link | default: '/collections/khaddar' }}">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" width="600" height="900" loading="lazy">
+              {%- elsif fab_col.featured_image != blank -%}
+                <img src="{{ fab_col.featured_image | image_url: width: 800 }}" alt="{{ fab_col.title | default: block.settings.title | escape }}" width="600" height="900" loading="lazy">
+              {%- else -%}
+                <img src="{{ fab_img | asset_url }}" alt="{{ block.settings.title | escape }}" width="600" height="900" loading="lazy">
+              {%- endif -%}
+              <div class="z-fabric-card__overlay">
+                <div class="z-fabric-card__name">{{ fab_col.title | default: block.settings.title }}</div>
+              </div>
+            </a>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    <button type="button" class="z-carousel__nav z-carousel__nav--next" data-carousel-next aria-label="{{ 'general.accessibility.next' | t }}">
+      {%- render 'icons', icon: 'chevron-right' -%}
+    </button>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by Fabric",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by Fabric" },
+    { "type": "text", "id": "view_all_label", "label": "View All Label", "default": "View All" },
+    { "type": "collection_list", "id": "fabric_collections", "label": "Dynamic Fabric Collections (optional override)" }
+  ],
+  "blocks": [
+    {
+      "type": "fabric",
+      "name": "Fabric Tile",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Shopify Collection" },
+        { "type": "image_picker", "id": "image", "label": "Custom Image Override" },
+        { "type": "text", "id": "fallback_asset", "label": "Bundled Asset Filename", "default": "fabric-khaddar.webp" },
+        { "type": "text", "id": "title", "label": "Fabric Title", "default": "Khaddar" },
+        { "type": "text", "id": "subtitle", "label": "Weave Tagline", "default": "Handloomed winter warmth" },
+        { "type": "url", "id": "link", "label": "Collection Link", "default": "/collections/khaddar" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Fabric",
+      "blocks": [
+        { "type": "fabric", "settings": { "collection": "khaddar", "fallback_asset": "fabric-khaddar.webp", "title": "Khaddar", "link": "/collections/khaddar" } },
+        { "type": "fabric", "settings": { "collection": "crepe", "fallback_asset": "fabric-crepe.webp", "title": "Crepe", "link": "/collections/crepe" } },
+        { "type": "fabric", "settings": { "collection": "cross-hatch", "fallback_asset": "fabric-cross-hatch.webp", "title": "Cross Hatch", "link": "/collections/cross-hatch" } },
+        { "type": "fabric", "settings": { "collection": "viscose", "fallback_asset": "fabric-viscose.webp", "title": "Viscose", "link": "/collections/viscose" } },
+        { "type": "fabric", "settings": { "collection": "marina-twill", "fallback_asset": "fabric-marina.webp", "title": "Marina Twill", "link": "/collections/marina-twill" } },
+        { "type": "fabric", "settings": { "collection": "cambric", "fallback_asset": "fabric-cambric.webp", "title": "Cambric", "link": "/collections/cambric" } },
+        { "type": "fabric", "settings": { "collection": "cotton", "fallback_asset": "fabric-cotton.webp", "title": "Cotton", "link": "/collections/cotton" } },
+        { "type": "fabric", "settings": { "collection": "self-jacquard", "fallback_asset": "fabric-self-jacquard.webp", "title": "Self Jacquard", "link": "/collections/self-jacquard" } },
+        { "type": "fabric", "settings": { "collection": "lawn", "fallback_asset": "fabric-lawn.webp", "title": "Lawn", "link": "/collections/lawn" } },
+        { "type": "fabric", "settings": { "collection": "raw-silk", "fallback_asset": "fabric-raw-silk.webp", "title": "Raw Silk", "link": "/collections/raw-silk" } },
+        { "type": "fabric", "settings": { "collection": "velvet", "fallback_asset": "fabric-velvet.webp", "title": "Velvet", "link": "/collections/velvet" } },
+        { "type": "fabric", "settings": { "collection": "dobby-jacquard", "fallback_asset": "fabric-dobby-jacquard.webp", "title": "Dobby Jacquard", "link": "/collections/dobby-jacquard" } },
+        { "type": "fabric", "settings": { "collection": "organza", "fallback_asset": "fabric-organza.webp", "title": "Organza", "link": "/collections/organza" } },
+        { "type": "fabric", "settings": { "collection": "jacquard", "fallback_asset": "fabric-jacquard.webp", "title": "Jacquard", "link": "/collections/jacquard" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
