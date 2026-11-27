@@ -1,11 +1,19 @@
 <div class="z-page-banner">
-  <h1>{{ section.settings.heading }}</h1>
+  <h1>{{ page.title | default: section.settings.heading }}</h1>
 </div>
-<section class="z-container">
+<section class="z-container" style="padding-bottom: 72px;">
   <div class="z-prose">
-    <p>{{ section.settings.intro }}</p>
-    <h2>{{ section.settings.section_heading }}</h2>
-    <p>{{ section.settings.section_body }}</p>
+    {%- if page.content != blank -%}
+      {{ page.content }}
+    {%- else -%}
+      <p style="font-size: 16px; color: var(--z-ink-primary); line-height: 1.7;">{{ section.settings.intro }}</p>
+      {%- if section.settings.section_heading != blank -%}
+        <h2>{{ section.settings.section_heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.section_body != blank -%}
+        <p>{{ section.settings.section_body }}</p>
+      {%- endif -%}
+    {%- endif -%}
   </div>
 </section>
 
@@ -13,10 +21,10 @@
 {
   "name": "About Page",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "About Needle Touch" },
-    { "type": "textarea", "id": "intro", "label": "Opening Paragraph", "default": "Needle Touch is an independent Lahore-based fashion and textile house dedicated to crafted Pakistani silhouettes—bridging hand-loomed winter weaves, intricate chikankari, and understated occasion wear." },
-    { "type": "text", "id": "section_heading", "label": "Story Subheading", "default": "Crafted at the Loom" },
-    { "type": "textarea", "id": "section_body", "label": "Story Body", "default": "Every collection begins with tactile natural fibers: winter khaddar from artisanal weavers, combed cotton lawn, fluid matte crepe, and luminous silk organza. Our studio designs for effortless daily wear and heirloom celebrations alike." }
+    { "type": "text", "id": "heading", "label": "Heading (if page content blank)", "default": "About Needle Touch" },
+    { "type": "textarea", "id": "intro", "label": "Brand Introduction (2–3 sentences)", "default": "Needle Touch creates refined womenswear designed around clean silhouettes, expressive textiles, and considered finishing. Each piece balances contemporary poise with everyday comfort, allowing effortless dressing from quiet daytime moments to formal evenings. Our focus remains constant: thoughtful design, reliable craftsmanship, and an attentive client experience." },
+    { "type": "text", "id": "section_heading", "label": "Story Subheading", "default": "Textiles & Experience" },
+    { "type": "textarea", "id": "section_body", "label": "Story Body", "default": "From breathable daily essentials to embellished occasion silhouettes, every Needle Touch garment is selected for drape, comfort, and lasting polish—supported by transparent pricing and responsive client care." }
   ]
 }
 {% endschema %}

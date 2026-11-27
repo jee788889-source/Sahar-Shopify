@@ -380,7 +380,27 @@
       "template_suffix": "wishlist"
     },
     {
-      "title": "Exchange & Return Policy",
+      "title": "Lookbook '26",
+      "handle": "lookbook",
+      "template_suffix": ""
+    },
+    {
+      "title": "Seasonal Catalog Directory",
+      "handle": "catalog",
+      "template_suffix": ""
+    },
+    {
+      "title": "Size Guide",
+      "handle": "size-guide",
+      "template_suffix": ""
+    },
+    {
+      "title": "E-Gift Card Balance & Terms",
+      "handle": "gift-card-balance",
+      "template_suffix": ""
+    },
+    {
+      "title": "Returns, Exchanges, Refunds & Cancellations",
       "handle": "exchange-return-policy",
       "template_suffix": ""
     },
@@ -390,14 +410,14 @@
       "template_suffix": ""
     },
     {
-      "title": "Shipping Policy",
+      "title": "Shipping & Delivery Policy",
       "handle": "shipping-policy",
       "template_suffix": ""
     },
     {
       "title": "Privacy Policy",
       "handle": "privacy-policy",
-      "template_suffix": ""
+      "template_suffix": "privacy"
     },
     {
       "title": "Terms & Conditions",

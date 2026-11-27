@@ -40,6 +40,12 @@
         "type": "image_picker",
         "id": "favicon",
         "label": "Favicon image"
+      },
+      {
+        "type": "textarea",
+        "id": "footer_about_text",
+        "label": "Concise Brand Intro (Footer Summary)",
+        "default": "Needle Touch crafts refined womenswear defined by thoughtful design, expressive fabrics, and a considered client experience."
       }
     ]
   },
@@ -199,15 +205,45 @@
       },
       {
         "type": "text",
+        "id": "atelier_address",
+        "label": "Store / Studio Address",
+        "default": "18-B Gulberg III, MM Alam Road, Lahore, Pakistan"
+      },
+      {
+        "type": "text",
         "id": "shipping_rate_label",
         "label": "Local Shipping Notice",
         "default": "Rs. 150 delivery (free if paid online)"
       },
       {
         "type": "text",
+        "id": "local_delivery_window",
+        "label": "Local Delivery Window (Owner-Confirmed)",
+        "default": "2–5 working days"
+      },
+      {
+        "type": "text",
+        "id": "intl_delivery_window",
+        "label": "International Delivery Window (Owner-Confirmed)",
+        "default": "5–7 working days"
+      },
+      {
+        "type": "text",
+        "id": "intl_shipping_label",
+        "label": "International Shipping Notice",
+        "default": "International DHL Express (Rs. 3,500 · 5–7 working days)"
+      },
+      {
+        "type": "text",
         "id": "cod_limit_note",
         "label": "COD Limit Notice",
-        "default": "COD is only applicable on local orders below 30,000 PKR."
+        "default": "Cash on delivery (local orders below Rs. 30,000)"
+      },
+      {
+        "type": "text",
+        "id": "exchange_policy_label",
+        "label": "Exchange Policy Notice (Owner-Confirmed)",
+        "default": "7-working-day exchange policy"
       },
       {
         "type": "text",
@@ -261,6 +297,21 @@
         "type": "url",
         "id": "cart_terms_url",
         "label": "Terms & Conditions page"
+      },
+      {
+        "type": "url",
+        "id": "privacy_policy_url",
+        "label": "Privacy Policy page"
+      },
+      {
+        "type": "url",
+        "id": "shipping_policy_url",
+        "label": "Shipping Policy page"
+      },
+      {
+        "type": "url",
+        "id": "refund_policy_url",
+        "label": "Returns & Exchanges Policy page"
       }
     ]
   }

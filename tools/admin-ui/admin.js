@@ -1180,6 +1180,7 @@
           <div class="ad-field"><label>Business / Brand Name</label><input id="br-name" value="${esc(b.brand_name)}"></div>
           <div class="ad-field"><label>Website / Store Name</label><input id="br-site" value="${esc(b.website_name || b.brand_name)}"></div>
           <div class="ad-field"><label>Tagline</label><input id="br-tag" value="${esc(b.tagline)}"></div>
+          <div class="ad-field"><label>Footer Concise Brand Intro (1&ndash;2 sentences)</label><input id="br-footer-about" value="${esc(b.footer_about_text || '')}"></div>
           <div class="ad-field"><label>Support Email</label><input id="br-em" value="${esc(b.email)}"></div>
           <div class="ad-field"><label>Calls Number</label><input id="br-ph" value="${esc(b.phone_calls)}"></div>
           <div class="ad-field"><label>Studio Address</label><input id="br-addr" value="${esc(b.address)}"></div>
@@ -1219,6 +1220,7 @@
         brand_name: $('#br-name').value.trim(),
         website_name: $('#br-site').value.trim() || $('#br-name').value.trim(),
         tagline: $('#br-tag').value.trim(),
+        footer_about_text: $('#br-footer-about').value.trim(),
         email: $('#br-em').value.trim(), enable_whatsapp_button: $('#br-wa-on').checked,
         enable_customer_accounts: $('#br-cust-on').checked,
         require_email_verification: $('#br-cust-ver').checked,
@@ -1341,6 +1343,25 @@
       </div>
 
       <div class="ad-card" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0;">Store Policy Windows &amp; Legal Review Confirmation</h3>
+            <small style="color:#666;">Adjust these owner business rules and confirm once reviewed with qualified legal counsel.</small>
+          </div>
+          ${sp.policies_owner_confirmed ? '<span class="ad-pill ad-pill--ok">OWNER CONFIRMED</span>' : '<span class="ad-pill ad-pill--warn">PENDING OWNER CONFIRMATION</span>'}
+        </div>
+        <div class="ad-grid-2">
+          <div class="ad-field"><label>Local Delivery Estimate (Pakistan)</label><input id="pol-loc" value="${esc(sp.delivery_window_local || '2–5 working days')}"></div>
+          <div class="ad-field"><label>International Delivery Estimate</label><input id="pol-intl" value="${esc(sp.international_delivery_window || '5–7 working days')}"></div>
+          <div class="ad-field"><label>Return / Exchange Window (Working Days)</label><input type="number" id="pol-exch" value="${Number(sp.exchange_window_days ?? 7)}"></div>
+          <div class="ad-field"><label>Order Cancellation Window (Hours pre-dispatch)</label><input type="number" id="pol-canc" value="${Number(sp.cancellation_window_hours ?? 12)}"></div>
+          <div class="ad-field"><label>Refund Processing Time (Working Days)</label><input type="number" id="pol-ref" value="${Number(sp.refund_processing_days ?? 7)}"></div>
+          <div class="ad-field"><label>Damaged / Wrong Item Report Window (Hours)</label><input type="number" id="pol-dmg" value="${Number(sp.damaged_report_hours ?? 48)}"></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:6px;"><input type="checkbox" id="pol-conf" ${sp.policies_owner_confirmed ? 'checked' : ''}> I confirm these shipping, cancellation, exchange &amp; refund rules are approved for public storefront display (legal counsel review still advised per jurisdiction).</label>
+      </div>
+
+      <div class="ad-card" style="margin-bottom:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
           <h3 style="margin:0;">Payment Transactions Ledger</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1413,7 +1434,14 @@
               jazzcash_password: $('#jc-pass').value,
               jazzcash_integrity_salt: $('#jc-salt').value,
               card_api_secret: $('#card-sec').value
-            }
+            },
+            delivery_window_local: $('#pol-loc')?.value.trim() || '2–5 working days',
+            international_delivery_window: $('#pol-intl')?.value.trim() || '5–7 working days',
+            exchange_window_days: Number($('#pol-exch')?.value ?? 7),
+            cancellation_window_hours: Number($('#pol-canc')?.value ?? 12),
+            refund_processing_days: Number($('#pol-ref')?.value ?? 7),
+            damaged_report_hours: Number($('#pol-dmg')?.value ?? 48),
+            policies_owner_confirmed: Boolean($('#pol-conf')?.checked)
           })
         });
         state.payments = res;

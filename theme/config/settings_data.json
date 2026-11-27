@@ -26,8 +26,14 @@
     "instagram_url": "",
     "phone_calls": "+92 300 000 4121",
     "support_email": "concierge@needletouch.pk",
+    "atelier_address": "18-B Gulberg III, MM Alam Road, Lahore, Pakistan",
+    "footer_about_text": "Needle Touch crafts refined womenswear defined by thoughtful design, expressive fabrics, and a considered client experience.",
     "shipping_rate_label": "Rs. 150 delivery (free if paid online)",
-    "cod_limit_note": "COD is only applicable on local orders below 30,000 PKR.",
+    "local_delivery_window": "2–5 working days",
+    "intl_delivery_window": "5–7 working days",
+    "intl_shipping_label": "International DHL Express: Rs. 3,500 (5–7 working days)",
+    "cod_limit_note": "Cash on delivery (local orders below Rs. 30,000)",
+    "exchange_policy_label": "7-working-day exchange policy",
     "enable_cart_terms": true,
     "cart_terms_text": "I agree with the terms and conditions."
   }

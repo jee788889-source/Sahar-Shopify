@@ -34,7 +34,13 @@
       </article>
     {%- else -%}
       <article class="z-prose" style="grid-column: 1 / -1;">
-        {{ page.content }}
+        {%- if page.content != blank -%}
+          {{ page.content }}
+        {%- elsif shop.privacy_policy.body != blank -%}
+          {{ shop.privacy_policy.body }}
+        {%- else -%}
+          <p>Privacy policy details can be edited in Shopify Admin under <strong>Settings &rarr; Policies</strong> or <strong>Online Store &rarr; Pages</strong>.</p>
+        {%- endif -%}
       </article>
     {%- endif -%}
   </div>

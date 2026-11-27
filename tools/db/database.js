@@ -112,38 +112,43 @@ function ensureColumn(db, table, column, definition) {
 const DEFAULT_PRIVACY_SECTIONS = [
   {
     id: 'introduction',
-    heading: '1. Introduction',
-    body: '<p>Needle Touch Clothing Brand ("Needle Touch", "we", "us") values the privacy of every visitor and customer. This Privacy Policy explains how we collect, use, disclose, and safeguard personal information when you browse our online storefront, use Shopify customer accounts, contact concierge support, or place an order.</p>'
+    heading: '1. Overview & Store Controller',
+    body: '<p>Needle Touch ("Needle Touch", "we", "us") respects the privacy of every visitor and customer. This Privacy Policy describes what personal information we collect, how it is used, which service providers receive it, and how you can contact us regarding your data. <em>Note for Store Owner: Confirm studio address, jurisdiction details, and privacy practices with qualified legal counsel prior to public commercial launch.</em></p>'
   },
   {
     id: 'data-collected',
-    heading: '2. Personal Data We Collect',
-    body: '<p>Depending on how you interact with our storefront, we collect:</p><ul><li><strong>Contact &amp; Identity Details:</strong> Full name, email address, phone/WhatsApp number, and shipping/billing addresses provided during checkout or Shopify account sign-in.</li><li><strong>Order &amp; Transaction Information:</strong> Purchased garments, selected sizes/variants, order notes, gift card details, payment method selection (such as Cash on Delivery or online payment reference), and fulfillment records. We never store raw payment card numbers on our own servers.</li><li><strong>Customer Support Records:</strong> Inquiries submitted through our Contact Us form, email concierge, or official WhatsApp support link.</li><li><strong>Technical &amp; Security Data:</strong> Essential session cookies, wishlist preferences stored in your browser, IP address, and rate-limiting diagnostics required to prevent automated abuse and fraud.</li></ul>'
+    heading: '2. Information We Collect',
+    body: '<p>Depending on how you browse or shop on our website, we collect only the information needed to operate the storefront and fulfill orders:</p><ul><li><strong>Identity &amp; Contact Information:</strong> Full name, email address, phone/WhatsApp number, and shipping or billing address entered during checkout, customer account access, or concierge inquiries.</li><li><strong>Order, Transaction &amp; Payment Records:</strong> Ordered items, variant selections, order notes, discount codes used, shipping tier, payment method selected (COD, bank transfer, or supported online gateway), and payment verification status/reference numbers. <strong>We do not collect, process, or store raw credit/debit card numbers or CVV codes on our servers.</strong></li><li><strong>Shopify Customer Accounts &amp; Checkout:</strong> When Shopify integration is active, customer sign-in and email verification use Shopify&rsquo;s email-code authentication flow and Shopify Checkout.</li><li><strong>Client Concierge Messages:</strong> Inquiries submitted through our Contact Us form, email concierge, or WhatsApp link.</li><li><strong>Technical &amp; Browser Data:</strong> Server request logs (including IP address for rate-limiting and security abuse prevention) and the browser storage items listed in Section 4.</li></ul>'
   },
   {
     id: 'how-used',
-    heading: '3. How We Use Your Information',
-    body: '<ul><li>To process, verify, dispatch, and deliver orders across Pakistan and international destinations.</li><li>To provide customer concierge assistance, real-time order tracking lookups, and 7-day exchange support.</li><li>To enforce server-side price integrity, detect payment/order fraud, and uphold Cash on Delivery threshold rules.</li><li>To manage marketing opt-in preferences strictly via Shopify Native Customer Privacy &amp; Consent settings.</li></ul>'
+    heading: '3. How We Use Information',
+    body: '<ul><li>To process, confirm, dispatch, and deliver orders and manage exchange requests.</li><li>To verify server-side cart pricing, prevent order tampering, enforce Cash on Delivery limits, and detect automated abuse.</li><li>To respond to customer support, order tracking, and privacy inquiries.</li><li>To send transactional order or courier notifications, and&mdash;only when you explicitly opt in&mdash;promotional email or WhatsApp updates.</li></ul>'
   },
   {
-    id: 'sharing',
-    heading: '4. Sharing With Shopify & Authorized Partners',
-    body: '<p>We share personal data strictly with essential commerce partners:</p><ul><li><strong>Commerce &amp; Native CRM Platform (Shopify):</strong> Customer profiles, addresses, order history, tags, and marketing consent are managed natively through Shopify when connected.</li><li><strong>Courier &amp; Logistics Partners:</strong> Delivery name, address, and recipient phone number are shared with authorized Pakistani and international couriers to deliver parcels.</li><li><strong>Payment Processors:</strong> Online card or bank-transfer payments are verified exclusively through Shopify Checkout or authorized payment providers.</li></ul><p>We never sell customer lists or maintain unauthorized shadow databases.</p>'
+    id: 'cookies-tech',
+    heading: '4. Cookies & Browser Technologies Used',
+    body: '<p>This storefront currently uses essential browser cookies and local browser storage strictly to keep core shopping features working:</p><ul><li><strong>Session Cookie (<code>nt_sid</code>):</strong> HttpOnly cookie that maintains your shopping cart session, checkout confirmation access, and signed-in state.</li><li><strong>Wishlist Storage (<code>nt_wishlist_handles</code> in browser <code>localStorage</code>):</strong> Stores product handles you save to your Wishlist locally on your device.</li><li><strong>Popup State (<code>nt_nl_seen</code> in browser <code>sessionStorage</code>):</strong> Prevents the newsletter modal from repeatedly opening within the same browser session.</li></ul><p>No hidden third-party advertising pixels or behavioral tracking scripts are bundled by default. If you later enable Shopify Analytics or marketing apps in Shopify Admin, update this section to list those specific tools and obtain consent where required.</p>'
+  },
+  {
+    id: 'third-parties',
+    heading: '5. Payment Providers, Shopify & Third-Party Partners',
+    body: '<p>We share relevant order information only with service providers needed to operate your purchase:</p><ul><li><strong>Commerce Platform (Shopify):</strong> Customer accounts, catalog inventory, checkout, and order records when live store credentials are configured.</li><li><strong>Payment Processors:</strong> Authorized gateways configured by the merchant (such as JazzCash or Shopify-supported tokenized card checkout) process online payments directly.</li><li><strong>Delivery Couriers:</strong> Recipient name, delivery address, and phone number are provided to Pakistani and international shipping partners (such as TCS, Leopards, or DHL) solely to deliver parcels.</li></ul><p>We do not sell or rent customer contact lists to third-party data brokers.</p>'
   },
   {
     id: 'security-retention',
-    heading: '5. Data Security & Retention',
-    body: '<p>Administrative access is enforced with Argon2id salted password hashing, mandatory Multi-Factor Authentication (TOTP + recovery codes), least-privilege 6-role RBAC, CSRF validation, HMAC-SHA256 Shopify webhook authentication, and server-side API credentials. Records are retained only as long as necessary to fulfill orders and satisfy legal obligations.</p>'
+    heading: '6. How Information Is Protected & Retained',
+    body: '<ul><li><strong>Technical Access Controls:</strong> Store Admin access enforces salted Argon2id password hashing, mandatory TOTP multi-factor authentication (MFA) for the Owner and Admin staff, 6-role least-privilege access control, CSRF token checks, and HMAC-SHA256 verification on configured Shopify webhooks and payment callbacks.</li><li><strong>Honest Scope Notice:</strong> No web application can guarantee absolute immunity from risk. Unless hosted on infrastructure with managed encryption at rest configured by the operator, local server SQLite backups and databases depend on operator hosting controls.</li><li><strong>Retention &amp; Deletion Procedure:</strong> Order and inquiry records are retained as needed for order fulfillment, customer exchanges, accounting, and dispute resolution. Records are not automatically purged on a background timer; customers may request correction or manual deletion (subject to legal record-keeping requirements) by emailing the privacy contact below.</li></ul>'
   },
   {
-    id: 'rights',
-    heading: '6. Your Privacy Rights & Choices',
-    body: '<ul><li><strong>Marketing Opt-Out:</strong> You may unsubscribe from email or SMS marketing at any time directly through your Shopify customer preferences or by emailing us.</li><li><strong>Access, Correction &amp; Deletion:</strong> You may request access to, correction of, or erasure of your personal data by contacting our concierge email below.</li><li><strong>Cookie Preferences:</strong> Essential cookies keep your cart and customer session working securely; no hidden third-party ad trackers are loaded without consent.</li></ul>'
+    id: 'marketing',
+    heading: '7. Marketing Emails, WhatsApp & Communication Preferences',
+    body: '<p>At checkout, marketing email consent and WhatsApp order/tracking opt-in checkboxes are <strong>unchecked by default</strong>. You will receive promotional communications or optional WhatsApp updates only if you choose to opt in and the merchant has configured messaging delivery. You may withdraw consent anytime via Shopify unsubscribe links or by emailing us.</p>'
   },
   {
     id: 'contact',
-    heading: '7. Policy Updates & Privacy Contact',
-    body: '<p>We may update this Privacy Policy as store operations evolve. For privacy requests, contact <strong>concierge@needletouch.pk</strong> or write to Needle Touch Studio, 18-B Gulberg III, MM Alam Road, Lahore, Pakistan.</p>'
+    heading: '8. Privacy Questions, Updates & Effective Date',
+    body: '<p><strong>Effective Date:</strong> November 27, 2026 &bull; For privacy access, correction, or deletion requests, email <strong>concierge@needletouch.pk</strong> or write to Needle Touch, 18-B Gulberg III, MM Alam Road, Lahore, Pakistan. We may revise this Privacy Policy when operational practices or third-party integrations change; updates will appear on this page with a revised date.</p>'
   }
 ];
 
@@ -578,6 +583,7 @@ function seedInitialData(db) {
     brand_name: 'Needle Touch',
     website_name: 'Needle Touch',
     tagline: 'Clothing Brand · Crafted Heritage, Contemporary Form',
+    footer_about_text: 'Needle Touch crafts refined womenswear defined by thoughtful design, expressive fabrics, and a considered client experience.',
     logo_light: '/assets/needle-touch-logo-light.png',
     logo_dark: '/assets/needle-touch-logo-dark.png',
     logo_gold: '/assets/needle-touch-logo.png',
@@ -641,8 +647,14 @@ function seedInitialData(db) {
       { id: 'raast', name: 'Raast Instant Transfer', enabled: false, instructions: 'Requires merchant configuration.' }
     ],
     international_shipping_note: 'International DHL Express (5–7 working days)',
+    international_shipping_fee: 3500,
+    international_delivery_window: '5–7 working days',
     delivery_window_local: '2–5 working days',
     exchange_window_days: 7,
+    refund_processing_days: 7,
+    cancellation_window_hours: 12,
+    damaged_report_hours: 48,
+    policies_owner_confirmed: false,
     tax_included: true
   };
   const paymentSecretsCfg = {
@@ -669,15 +681,22 @@ function seedInitialData(db) {
       handle: 'privacy-policy',
       title: 'Privacy Policy',
       template_suffix: 'privacy',
-      effective_date: '2026-11-01',
-      last_updated: '2026-11-26',
-      content: { intro: 'At Needle Touch Clothing Brand, your trust matters. This policy outlines how we collect, protect, and process your personal information.', sections: DEFAULT_PRIVACY_SECTIONS }
+      effective_date: '2026-11-27',
+      last_updated: '2026-11-27',
+      content: { intro: 'This Privacy Policy explains how Needle Touch collects, uses, protects, and shares personal information when you browse our storefront, use Shopify customer accounts, or place an order.', sections: DEFAULT_PRIVACY_SECTIONS }
     },
     {
       handle: 'about-us',
       title: 'About Us',
       template_suffix: 'about',
-      content: { heading: 'About Needle Touch', intro: 'Needle Touch is an independent Pakistani fashion house rooted in artisanal embroidery, fine natural weaves, and contemporary tailoring.', sections: [{ id: 'craft', heading: 'Crafted at the Loom', body: '<p>From winter handloom khaddar to luminous festive organza, each Needle Touch silhouette honors needlework heritage with modern ease.</p>' }, { id: 'atelier', heading: 'Lahore Flagship & Quality Promise', body: '<p>Every garment undergoes multi-stage fabric pre-shrinking, colorfast inspection, and bespoke finishing before dispatch across Pakistan and worldwide.</p>' }] }
+      content: {
+        heading: 'About Needle Touch',
+        intro: 'Needle Touch creates refined womenswear designed around clean silhouettes, expressive textiles, and considered finishing. Each piece balances contemporary poise with everyday comfort, allowing effortless dressing from quiet daytime moments to formal evenings. Our focus remains constant: thoughtful design, reliable craftsmanship, and an attentive client experience.',
+        sections: [
+          { id: 'philosophy', heading: 'Design & Textiles', body: '<p>From breathable daytime separates to embellished evening ensembles, each collection is curated for drape, comfort, and timeless wearability.</p>' },
+          { id: 'experience', heading: 'Client Experience', body: '<p>Every order is backed by transparent PKR pricing, clear courier tracking, and responsive client concierge support through email and WhatsApp.</p>' }
+        ]
+      }
     },
     {
       handle: 'lookbook',
@@ -718,19 +737,33 @@ function seedInitialData(db) {
     },
     {
       handle: 'shipping-policy',
-      title: 'Shipping Information & Policy',
+      title: 'Shipping & Delivery Policy',
       template_suffix: '',
-      content: { intro: 'Nationwide Pakistan & International Courier Delivery.', sections: [{ id: 'rates', heading: 'Delivery Timelines & Charges', body: '<p>Standard Pakistan delivery is <strong>Rs. 150</strong> (complimentary on prepaid online orders) within <strong>2–5 working days</strong> across Lahore, Karachi, Islamabad, and nationwide cities. International orders dispatch via tracked DHL Express within 5–7 working days.</p>' }, { id: 'tracking', heading: 'Dispatch & Verification', body: '<p>Once your parcel is handed to our courier partner, track real-time status anytime via <a href="/pages/track-order">Track Order</a>.</p>' }] }
+      effective_date: '2026-11-27',
+      last_updated: '2026-11-27',
+      content: {
+        intro: 'Estimated shipping charges, dispatch windows, and courier tracking across Pakistan and international destinations. Final shipping rules and charges are confirmed by the store owner in Admin Settings and displayed at checkout.',
+        sections: [
+          { id: 'domestic', heading: '1. Domestic Shipping (Pakistan)', body: '<p>Standard local delivery within Pakistan is currently configured at <strong>Rs. 150</strong> (waived automatically on eligible prepaid online orders when enabled by the store). Estimated delivery window is <strong>2–5 working days</strong> after dispatch, depending on destination city and courier schedule. Delivery timeframes are estimates and are not guaranteed against weather, public holidays, or courier delays.</p>' },
+          { id: 'international', heading: '2. International Delivery', body: '<p>International orders ship via DHL Express or equivalent tracked carrier at the flat checkout rate configured by the store (currently <strong>Rs. 3,500</strong>, estimated <strong>5–7 working days</strong> post-dispatch). Any destination customs duties, import taxes, or local clearance fees are the responsibility of the recipient.</p>' },
+          { id: 'dispatch-tracking', heading: '3. Order Processing & Shipment Tracking', body: '<p>Once your parcel is handed to the courier and tracking is recorded by our team, you can check dispatch status anytime via <a href="/pages/track-order" style="text-decoration:underline;">Track Order</a> or your Shopify Customer Account. If a courier fails delivery due to an incorrect address or repeated unavailability, redelivery fees may apply.</p>' }
+        ]
+      }
     },
     {
       handle: 'exchange-return-policy',
-      title: 'Exchange & Returns Policy',
+      title: 'Returns, Exchanges, Refunds & Cancellations',
       template_suffix: '',
+      effective_date: '2026-11-27',
+      last_updated: '2026-11-27',
       content: {
-        intro: '7-Day Exchange Policy for unworn garments purchased at regular price.',
+        intro: 'Unified rules covering order cancellations, exchanges, returns, damaged items, and refunds. All policy windows below reflect current store settings and require explicit Owner confirmation prior to live commercial launch.',
         sections: [
-          { id: 'exchange', heading: 'Eligibility & Conditions', body: '<p>Unworn, unwashed garments with original tags and packaging attached may be exchanged within <strong>7 working days</strong> of receipt. Sale items, gift cards, and custom-altered pieces are final sale.</p>' },
-          { id: 'how-to-request', heading: 'How to Initiate an Exchange', body: '<p>Send your order number and requested replacement size through our <a href="/pages/contact-us" style="text-decoration:underline;">Concierge Contact Form</a> or message our WhatsApp support desk with clear photos of the intact tag. Once verified against your order record, our courier will schedule pickup.</p>' }
+          { id: 'cancellations', heading: '1. Order Cancellations', body: '<p>Customers may request order cancellation by contacting concierge support with their order number within the owner-configured pre-dispatch window (currently <strong>12 hours</strong> of order placement, provided the parcel has not already been packed or dispatched). Once handed to the courier, orders cannot be cancelled and must follow the exchange/return procedure below.</p>' },
+          { id: 'exchanges-returns', heading: '2. Return & Exchange Eligibility', body: '<p>Unworn, unwashed, and unaltered garments with all original tags and packaging intact are eligible for size/product exchange or store return review within the owner-configured window (currently <strong>7 working days</strong> from delivery). Sale/discounted items, E-Gift Cards, and custom-tailored pieces are final sale unless received damaged or incorrect.</p>' },
+          { id: 'damaged', heading: '3. Damaged, Defective, or Incorrect Items', body: '<p>If you receive a wrong size/item or manufacturing defect, notify concierge support within <strong>48 hours</strong> of delivery with your order number and clear photographs of the item and intact tags so our team can prioritize verification and resolution.</p>' },
+          { id: 'refunds', heading: '4. Refund Process & Timelines', body: '<p>Approved refunds (for verified prepaid cancellations or approved defective/out-of-stock returns) are issued either as store credit or to the original prepaid payment account/bank details confirmed by the customer, within the owner-configured processing period (currently <strong>7 working days</strong> after parcel inspection). Bank posting times depend on your financial institution. Cash on Delivery orders without prepaid settlement are normally resolved via exchange or bank transfer once verified.</p>' },
+          { id: 'request', heading: '5. How to Submit a Request', body: '<p>Submit your order number and details on <a href="/pages/contact-us" style="text-decoration:underline;">Contact Us</a> or email <strong>concierge@needletouch.pk</strong>. Return shipping costs for non-defective exchanges are borne by the customer unless otherwise agreed by store support.</p>' }
         ]
       }
     },
@@ -738,13 +771,37 @@ function seedInitialData(db) {
       handle: 'payment-policy',
       title: 'Payment Policy',
       template_suffix: '',
-      content: { intro: 'Transparent local and international payment options.', sections: [{ id: 'methods', heading: 'Accepted Methods & Verification', body: '<p><strong>Cash on Delivery (COD)</strong> is available across Pakistan strictly for orders below <strong>Rs. 30,000</strong> and remains in <em>Payment Due on Delivery</em> status until collected by the courier. Orders of Rs. 30,000+ or international shipments require verified prepaid online payment via authorized Shopify Checkout gateways.</p>' }] }
+      effective_date: '2026-11-27',
+      last_updated: '2026-11-27',
+      content: {
+        intro: 'Transparent PKR payment rules enforced server-side at checkout.',
+        sections: [
+          { id: 'methods', heading: 'Accepted Payment Options & Verification', body: '<ul><li><strong>Cash on Delivery (COD):</strong> Available only on domestic Pakistan orders strictly below <strong>Rs. 30,000</strong>. COD orders remain in <em>Payment Due on Delivery</em> state until cash is collected by the courier.</li><li><strong>Online Gateways &amp; Card Checkout:</strong> When configured by the store owner (JazzCash or Shopify Native / supported tokenized card checkout), payments are processed directly via official provider handoffs; no raw card details are stored on storefront servers.</li><li><strong>Optional Manual Bank/Wallet Transfer:</strong> Only displayed when enabled by the owner; orders remain in <em>Pending Manual Verification</em> until reconciled by store staff.</li></ul>' }
+        ]
+      }
     },
     {
       handle: 'terms-conditions',
       title: 'Terms & Conditions',
       template_suffix: '',
-      content: { intro: 'Storefront Terms of Use & Purchase Conditions.', sections: [{ id: 'terms', heading: 'General Terms', body: '<p>By placing an order with Needle Touch, you agree to our authoritative PKR pricing, shipping, 7-day exchange, and privacy policies. Promotional codes remain subject to validity dates and minimum spend thresholds.</p>' }] }
+      effective_date: '2026-11-27',
+      last_updated: '2026-11-27',
+      content: {
+        intro: 'These Terms & Conditions govern your access to and purchases from the Needle Touch website. By browsing or submitting an order, you agree to these terms. <em>Notice: Commercial timelines and thresholds should be confirmed by the Store Owner and reviewed with legal counsel before live launch.</em>',
+        sections: [
+          { id: 'usage', heading: '1. Website Usage & Eligibility', body: '<p>You confirm that you are legally capable of entering a binding purchase contract in your jurisdiction (or using the site with guardian consent) and will provide accurate contact, delivery, and billing details without attempting unauthorized scraping, tampering, or interference.</p>' },
+          { id: 'products', heading: '2. Product Descriptions, Colors & Availability', body: '<p>We aim to photograph and describe garments accurately, including fabric type, piece breakdown, and size measurements. Slight tonal variations may occur due to lighting or screen calibration. Listed items remain subject to real-time inventory availability.</p>' },
+          { id: 'pricing', heading: '3. Pricing, Taxes & Pricing Corrections', body: '<p>All storefront prices are displayed in Pakistani Rupees (PKR). Final order totals, shipping rates, and promotional discount codes are calculated authoritatively on the server at checkout. We reserve the right to correct genuine typographical or pricing errors and cancel/refund affected unshipped orders with notice.</p>' },
+          { id: 'orders', heading: '4. Order Placement & Confirmation', body: '<p>Submitting checkout constitutes an offer to purchase. An automated or Shopify order reference confirms receipt of your request; acceptance occurs once inventory and payment/COD eligibility are verified by our system.</p>' },
+          { id: 'cancellation-refusal', heading: '5. Order Cancellation & Refusal Conditions', body: '<p>Customer cancellation requests follow our <a href="/pages/exchange-return-policy#cancellations" style="text-decoration:underline;">Cancellation Policy</a> (owner-configured pre-dispatch window). We reserve the right to refuse or cancel orders where suspected fraud, unverifiable COD contact details, pricing errors, or stock exhaustion occur.</p>' },
+          { id: 'payments-cod', heading: '6. Payment Methods & Cash on Delivery (COD)', body: '<p>Accepted methods (COD for local orders under Rs. 30,000, or authorized prepaid online/manual methods configured by the store) are presented dynamically at checkout. Orders of Rs. 30,000 or more, or international shipments, require prepaid payment.</p>' },
+          { id: 'shipping', heading: '7. Shipping & Delivery Information', body: '<p>Shipping charges and estimated transit timelines are governed by our <a href="/pages/shipping-policy" style="text-decoration:underline;">Shipping &amp; Delivery Policy</a>. Risk of loss transfers upon verified delivery to the shipping address provided at checkout.</p>' },
+          { id: 'returns', heading: '8. Returns, Exchanges, Refunds & Damaged Items', body: '<p>Exchanges, returns, refund processing timelines, and reporting procedures for damaged, incorrect, or missing items are governed by our <a href="/pages/exchange-return-policy" style="text-decoration:underline;">Returns, Exchanges, Refunds &amp; Cancellations Policy</a>.</p>' },
+          { id: 'ip', heading: '9. Intellectual Property', body: '<p>All Needle Touch trademarks, brand logos, campaign photography, copy, and custom theme layouts belong to their respective owners and may not be reproduced, resold, or used commercially without written permission.</p>' },
+          { id: 'availability-liability', heading: '10. Website Availability & Limitation of Liability', body: '<p>While we strive for uninterrupted availability, occasional maintenance or technical errors may occur. To the maximum extent permitted by applicable law, Needle Touch is not liable for indirect, incidental, or consequential damages arising from courier delays or site interruptions, and aggregate liability for any order claim shall not exceed the amount paid for that specific order.</p>' },
+          { id: 'support-updates', heading: '11. Client Support, Disputes & Updates to Terms', body: '<p>Questions or disputes should first be directed to our concierge team at <strong>concierge@needletouch.pk</strong> or via <a href="/pages/contact-us" style="text-decoration:underline;">Contact Us</a>. We may revise these Terms periodically; continued use after updates take effect constitutes acceptance of the revised Terms.</p>' }
+        ]
+      }
     },
     {
       handle: 'gift-card-balance',

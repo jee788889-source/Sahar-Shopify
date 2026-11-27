@@ -6,19 +6,23 @@
     </button>
     <div class="z-nl-grid">
       <div class="z-nl-media">
-        <img src="{{ 'banner-essentials.webp' | asset_url }}" alt="Needle Touch Seasonal Preview" width="450" height="560" loading="lazy">
+        {%- if section.settings.image != blank -%}
+          <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.heading | escape }}" width="450" height="560" loading="lazy">
+        {%- else -%}
+          <img src="{{ section.settings.fallback_asset | default: 'banner-essentials.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="450" height="560" loading="lazy">
+        {%- endif -%}
       </div>
       <div class="z-nl-body">
-        <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--z-accent-sand); margin-bottom: 6px;">Needle Touch Private List</span>
-        <h2 id="z-nl-title" style="font-size: 28px; margin-bottom: 10px;">Be the first one to know!</h2>
+        <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--z-accent-sand); margin-bottom: 6px;">{{ section.settings.kicker }}</span>
+        <h2 id="z-nl-title" style="font-size: 28px; margin-bottom: 10px;">{{ section.settings.heading }}</h2>
         <p style="font-size: 13.5px; color: var(--z-ink-body); margin-bottom: 20px;">
-          Receive early access to seasonal Khaddar drops, Wedding Edit releases, and private archive previews.
+          {{ section.settings.description }}
         </p>
         <form data-newsletter-form>
           <div class="z-field">
             <input type="email" name="contact[email]" placeholder="Enter your email address" required>
           </div>
-          <button type="submit" class="z-btn z-btn--primary z-btn--full">SUBSCRIBE</button>
+          <button type="submit" class="z-btn z-btn--primary z-btn--full">{{ section.settings.button_label | default: 'SUBSCRIBE' }}</button>
         </form>
         <div class="z-newsletter-msg" style="margin-top: 10px; font-size: 12.5px; color: var(--z-success); display: none;"></div>
       </div>
@@ -30,6 +34,13 @@
 {% schema %}
 {
   "name": "Newsletter Modal",
-  "settings": []
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Modal Image" },
+    { "type": "text", "id": "fallback_asset", "label": "Bundled Asset Filename", "default": "banner-essentials.webp" },
+    { "type": "text", "id": "kicker", "label": "Eyebrow Label", "default": "Needle Touch Private List" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Be the first one to know!" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Receive early access to seasonal drops, formal edits, and private previews." },
+    { "type": "text", "id": "button_label", "label": "Button Label", "default": "SUBSCRIBE" }
+  ]
 }
 {% endschema %}

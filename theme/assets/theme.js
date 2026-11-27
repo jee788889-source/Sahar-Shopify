@@ -447,9 +447,12 @@
       const country = $('#EstCountry')?.value || 'Pakistan';
       const out = $('#z-estimate-shipping-result');
       if (!out) return;
+      const localRate = cfg.shippingNoticeLocal || 'Rs. 150 delivery (free if paid online)';
+      const localWin = cfg.localDeliveryWindow || '2–5 working days';
+      const intlRate = cfg.shippingNoticeIntl || 'International DHL Express: Rs. 3,500 (5–7 working days)';
       out.textContent = country === 'Pakistan'
-        ? 'Standard Delivery: Rs. 150 (2–5 working days) | Prepaid Orders: FREE'
-        : 'International DHL Express: Rs. 3,500 (5–7 working days)';
+        ? `${localRate} (${localWin})`
+        : intlRate;
     });
 
     // Cart page variant / size switcher

@@ -266,10 +266,14 @@ function generateStoreData() {
       { title: 'Shop by Fabric', handle: 'fabric', template_suffix: 'fabric' },
       { title: 'Track Order', handle: 'track-order', template_suffix: 'order-tracking' },
       { title: 'Wishlist', handle: 'wishlist', template_suffix: 'wishlist' },
-      { title: 'Exchange & Return Policy', handle: 'exchange-return-policy', template_suffix: '' },
+      { title: 'Lookbook \'26', handle: 'lookbook', template_suffix: '' },
+      { title: 'Seasonal Catalog Directory', handle: 'catalog', template_suffix: '' },
+      { title: 'Size Guide', handle: 'size-guide', template_suffix: '' },
+      { title: 'E-Gift Card Balance & Terms', handle: 'gift-card-balance', template_suffix: '' },
+      { title: 'Returns, Exchanges, Refunds & Cancellations', handle: 'exchange-return-policy', template_suffix: '' },
       { title: 'Payment Policy', handle: 'payment-policy', template_suffix: '' },
-      { title: 'Shipping Policy', handle: 'shipping-policy', template_suffix: '' },
-      { title: 'Privacy Policy', handle: 'privacy-policy', template_suffix: '' },
+      { title: 'Shipping & Delivery Policy', handle: 'shipping-policy', template_suffix: '' },
+      { title: 'Privacy Policy', handle: 'privacy-policy', template_suffix: 'privacy' },
       { title: 'Terms & Conditions', handle: 'terms-conditions', template_suffix: '' }
     ],
     provisional_demo_notice: 'All products, SKUs, inventory counts, and PKR prices are provisional demonstration records.'

@@ -691,6 +691,8 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
     ...baseSettings,
     brand_name: brand.brand_name || 'Needle Touch',
     website_name: brand.website_name || brand.brand_name || 'Needle Touch',
+    footer_about_text: brand.footer_about_text ?? 'Needle Touch crafts refined womenswear defined by thoughtful design, expressive fabrics, and a considered client experience.',
+    atelier_address: brand.address || baseSettings.atelier_address || '18-B Gulberg III, MM Alam Road, Lahore, Pakistan',
     logo_light: brand.logo_light || '',
     logo_dark: brand.logo_dark || '',
     favicon: brand.favicon || '',
@@ -713,7 +715,11 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
     shipping_rate_label: shippingPayments.prepaid_free_shipping
       ? `Rs. ${shippingPayments.standard_shipping_fee} delivery (free if paid online)`
       : `Rs. ${shippingPayments.standard_shipping_fee} standard delivery`,
-    cod_limit_note: `COD is only applicable on local orders below ${Number(shippingPayments.cod_max_order_pkr || 30000).toLocaleString('en-PK')} PKR.`
+    local_delivery_window: shippingPayments.delivery_window_local || '2–5 working days',
+    intl_delivery_window: shippingPayments.international_delivery_window || '5–7 working days',
+    intl_shipping_label: shippingPayments.international_shipping_note || 'International DHL Express (Rs. 3,500 · 5–7 working days)',
+    cod_limit_note: `Cash on delivery (local orders below Rs. ${Number(shippingPayments.cod_max_order_pkr || 30000).toLocaleString('en-PK')})`,
+    exchange_policy_label: `${Number(shippingPayments.exchange_window_days ?? 7)}-working-day exchange policy`
   };
 
   const siteTitle = brand.website_name || brand.brand_name || 'Needle Touch';
@@ -1663,7 +1669,15 @@ app.post('/api/admin/payments/config', requireAdmin('shipping'), (req, res) => {
       iban: String(b.manual_transfer?.iban || '').trim(),
       instructions: String(b.manual_transfer?.instructions || '').trim()
     },
-    extensible_methods: Array.isArray(b.extensible_methods) ? b.extensible_methods : (sp.extensible_methods || [])
+    extensible_methods: Array.isArray(b.extensible_methods) ? b.extensible_methods : (sp.extensible_methods || []),
+    delivery_window_local: String(b.delivery_window_local || sp.delivery_window_local || '2–5 working days').trim().slice(0, 60),
+    international_delivery_window: String(b.international_delivery_window || sp.international_delivery_window || '5–7 working days').trim().slice(0, 60),
+    international_shipping_note: String(b.international_shipping_note || sp.international_shipping_note || 'International DHL Express (5–7 working days)').trim().slice(0, 120),
+    exchange_window_days: Math.max(0, Math.min(90, Number(b.exchange_window_days ?? sp.exchange_window_days ?? 7))),
+    refund_processing_days: Math.max(1, Math.min(60, Number(b.refund_processing_days ?? sp.refund_processing_days ?? 7))),
+    cancellation_window_hours: Math.max(0, Math.min(72, Number(b.cancellation_window_hours ?? sp.cancellation_window_hours ?? 12))),
+    damaged_report_hours: Math.max(1, Math.min(168, Number(b.damaged_report_hours ?? sp.damaged_report_hours ?? 48))),
+    policies_owner_confirmed: Boolean(b.policies_owner_confirmed)
   };
 
   const nextSecrets = {
@@ -1896,8 +1910,13 @@ const PAGE_HANDLE_ALIASES = {
   'fabric-guide': '__fabric_template__',
   'fabric': '__fabric_template__',
   'shipping-information': 'shipping-policy',
+  'shipping-and-delivery': 'shipping-policy',
   'exchange-returns': 'exchange-return-policy',
-  'terms-and-conditions': 'terms-conditions'
+  'return-policy': 'exchange-return-policy',
+  'refund-policy': 'exchange-return-policy',
+  'cancellation-policy': 'exchange-return-policy',
+  'terms-and-conditions': 'terms-conditions',
+  'terms-of-service': 'terms-conditions'
 };
 
 app.get('/pages/:slug', async (req, res, next) => {
@@ -2448,9 +2467,15 @@ app.get('/checkout', (req, res) => {
           <h2 style="margin:18px 0 10px;font-size:19px;">Payment Method</h2>
           ${paymentOptionsHtml.join('') || '<p class="chk-err" style="display:block;">No payment method is currently enabled by the store owner.</p>'}
           <p style="margin:4px 0 18px;font-size:12.5px;color:#555;line-height:1.5;">
-            All totals, coupons, shipping fees, and COD caps (&lt; Rs. ${quote.codCap.toLocaleString('en-PK')}) are enforced authoritatively on the server.
+            All totals, coupons, shipping fees, and COD caps (&lt; Rs. ${quote.codCap.toLocaleString('en-PK')}) are enforced authoritatively on the server. Unchecked consent boxes never auto-opt you into promotional messages.
           </p>
           <button type="submit" class="btn-black" id="chk-submit-btn">Complete order &bull; Rs. <span id="btn-tot">${quote.totalAmount.toLocaleString('en-PK')}</span></button>
+          <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:#555;">
+            <a href="/pages/privacy-policy" target="_blank" rel="noopener" style="color:#111;text-decoration:underline;">Privacy Policy</a>
+            <a href="/pages/terms-conditions" target="_blank" rel="noopener" style="color:#111;text-decoration:underline;">Terms &amp; Conditions</a>
+            <a href="/pages/shipping-policy" target="_blank" rel="noopener" style="color:#111;text-decoration:underline;">Shipping Policy</a>
+            <a href="/pages/exchange-return-policy" target="_blank" rel="noopener" style="color:#111;text-decoration:underline;">Returns, Exchanges &amp; Refunds</a>
+          </div>
         </form>
       </div>
       <div class="chk-right">

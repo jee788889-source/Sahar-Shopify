@@ -79,7 +79,7 @@
     {%- if settings.enable_cart_terms -%}
       <label class="z-terms-check">
         <input type="checkbox" id="z-drawer-terms">
-        <span>I agree with the <a href="/pages/terms-conditions">terms and conditions</a>.</span>
+        <span>{{ settings.cart_terms_text | default: 'I agree with the' }} (<a href="{{ settings.cart_terms_url | default: '/pages/terms-conditions' }}">Terms &amp; Conditions</a>).</span>
       </label>
     {%- endif -%}
 
@@ -90,6 +90,11 @@
           {{ 'cart.general.checkout' | t }}
         </button>
       </form>
+    </div>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--z-ink-body);">
+      <a href="{{ settings.shipping_policy_url | default: '/pages/shipping-policy' }}" style="text-decoration:underline;">Shipping</a>
+      <a href="{{ settings.refund_policy_url | default: '/pages/exchange-return-policy' }}" style="text-decoration:underline;">Returns &amp; Exchanges</a>
+      <a href="{{ settings.privacy_policy_url | default: '/pages/privacy-policy' }}" style="text-decoration:underline;">Privacy Policy</a>
     </div>
   </div>
 </aside>

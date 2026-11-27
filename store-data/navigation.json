@@ -172,7 +172,7 @@
       { "title": "FAQs", "url": "/pages/faqs" },
       { "title": "Look Book", "url": "/pages/lookbook" },
       { "title": "Catalog", "url": "/pages/catalog" },
-      { "title": "Fabric Guide", "url": "/pages/fabric-guide" },
+      { "title": "Fabric Guide", "url": "/pages/fabric" },
       { "title": "Size Guide", "url": "/pages/size-guide" }
     ]
   },
@@ -181,9 +181,9 @@
     "title": "Information",
     "links": [
       { "title": "My Account", "url": "/account" },
-      { "title": "Exchange & Returns", "url": "/pages/exchange-returns" },
+      { "title": "Exchange, Returns & Refunds", "url": "/pages/exchange-return-policy" },
       { "title": "Payments", "url": "/pages/payment-policy" },
-      { "title": "Shipping Information", "url": "/pages/shipping-information" },
+      { "title": "Shipping Policy", "url": "/pages/shipping-policy" },
       { "title": "Privacy Policy", "url": "/pages/privacy-policy" },
       { "title": "Terms & Conditions", "url": "/pages/terms-conditions" }
     ]

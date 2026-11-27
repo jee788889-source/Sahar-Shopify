@@ -1,17 +1,22 @@
 <div class="z-page-banner">
-  <h1>My Wishlist</h1>
+  <h1>{{ section.settings.heading | default: 'My Wishlist' }}</h1>
 </div>
 <section class="z-container" style="padding-bottom: 72px;">
   <div id="z-wishlist-grid" class="z-product-grid"></div>
   <div id="z-wishlist-empty" style="text-align: center; padding: 48px 16px;">
-    <p style="margin-bottom: 18px;">You haven't saved any pieces to your wishlist yet.</p>
-    <a href="/collections/new-arrivals" class="z-btn z-btn--primary">Explore New Arrivals</a>
+    <p style="margin-bottom: 18px;">{{ section.settings.empty_text }}</p>
+    <a href="{{ section.settings.cta_link | default: '/collections/new-arrivals' }}" class="z-btn z-btn--primary">{{ section.settings.cta_label | default: 'Explore New Arrivals' }}</a>
   </div>
 </section>
 
 {% schema %}
 {
   "name": "Wishlist Page",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Page Heading", "default": "My Wishlist" },
+    { "type": "text", "id": "empty_text", "label": "Empty Wishlist Message", "default": "You haven't saved any pieces to your wishlist yet." },
+    { "type": "text", "id": "cta_label", "label": "Empty CTA Label", "default": "Explore New Arrivals" },
+    { "type": "url", "id": "cta_link", "label": "Empty CTA Link", "default": "/collections/new-arrivals" }
+  ]
 }
 {% endschema %}

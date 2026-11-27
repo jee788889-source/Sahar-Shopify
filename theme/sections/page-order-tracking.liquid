@@ -1,19 +1,19 @@
 <div class="z-page-banner">
-  <h1>Track Your Order</h1>
+  <h1>{{ section.settings.heading | default: 'Track Your Order' }}</h1>
 </div>
-<section class="z-container">
+<section class="z-container" style="padding-bottom: 72px;">
   <div class="z-form-card">
-    <p style="margin-bottom: 18px;">Enter your Needle Touch order number (e.g. <strong>#NT-1042</strong>) and email address to view live dispatch status.</p>
+    <p style="margin-bottom: 18px;">{{ section.settings.intro_text }}</p>
     <form id="z-track-order-form">
       <div class="z-field">
         <label for="TrackOrderId">Order Number</label>
-        <input type="text" id="TrackOrderId" placeholder="#NT-1042" required>
+        <input type="text" id="TrackOrderId" placeholder="{{ section.settings.order_placeholder | escape }}" required>
       </div>
       <div class="z-field">
-        <label for="TrackEmail">Email or Phone</label>
-        <input type="text" id="TrackEmail" placeholder="concierge@needletouch.pk" required>
+        <label for="TrackEmail">Email Used at Checkout</label>
+        <input type="text" id="TrackEmail" placeholder="{{ settings.support_email | default: 'you@example.com' | escape }}" required>
       </div>
-      <button type="submit" class="z-btn z-btn--primary z-btn--full">Track Shipment</button>
+      <button type="submit" class="z-btn z-btn--primary z-btn--full">{{ section.settings.button_label | default: 'Track Shipment' }}</button>
     </form>
     <div id="z-track-result" style="margin-top: 20px; padding: 14px; background: var(--z-surface-warm); display: none;"></div>
   </div>
@@ -22,6 +22,11 @@
 {% schema %}
 {
   "name": "Order Tracking",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Page Heading", "default": "Track Your Order" },
+    { "type": "textarea", "id": "intro_text", "label": "Introductory Copy", "default": "Enter your order number (e.g. #NT-1042) and the email address used at checkout to view current dispatch and courier status." },
+    { "type": "text", "id": "order_placeholder", "label": "Order Input Placeholder", "default": "#NT-1042" },
+    { "type": "text", "id": "button_label", "label": "Submit Button Label", "default": "Track Shipment" }
+  ]
 }
 {% endschema %}

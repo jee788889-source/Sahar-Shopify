@@ -1,9 +1,19 @@
 <div class="z-page-banner">
   <h1>{{ page.title }}</h1>
 </div>
-<section class="z-container">
+<section class="z-container" style="padding-bottom: 72px;">
   <div class="z-prose">
-    {{ page.content }}
+    {%- if page.content != blank -%}
+      {{ page.content }}
+    {%- elsif page.handle == 'terms-conditions' and shop.terms_of_service.body != blank -%}
+      {{ shop.terms_of_service.body }}
+    {%- elsif page.handle == 'shipping-policy' and shop.shipping_policy.body != blank -%}
+      {{ shop.shipping_policy.body }}
+    {%- elsif page.handle == 'exchange-return-policy' and shop.refund_policy.body != blank -%}
+      {{ shop.refund_policy.body }}
+    {%- elsif page.handle == 'privacy-policy' and shop.privacy_policy.body != blank -%}
+      {{ shop.privacy_policy.body }}
+    {%- endif -%}
   </div>
 </section>
 

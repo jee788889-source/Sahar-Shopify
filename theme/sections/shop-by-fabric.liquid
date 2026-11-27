@@ -1,7 +1,7 @@
 <section class="z-fabric-section z-reveal">
   <div class="z-fabric-section__head">
     <h2 class="z-fabric-section__title">{{ section.settings.heading }}</h2>
-    <a class="z-fabric-section__link" href="/pages/fabric-guide">{{ section.settings.view_all_label }}</a>
+    <a class="z-fabric-section__link" href="{{ section.settings.view_all_link | default: '/pages/fabric' }}">{{ section.settings.view_all_label }}</a>
   </div>
 
   <div class="z-carousel z-fabric-carousel" data-carousel>
@@ -60,6 +60,7 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by Fabric" },
     { "type": "text", "id": "view_all_label", "label": "View All Label", "default": "View All" },
+    { "type": "url", "id": "view_all_link", "label": "View All Link", "default": "/pages/fabric" },
     { "type": "collection_list", "id": "fabric_collections", "label": "Dynamic Fabric Collections (optional override)" }
   ],
   "blocks": [

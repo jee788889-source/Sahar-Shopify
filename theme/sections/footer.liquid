@@ -13,6 +13,9 @@
         {%- else -%}
           <img class="z-footer__logo" src="{{ 'needle-touch-logo-dark.png' | asset_url }}" alt="{{ settings.brand_name | default: 'Needle Touch' }}" width="140" height="68" loading="lazy">
         {%- endif -%}
+        {%- if settings.footer_about_text != blank -%}
+          <p style="font-size: 12.5px; line-height: 1.55; margin: 8px 0 12px; color: var(--z-ink-body); max-width: 260px;">{{ settings.footer_about_text }}</p>
+        {%- endif -%}
         <ul class="z-footer__list">
           {%- for link in col1_links -%}
             <li><a class="z-footer__link" href="{{ link.url }}">{{ link.title }}</a></li>
@@ -32,8 +35,8 @@
       <div>
         <h3 class="z-footer__title">{{ section.settings.col3_title }}</h3>
         <ul class="z-footer__list">
-          <li><a class="z-footer__link" href="/pages/contact-us">Contact us</a></li>
-          <li><a class="z-footer__link" href="/pages/track-order">Track Order</a></li>
+          <li><a class="z-footer__link" href="{{ section.settings.contact_url | default: '/pages/contact-us' }}">{{ section.settings.contact_label | default: 'Contact us' }}</a></li>
+          <li><a class="z-footer__link" href="{{ section.settings.track_url | default: '/pages/track-order' }}">{{ section.settings.track_label | default: 'Track Order' }}</a></li>
           <li class="z-footer__care-item">
             <span>For Chats:</span>
             <a href="https://wa.me/{{ settings.whatsapp_number | default: '923000004120' }}" target="_blank" rel="noopener">+{{ settings.whatsapp_number | default: '923000004120' }}</a>
@@ -111,6 +114,10 @@
     { "type": "text", "id": "col2_title", "label": "Column 2 heading", "default": "Information" },
     { "type": "link_list", "id": "col2_menu", "label": "Column 2 menu", "default": "footer-info" },
     { "type": "text", "id": "col3_title", "label": "Column 3 heading", "default": "Customer Care" },
+    { "type": "text", "id": "contact_label", "label": "Contact link label", "default": "Contact us" },
+    { "type": "url", "id": "contact_url", "label": "Contact link URL" },
+    { "type": "text", "id": "track_label", "label": "Order tracking link label", "default": "Track Order" },
+    { "type": "url", "id": "track_url", "label": "Order tracking link URL" },
     { "type": "text", "id": "col4_title", "label": "Column 4 heading", "default": "Newsletter Signup" },
     { "type": "text", "id": "newsletter_text", "label": "Newsletter prompt", "default": "Subscribe to our newsletter" }
   ]

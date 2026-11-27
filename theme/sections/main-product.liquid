@@ -183,8 +183,8 @@
 
       <div class="z-pdp-delivery">
         <div class="z-pdp-delivery__status">{{ 'products.product.immediate_delivery' | t }}</div>
-        <div class="z-pdp-delivery__line">Local (Pakistan): 2&ndash;5 working days</div>
-        <div class="z-pdp-delivery__line">International: 5&ndash;7 working days</div>
+        <div class="z-pdp-delivery__line">Local (Pakistan): {{ settings.local_delivery_window | default: '2–5 working days' }}</div>
+        <div class="z-pdp-delivery__line">International: {{ settings.intl_delivery_window | default: '5–7 working days' }}</div>
       </div>
 
       <div class="z-trust-grid">
@@ -194,15 +194,15 @@
         </div>
         <div class="z-trust-item">
           <img src="{{ 'icon-cod.svg' | asset_url }}" alt="" width="22" height="22">
-          <span>Cash on delivery (under Rs. 30,000)</span>
+          <span>{{ settings.cod_limit_note | default: 'Cash on delivery (local orders below Rs. 30,000)' }}</span>
         </div>
         <div class="z-trust-item">
           <img src="{{ 'icon-delivery.svg' | asset_url }}" alt="" width="22" height="22">
-          <span>Delivered in 2&ndash;5 working days</span>
+          <span>Estimated delivery: {{ settings.local_delivery_window | default: '2–5 working days' }}</span>
         </div>
         <div class="z-trust-item">
           <img src="{{ 'icon-exchange.svg' | asset_url }}" alt="" width="22" height="22">
-          <span>7-day exchange policy</span>
+          <span>{{ settings.exchange_policy_label | default: '7-working-day exchange policy' }}</span>
         </div>
       </div>
 
