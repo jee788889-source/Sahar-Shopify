@@ -148,9 +148,60 @@ const DEFAULT_PRIVACY_SECTIONS = [
   {
     id: 'contact',
     heading: '8. Privacy Questions, Updates & Effective Date',
-    body: '<p><strong>Effective Date:</strong> November 27, 2026 &bull; For privacy access, correction, or deletion requests, email <strong>concierge@needletouch.pk</strong> or write to Needle Touch, 18-B Gulberg III, MM Alam Road, Lahore, Pakistan. We may revise this Privacy Policy when operational practices or third-party integrations change; updates will appear on this page with a revised date.</p>'
+    body: '<p><strong>Effective Date:</strong> November 27, 2026 &bull; For privacy access, correction, or deletion requests, email <strong>{{SUPPORT_EMAIL}}</strong> or write to {{BRAND_NAME}}, {{STUDIO_ADDRESS}}. We may revise this Privacy Policy when operational practices or third-party integrations change; updates will appear on this page with a revised date.</p>'
   }
 ];
+
+const DEFAULT_POLICY_TEMPLATES = {
+  'shipping-policy': {
+    title: 'Shipping & Delivery Policy',
+    effective_date: '2026-11-27',
+    intro: 'Estimated shipping charges, dispatch windows, and courier tracking across Pakistan and international destinations. Final standalone checkout rates reflect these store settings; on Shopify Online Store, actual checkout rates must match Shopify Admin → Settings → Shipping and delivery.',
+    sections: [
+      { id: 'domestic', heading: '1. Domestic Shipping (Pakistan)', body: '<p>Standard local delivery within Pakistan is currently configured at <strong>Rs. {{DOMESTIC_SHIPPING_FEE}}</strong> ({{FREE_SHIPPING_NOTE}}). Estimated delivery window is <strong>{{LOCAL_DELIVERY_WINDOW}}</strong> after dispatch, depending on destination city and courier schedule. Delivery timeframes are estimates and are not guaranteed against weather, public holidays, or courier delays.</p>' },
+      { id: 'international', heading: '2. International Delivery', body: '<p>International orders ship via DHL Express or equivalent tracked carrier at the configured flat rate of <strong>Rs. {{INTL_SHIPPING_FEE}}</strong>, estimated <strong>{{INTL_DELIVERY_WINDOW}}</strong> post-dispatch. Any destination customs duties, import taxes, or local clearance fees are the responsibility of the recipient.</p>' },
+      { id: 'dispatch-tracking', heading: '3. Order Processing & Shipment Tracking', body: '<p>Once your parcel is handed to the courier and tracking is recorded by our team, you can check dispatch status anytime via <a href="/pages/track-order" style="text-decoration:underline;">Track Order</a> or your Shopify Customer Account. If you have questions, email <strong>{{SUPPORT_EMAIL}}</strong>.</p>' }
+    ]
+  },
+  'exchange-return-policy': {
+    title: 'Returns, Exchanges, Refunds & Cancellations',
+    effective_date: '2026-11-27',
+    intro: 'Unified rules covering order cancellations, exchanges, returns, damaged items, and refunds. All policy windows below are synchronized from centralized {{BRAND_NAME}} store settings.',
+    sections: [
+      { id: 'cancellations', heading: '1. Order Cancellations', body: '<p>Customers may request order cancellation by contacting concierge support with their order number within <strong>{{CANCELLATION_WINDOW_HOURS}} hours</strong> of order placement, provided the parcel has not already been packed or dispatched. Once handed to the courier, orders cannot be cancelled and must follow the exchange/return procedure below.</p>' },
+      { id: 'exchanges-returns', heading: '2. Return & Exchange Eligibility', body: '<p>Unworn, unwashed, and unaltered garments with all original tags and packaging intact are eligible for size/product exchange or store return review within <strong>{{EXCHANGE_WINDOW_DAYS}} working days</strong> from delivery. Sale/discounted items, E-Gift Cards, and custom-tailored pieces are final sale unless received damaged or incorrect.</p>' },
+      { id: 'damaged', heading: '3. Damaged, Defective, or Incorrect Items', body: '<p>If you receive a wrong size/item or manufacturing defect, notify concierge support within <strong>{{DAMAGED_REPORT_HOURS}} hours</strong> of delivery with your order number and clear photographs of the item and intact tags so our team can prioritize verification and resolution.</p>' },
+      { id: 'refunds', heading: '4. Refund Process & Timelines', body: '<p>Approved refunds (for verified prepaid cancellations or approved defective/out-of-stock returns) are issued either as store credit or to the original prepaid payment account/bank details confirmed by the customer within <strong>{{REFUND_PROCESSING_DAYS}} working days</strong> after parcel inspection. Cash on Delivery orders without prepaid settlement are resolved via exchange or bank transfer once verified.</p>' },
+      { id: 'request', heading: '5. How to Submit a Request', body: '<p>Submit your order number and details on <a href="/pages/contact-us" style="text-decoration:underline;">Contact Us</a> or email <strong>{{SUPPORT_EMAIL}}</strong>. Return shipping costs for non-defective exchanges are borne by the customer unless otherwise agreed by store support.</p>' }
+    ]
+  },
+  'payment-policy': {
+    title: 'Payment Policy',
+    effective_date: '2026-11-27',
+    intro: 'Transparent PKR payment rules enforced server-side at checkout.',
+    sections: [
+      { id: 'methods', heading: 'Accepted Payment Options & Verification', body: '<ul><li><strong>Cash on Delivery (COD):</strong> {{COD_STATUS_TEXT}} COD orders remain in <em>Payment Due on Delivery</em> status until collected by the courier.</li><li><strong>Online Gateways &amp; Card Checkout:</strong> When configured by the store owner (JazzCash or Shopify Native / supported tokenized card checkout), payments are processed directly via official provider handoffs; no raw card details are stored on storefront servers.</li><li><strong>Optional Manual Bank/Wallet Transfer:</strong> Only displayed when enabled by the owner; orders remain in <em>Pending Manual Verification</em> until reconciled by store staff.</li></ul>' }
+    ]
+  },
+  'terms-conditions': {
+    title: 'Terms & Conditions',
+    effective_date: '2026-11-27',
+    intro: 'These Terms & Conditions govern your access to and purchases from {{BRAND_NAME}}. By browsing or submitting an order, you agree to these terms.',
+    sections: [
+      { id: 'usage', heading: '1. Website Usage & Eligibility', body: '<p>You confirm that you are legally capable of entering a binding purchase contract in your jurisdiction (or using the site with guardian consent) and will provide accurate contact, delivery, and billing details without attempting unauthorized scraping, tampering, or interference.</p>' },
+      { id: 'products', heading: '2. Product Descriptions, Colors & Availability', body: '<p>We aim to photograph and describe garments accurately, including fabric type, piece breakdown, and size measurements. Slight tonal variations may occur due to lighting or screen calibration. Listed items remain subject to real-time inventory availability.</p>' },
+      { id: 'pricing', heading: '3. Pricing, Taxes & Pricing Corrections', body: '<p>All storefront prices are displayed in Pakistani Rupees (PKR). Final order totals, domestic shipping (<strong>Rs. {{DOMESTIC_SHIPPING_FEE}}</strong>; {{FREE_SHIPPING_NOTE}}), international shipping (<strong>Rs. {{INTL_SHIPPING_FEE}}</strong>), and discount codes are calculated authoritatively on the server at checkout. We reserve the right to correct genuine pricing errors and cancel/refund affected unshipped orders with notice.</p>' },
+      { id: 'orders', heading: '4. Order Placement & Confirmation', body: '<p>Submitting checkout constitutes an offer to purchase. An automated or Shopify order reference confirms receipt of your request; acceptance occurs once inventory and payment/COD eligibility are verified.</p>' },
+      { id: 'cancellation-refusal', heading: '5. Order Cancellation & Refusal Conditions', body: '<p>Customer cancellation requests follow our <a href="/pages/exchange-return-policy#cancellations" style="text-decoration:underline;">Cancellation Policy</a> (within <strong>{{CANCELLATION_WINDOW_HOURS}} hours</strong> pre-dispatch). We reserve the right to refuse or cancel orders where suspected fraud, unverifiable COD contact details, pricing errors, or stock exhaustion occur.</p>' },
+      { id: 'payments-cod', heading: '6. Payment Methods & Cash on Delivery (COD)', body: '<p>{{COD_STATUS_TEXT}} International shipments or orders outside COD limits require verified prepaid online/bank payment as configured by the merchant.</p>' },
+      { id: 'shipping', heading: '7. Shipping & Delivery Information', body: '<p>Estimated delivery timelines (<strong>{{LOCAL_DELIVERY_WINDOW}}</strong> domestic; <strong>{{INTL_DELIVERY_WINDOW}}</strong> international) and shipping charges are governed by our <a href="/pages/shipping-policy" style="text-decoration:underline;">Shipping &amp; Delivery Policy</a>. Risk of loss transfers upon verified delivery to the address provided at checkout.</p>' },
+      { id: 'returns', heading: '8. Returns, Exchanges, Refunds & Damaged Items', body: '<p>Exchanges within <strong>{{EXCHANGE_WINDOW_DAYS}} working days</strong>, refund processing within <strong>{{REFUND_PROCESSING_DAYS}} working days</strong>, and damaged/wrong-item claims within <strong>{{DAMAGED_REPORT_HOURS}} hours</strong> are governed by our <a href="/pages/exchange-return-policy" style="text-decoration:underline;">Returns, Exchanges, Refunds &amp; Cancellations Policy</a>.</p>' },
+      { id: 'ip', heading: '9. Intellectual Property', body: '<p>All {{BRAND_NAME}} trademarks, brand logos, campaign photography, copy, and custom theme layouts belong to their respective owners and may not be reproduced, resold, or used commercially without written permission.</p>' },
+      { id: 'availability-liability', heading: '10. Website Availability & Limitation of Liability', body: '<p>While we strive for uninterrupted availability, occasional maintenance or technical errors may occur. To the maximum extent permitted by applicable law, {{BRAND_NAME}} is not liable for indirect, incidental, or consequential damages arising from courier delays or site interruptions, and aggregate liability for any order claim shall not exceed the amount paid for that specific order.</p>' },
+      { id: 'support-updates', heading: '11. Client Support, Disputes & Updates to Terms', body: '<p>Questions or disputes should first be directed to our concierge team at <strong>{{SUPPORT_EMAIL}}</strong> or <strong>{{SUPPORT_PHONE}}</strong> via <a href="/pages/contact-us" style="text-decoration:underline;">Contact Us</a>. We may revise these Terms periodically; continued use after updates take effect constitutes acceptance of the revised Terms.</p>' }
+    ]
+  }
+};
 
 function getDb() {
   if (_db) return _db;
@@ -457,6 +508,33 @@ function getDb() {
       created_at TEXT NOT NULL,
       moderated_at TEXT DEFAULT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS size_charts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      code TEXT NOT NULL UNIQUE,
+      title TEXT NOT NULL,
+      category TEXT NOT NULL DEFAULT 'Ready to Wear',
+      unit TEXT NOT NULL DEFAULT 'Inches',
+      tolerance_note TEXT DEFAULT 'Allow +/- 0.5 inch tailoring tolerance.',
+      fitting_instructions TEXT DEFAULT '',
+      guide_image TEXT DEFAULT '',
+      size_labels_json TEXT NOT NULL DEFAULT '["XS","S","M","L","XL"]',
+      tables_json TEXT NOT NULL DEFAULT '[]',
+      assigned_collections_json TEXT NOT NULL DEFAULT '[]',
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS faqs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      category TEXT NOT NULL DEFAULT 'Orders',
+      question TEXT NOT NULL,
+      answer TEXT NOT NULL,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      show_on_pdp INTEGER NOT NULL DEFAULT 0,
+      visible INTEGER NOT NULL DEFAULT 1,
+      updated_at TEXT NOT NULL
+    );
   `);
 
   // Safe migrations for existing databases
@@ -482,7 +560,95 @@ function getDb() {
   ensureColumn(_db, 'audit_logs', 'ip_address', "TEXT DEFAULT ''");
 
   seedInitialData(_db);
+  seedSizeChartsAndFaqs(_db);
   return _db;
+}
+
+function seedSizeChartsAndFaqs(db) {
+  const now = new Date().toISOString();
+  const scCount = db.prepare('SELECT COUNT(*) AS c FROM size_charts').get().c;
+  if (scCount === 0) {
+    const insSc = db.prepare(`
+      INSERT INTO size_charts (code, title, category, unit, tolerance_note, fitting_instructions, guide_image, size_labels_json, tables_json, assigned_collections_json, sort_order, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    insSc.run(
+      'NT-RTW-COORDS',
+      'Ready-to-Wear Shirt & Trouser Size Guide',
+      'Ready to Wear',
+      'Inches',
+      'Garment measurements laid flat (inches). Allow +/- 0.5 inch tailoring tolerance.',
+      'Measure a well-fitting shirt flat across the chest 1 inch below the armhole and double or compare directly against our flat garment specs. If you are between sizes, select the larger size.',
+      '',
+      JSON.stringify(['XS', 'S', 'M', 'L', 'XL']),
+      JSON.stringify([
+        {
+          heading: 'Shirt Measurements',
+          rows: [
+            { label: 'Chest (Half)', values: ['18.5', '19.5', '21.0', '22.5', '24.0'] },
+            { label: 'Shoulder', values: ['14.0', '14.5', '15.0', '15.75', '16.5'] },
+            { label: 'Sleeve Length', values: ['21.0', '21.5', '22.0', '22.5', '23.0'] },
+            { label: 'Shirt Length', values: ['37.0', '37.5', '38.5', '39.5', '40.5'] }
+          ]
+        },
+        {
+          heading: 'Trouser / Culottes Measurements',
+          rows: [
+            { label: 'Waist (Relaxed)', values: ['13.0', '14.0', '15.0', '16.5', '18.0'] },
+            { label: 'Length', values: ['37.0', '37.5', '38.0', '38.5', '39.0'] }
+          ]
+        }
+      ]),
+      JSON.stringify(['ready-to-wear', 'essentials', 'luxury', 'matching-separates', 'winter', 'new-arrivals']),
+      1,
+      now
+    );
+    insSc.run(
+      'NT-FORMAL-SILK',
+      'Formal & Wedding Edit Tailored Fit Guide',
+      'Occasion & Formal Wear',
+      'Inches',
+      'Finished structured formal measurements (inches). Allow +/- 0.5 inch artisanal handwork allowance.',
+      'Our formal silhouettes feature structured shoulders and lined silk/organza bodies. Compare both shoulder width and chest carefully before ordering.',
+      '',
+      JSON.stringify(['XS', 'S', 'M', 'L', 'XL']),
+      JSON.stringify([
+        {
+          heading: 'Embellished Ensemble Measurements',
+          rows: [
+            { label: 'Chest (Full Circumference)', values: ['35.0', '37.0', '39.5', '42.0', '44.5'] },
+            { label: 'Shoulder', values: ['13.5', '14.0', '14.5', '15.25', '16.0'] },
+            { label: 'Hip (Full)', values: ['38.0', '40.0', '42.5', '45.0', '47.5'] },
+            { label: 'Shirt Length', values: ['39.0', '40.0', '41.0', '42.0', '43.0'] },
+            { label: 'Bottom Length', values: ['38.0', '38.5', '39.0', '39.5', '40.0'] }
+          ]
+        }
+      ]),
+      JSON.stringify(['wedding-edit', 'occasion-wear']),
+      2,
+      now
+    );
+  }
+
+  const faqCount = db.prepare('SELECT COUNT(*) AS c FROM faqs').get().c;
+  if (faqCount === 0) {
+    const insFaq = db.prepare(`
+      INSERT INTO faqs (category, question, answer, sort_order, show_on_pdp, visible, updated_at)
+      VALUES (?, ?, ?, ?, ?, 1, ?)
+    `);
+    const initialFaqs = [
+      ['Delivery', 'How long does domestic and international delivery take?', 'Domestic orders across Pakistan take an estimated {{LOCAL_DELIVERY_WINDOW}} after dispatch. International deliveries via DHL Express take an estimated {{INTL_DELIVERY_WINDOW}}.', 1, 1],
+      ['Delivery', 'What are the shipping charges and free shipping rules?', 'Domestic delivery across Pakistan is Rs. {{DOMESTIC_SHIPPING_FEE}} ({{FREE_SHIPPING_NOTE}}). International shipping is Rs. {{INTL_SHIPPING_FEE}}. Note: Live Shopify store checkout charges follow Shopify Shipping Settings.', 2, 1],
+      ['Payments', 'What payment methods and Cash on Delivery (COD) limits apply?', '{{COD_STATUS_TEXT}} Online prepaid orders and orders outside COD limits use configured prepaid checkout gateways or Shopify Checkout.', 3, 1],
+      ['Orders', 'How can I cancel or modify an order after placing it?', 'Contact our concierge team at {{SUPPORT_EMAIL}} with your order number within {{CANCELLATION_WINDOW_HOURS}} hours of order placement (before dispatch). Once handed to the courier, orders follow our Exchange & Return Policy.', 4, 0],
+      ['Exchanges', 'What is your exchange window for garments?', 'Unworn, unwashed garments with original tags attached may be requested for exchange within {{EXCHANGE_WINDOW_DAYS}} working days of delivery. Sale items, E-Gift Cards, and custom-altered pieces are final sale unless defective.', 5, 1],
+      ['Returns', 'How are damaged/incorrect items and refunds handled?', 'Report damaged, defective, or incorrect items within {{DAMAGED_REPORT_HOURS}} hours of delivery with photos via Contact Us or {{SUPPORT_EMAIL}}. Approved refunds process within {{REFUND_PROCESSING_DAYS}} working days after parcel inspection.', 6, 0],
+      ['Size Guide', 'How do I pick the right size before ordering?', 'Open the Size Chart button on any product page or visit our Size Guide page to view category-specific garment measurements and fitting tips. Unstitched suits include fabric yardage for custom tailoring.', 7, 0]
+    ];
+    for (const [cat, q, a, ord, pdp] of initialFaqs) {
+      insFaq.run(cat, q, a, ord, pdp, now);
+    }
+  }
 }
 
 function seedInitialData(db) {
@@ -648,12 +814,14 @@ function seedInitialData(db) {
     ],
     international_shipping_note: 'International DHL Express (5–7 working days)',
     international_shipping_fee: 3500,
+    free_shipping_threshold_pkr: 0,
     international_delivery_window: '5–7 working days',
     delivery_window_local: '2–5 working days',
     exchange_window_days: 7,
     refund_processing_days: 7,
     cancellation_window_hours: 12,
     damaged_report_hours: 48,
+    policies_pending_review: false,
     policies_owner_confirmed: false,
     tax_included: true
   };
@@ -737,92 +905,82 @@ function seedInitialData(db) {
     },
     {
       handle: 'shipping-policy',
-      title: 'Shipping & Delivery Policy',
+      title: DEFAULT_POLICY_TEMPLATES['shipping-policy'].title,
       template_suffix: '',
-      effective_date: '2026-11-27',
+      effective_date: DEFAULT_POLICY_TEMPLATES['shipping-policy'].effective_date,
       last_updated: '2026-11-27',
-      content: {
-        intro: 'Estimated shipping charges, dispatch windows, and courier tracking across Pakistan and international destinations. Final shipping rules and charges are confirmed by the store owner in Admin Settings and displayed at checkout.',
-        sections: [
-          { id: 'domestic', heading: '1. Domestic Shipping (Pakistan)', body: '<p>Standard local delivery within Pakistan is currently configured at <strong>Rs. 150</strong> (waived automatically on eligible prepaid online orders when enabled by the store). Estimated delivery window is <strong>2–5 working days</strong> after dispatch, depending on destination city and courier schedule. Delivery timeframes are estimates and are not guaranteed against weather, public holidays, or courier delays.</p>' },
-          { id: 'international', heading: '2. International Delivery', body: '<p>International orders ship via DHL Express or equivalent tracked carrier at the flat checkout rate configured by the store (currently <strong>Rs. 3,500</strong>, estimated <strong>5–7 working days</strong> post-dispatch). Any destination customs duties, import taxes, or local clearance fees are the responsibility of the recipient.</p>' },
-          { id: 'dispatch-tracking', heading: '3. Order Processing & Shipment Tracking', body: '<p>Once your parcel is handed to the courier and tracking is recorded by our team, you can check dispatch status anytime via <a href="/pages/track-order" style="text-decoration:underline;">Track Order</a> or your Shopify Customer Account. If a courier fails delivery due to an incorrect address or repeated unavailability, redelivery fees may apply.</p>' }
-        ]
-      }
+      content: { intro: DEFAULT_POLICY_TEMPLATES['shipping-policy'].intro, sections: DEFAULT_POLICY_TEMPLATES['shipping-policy'].sections }
     },
     {
       handle: 'exchange-return-policy',
-      title: 'Returns, Exchanges, Refunds & Cancellations',
+      title: DEFAULT_POLICY_TEMPLATES['exchange-return-policy'].title,
       template_suffix: '',
-      effective_date: '2026-11-27',
+      effective_date: DEFAULT_POLICY_TEMPLATES['exchange-return-policy'].effective_date,
       last_updated: '2026-11-27',
-      content: {
-        intro: 'Unified rules covering order cancellations, exchanges, returns, damaged items, and refunds. All policy windows below reflect current store settings and require explicit Owner confirmation prior to live commercial launch.',
-        sections: [
-          { id: 'cancellations', heading: '1. Order Cancellations', body: '<p>Customers may request order cancellation by contacting concierge support with their order number within the owner-configured pre-dispatch window (currently <strong>12 hours</strong> of order placement, provided the parcel has not already been packed or dispatched). Once handed to the courier, orders cannot be cancelled and must follow the exchange/return procedure below.</p>' },
-          { id: 'exchanges-returns', heading: '2. Return & Exchange Eligibility', body: '<p>Unworn, unwashed, and unaltered garments with all original tags and packaging intact are eligible for size/product exchange or store return review within the owner-configured window (currently <strong>7 working days</strong> from delivery). Sale/discounted items, E-Gift Cards, and custom-tailored pieces are final sale unless received damaged or incorrect.</p>' },
-          { id: 'damaged', heading: '3. Damaged, Defective, or Incorrect Items', body: '<p>If you receive a wrong size/item or manufacturing defect, notify concierge support within <strong>48 hours</strong> of delivery with your order number and clear photographs of the item and intact tags so our team can prioritize verification and resolution.</p>' },
-          { id: 'refunds', heading: '4. Refund Process & Timelines', body: '<p>Approved refunds (for verified prepaid cancellations or approved defective/out-of-stock returns) are issued either as store credit or to the original prepaid payment account/bank details confirmed by the customer, within the owner-configured processing period (currently <strong>7 working days</strong> after parcel inspection). Bank posting times depend on your financial institution. Cash on Delivery orders without prepaid settlement are normally resolved via exchange or bank transfer once verified.</p>' },
-          { id: 'request', heading: '5. How to Submit a Request', body: '<p>Submit your order number and details on <a href="/pages/contact-us" style="text-decoration:underline;">Contact Us</a> or email <strong>concierge@needletouch.pk</strong>. Return shipping costs for non-defective exchanges are borne by the customer unless otherwise agreed by store support.</p>' }
-        ]
-      }
+      content: { intro: DEFAULT_POLICY_TEMPLATES['exchange-return-policy'].intro, sections: DEFAULT_POLICY_TEMPLATES['exchange-return-policy'].sections }
     },
     {
       handle: 'payment-policy',
-      title: 'Payment Policy',
+      title: DEFAULT_POLICY_TEMPLATES['payment-policy'].title,
       template_suffix: '',
-      effective_date: '2026-11-27',
+      effective_date: DEFAULT_POLICY_TEMPLATES['payment-policy'].effective_date,
       last_updated: '2026-11-27',
-      content: {
-        intro: 'Transparent PKR payment rules enforced server-side at checkout.',
-        sections: [
-          { id: 'methods', heading: 'Accepted Payment Options & Verification', body: '<ul><li><strong>Cash on Delivery (COD):</strong> Available only on domestic Pakistan orders strictly below <strong>Rs. 30,000</strong>. COD orders remain in <em>Payment Due on Delivery</em> state until cash is collected by the courier.</li><li><strong>Online Gateways &amp; Card Checkout:</strong> When configured by the store owner (JazzCash or Shopify Native / supported tokenized card checkout), payments are processed directly via official provider handoffs; no raw card details are stored on storefront servers.</li><li><strong>Optional Manual Bank/Wallet Transfer:</strong> Only displayed when enabled by the owner; orders remain in <em>Pending Manual Verification</em> until reconciled by store staff.</li></ul>' }
-        ]
-      }
+      content: { intro: DEFAULT_POLICY_TEMPLATES['payment-policy'].intro, sections: DEFAULT_POLICY_TEMPLATES['payment-policy'].sections }
     },
     {
       handle: 'terms-conditions',
-      title: 'Terms & Conditions',
+      title: DEFAULT_POLICY_TEMPLATES['terms-conditions'].title,
       template_suffix: '',
-      effective_date: '2026-11-27',
+      effective_date: DEFAULT_POLICY_TEMPLATES['terms-conditions'].effective_date,
       last_updated: '2026-11-27',
-      content: {
-        intro: 'These Terms & Conditions govern your access to and purchases from the Needle Touch website. By browsing or submitting an order, you agree to these terms. <em>Notice: Commercial timelines and thresholds should be confirmed by the Store Owner and reviewed with legal counsel before live launch.</em>',
-        sections: [
-          { id: 'usage', heading: '1. Website Usage & Eligibility', body: '<p>You confirm that you are legally capable of entering a binding purchase contract in your jurisdiction (or using the site with guardian consent) and will provide accurate contact, delivery, and billing details without attempting unauthorized scraping, tampering, or interference.</p>' },
-          { id: 'products', heading: '2. Product Descriptions, Colors & Availability', body: '<p>We aim to photograph and describe garments accurately, including fabric type, piece breakdown, and size measurements. Slight tonal variations may occur due to lighting or screen calibration. Listed items remain subject to real-time inventory availability.</p>' },
-          { id: 'pricing', heading: '3. Pricing, Taxes & Pricing Corrections', body: '<p>All storefront prices are displayed in Pakistani Rupees (PKR). Final order totals, shipping rates, and promotional discount codes are calculated authoritatively on the server at checkout. We reserve the right to correct genuine typographical or pricing errors and cancel/refund affected unshipped orders with notice.</p>' },
-          { id: 'orders', heading: '4. Order Placement & Confirmation', body: '<p>Submitting checkout constitutes an offer to purchase. An automated or Shopify order reference confirms receipt of your request; acceptance occurs once inventory and payment/COD eligibility are verified by our system.</p>' },
-          { id: 'cancellation-refusal', heading: '5. Order Cancellation & Refusal Conditions', body: '<p>Customer cancellation requests follow our <a href="/pages/exchange-return-policy#cancellations" style="text-decoration:underline;">Cancellation Policy</a> (owner-configured pre-dispatch window). We reserve the right to refuse or cancel orders where suspected fraud, unverifiable COD contact details, pricing errors, or stock exhaustion occur.</p>' },
-          { id: 'payments-cod', heading: '6. Payment Methods & Cash on Delivery (COD)', body: '<p>Accepted methods (COD for local orders under Rs. 30,000, or authorized prepaid online/manual methods configured by the store) are presented dynamically at checkout. Orders of Rs. 30,000 or more, or international shipments, require prepaid payment.</p>' },
-          { id: 'shipping', heading: '7. Shipping & Delivery Information', body: '<p>Shipping charges and estimated transit timelines are governed by our <a href="/pages/shipping-policy" style="text-decoration:underline;">Shipping &amp; Delivery Policy</a>. Risk of loss transfers upon verified delivery to the shipping address provided at checkout.</p>' },
-          { id: 'returns', heading: '8. Returns, Exchanges, Refunds & Damaged Items', body: '<p>Exchanges, returns, refund processing timelines, and reporting procedures for damaged, incorrect, or missing items are governed by our <a href="/pages/exchange-return-policy" style="text-decoration:underline;">Returns, Exchanges, Refunds &amp; Cancellations Policy</a>.</p>' },
-          { id: 'ip', heading: '9. Intellectual Property', body: '<p>All Needle Touch trademarks, brand logos, campaign photography, copy, and custom theme layouts belong to their respective owners and may not be reproduced, resold, or used commercially without written permission.</p>' },
-          { id: 'availability-liability', heading: '10. Website Availability & Limitation of Liability', body: '<p>While we strive for uninterrupted availability, occasional maintenance or technical errors may occur. To the maximum extent permitted by applicable law, Needle Touch is not liable for indirect, incidental, or consequential damages arising from courier delays or site interruptions, and aggregate liability for any order claim shall not exceed the amount paid for that specific order.</p>' },
-          { id: 'support-updates', heading: '11. Client Support, Disputes & Updates to Terms', body: '<p>Questions or disputes should first be directed to our concierge team at <strong>concierge@needletouch.pk</strong> or via <a href="/pages/contact-us" style="text-decoration:underline;">Contact Us</a>. We may revise these Terms periodically; continued use after updates take effect constitutes acceptance of the revised Terms.</p>' }
-        ]
-      }
+      content: { intro: DEFAULT_POLICY_TEMPLATES['terms-conditions'].intro, sections: DEFAULT_POLICY_TEMPLATES['terms-conditions'].sections }
     },
     {
       handle: 'gift-card-balance',
       title: 'E-Gift Card Balance & Terms',
       template_suffix: '',
       content: {
-        intro: 'Verify and redeem Needle Touch Digital E-Gift Cards seamlessly online.',
+        intro: 'Verify and redeem {{BRAND_NAME}} Digital E-Gift Cards seamlessly online.',
         sections: [
-          { id: 'redeem', heading: 'How Gift Card Balances Work', body: '<p>Needle Touch E-Gift Cards are redeemed directly at <a href="/checkout">Checkout</a> using your 16-character voucher code. When connected to Shopify Live Store, balances update automatically in real time after every partial or full redemption.</p>' },
-          { id: 'support', heading: 'Need Balance Verification?', body: '<p>If you received a voucher by email and need manual balance confirmation before checkout, email <strong>concierge@needletouch.pk</strong> or submit your voucher reference on <a href="/pages/contact-us">Contact Us</a>.</p>' }
+          { id: 'redeem', heading: 'How Gift Card Balances Work', body: '<p>{{BRAND_NAME}} E-Gift Cards are redeemed directly at <a href="/checkout">Checkout</a> using your 16-character voucher code. When connected to Shopify Live Store, balances update automatically in real time after every partial or full redemption.</p>' },
+          { id: 'support', heading: 'Need Balance Verification?', body: '<p>If you received a voucher by email and need manual balance confirmation before checkout, email <strong>{{SUPPORT_EMAIL}}</strong> or submit your voucher reference on <a href="/pages/contact-us">Contact Us</a>.</p>' }
         ]
       }
     }
   ];
+
+  const initialTokenMap = {
+    BRAND_NAME: brandCfg.brand_name,
+    SUPPORT_EMAIL: brandCfg.email,
+    SUPPORT_PHONE: brandCfg.phone_calls,
+    SUPPORT_WHATSAPP: `+${brandCfg.whatsapp}`,
+    STUDIO_ADDRESS: brandCfg.address,
+    LOCAL_DELIVERY_WINDOW: shippingPaymentsCfg.delivery_window_local,
+    INTL_DELIVERY_WINDOW: shippingPaymentsCfg.international_delivery_window,
+    DOMESTIC_SHIPPING_FEE: Number(shippingPaymentsCfg.standard_shipping_fee).toLocaleString('en-PK'),
+    INTL_SHIPPING_FEE: Number(shippingPaymentsCfg.international_shipping_fee).toLocaleString('en-PK'),
+    FREE_SHIPPING_THRESHOLD: 'None configured',
+    FREE_SHIPPING_NOTE: 'complimentary on prepaid online orders',
+    COD_MAX_PKR: Number(shippingPaymentsCfg.cod_max_order_pkr).toLocaleString('en-PK'),
+    COD_STATUS_TEXT: `Cash on Delivery is available on domestic Pakistan orders strictly below Rs. ${Number(shippingPaymentsCfg.cod_max_order_pkr).toLocaleString('en-PK')}.`,
+    EXCHANGE_WINDOW_DAYS: String(shippingPaymentsCfg.exchange_window_days),
+    DAMAGED_REPORT_HOURS: String(shippingPaymentsCfg.damaged_report_hours),
+    CANCELLATION_WINDOW_HOURS: String(shippingPaymentsCfg.cancellation_window_hours),
+    REFUND_PROCESSING_DAYS: String(shippingPaymentsCfg.refund_processing_days)
+  };
+  const resolveSeedStr = (s) => String(s || '').replace(/\{\{([A-Z0-9_]+)\}\}/g, (m, k) => (k in initialTokenMap ? initialTokenMap[k] : m));
+  const resolveSeedContent = (c) => ({
+    ...c,
+    intro: resolveSeedStr(c.intro || ''),
+    sections: (c.sections || []).map((sec) => ({ ...sec, heading: resolveSeedStr(sec.heading || ''), body: resolveSeedStr(sec.body || '') }))
+  });
 
   const insertPage = db.prepare(`
     INSERT INTO pages (handle, title, template_suffix, status, effective_date, last_updated, draft_json, published_json, sort_order, visible, updated_at)
     VALUES (?, ?, ?, 'published', ?, ?, ?, ?, ?, 1, ?)
   `);
   seedPages.forEach((pg, i) => {
-    const json = JSON.stringify(pg.content);
+    const json = JSON.stringify(resolveSeedContent(pg.content));
     insertPage.run(pg.handle, pg.title, pg.template_suffix, pg.effective_date || '', pg.last_updated || '', json, json, i + 1, now);
   });
 }
@@ -852,5 +1010,6 @@ module.exports = {
   verifyPassword,
   logAudit,
   recordSecurityAlert,
-  DEFAULT_PRIVACY_SECTIONS
+  DEFAULT_PRIVACY_SECTIONS,
+  DEFAULT_POLICY_TEMPLATES
 };

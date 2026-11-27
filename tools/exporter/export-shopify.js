@@ -268,7 +268,7 @@ function generateStoreData() {
       { title: 'Wishlist', handle: 'wishlist', template_suffix: 'wishlist' },
       { title: 'Lookbook \'26', handle: 'lookbook', template_suffix: '' },
       { title: 'Seasonal Catalog Directory', handle: 'catalog', template_suffix: '' },
-      { title: 'Size Guide', handle: 'size-guide', template_suffix: '' },
+      { title: 'Size Guide', handle: 'size-guide', template_suffix: 'size-guide' },
       { title: 'E-Gift Card Balance & Terms', handle: 'gift-card-balance', template_suffix: '' },
       { title: 'Returns, Exchanges, Refunds & Cancellations', handle: 'exchange-return-policy', template_suffix: '' },
       { title: 'Payment Policy', handle: 'payment-policy', template_suffix: '' },
@@ -289,6 +289,7 @@ function generateStoreData() {
     { namespace: 'needle_touch', key: 'color_hex', name: 'Color Swatch Hex', type: 'color', owner_type: 'PRODUCT', example: '#1B2E4B' },
     { namespace: 'needle_touch', key: 'fabric_breakdown', name: 'Fabric Breakdown JSON', type: 'json', owner_type: 'PRODUCT', example: '[{"part":"Shirt","material":"Handloom Khaddar"}]' },
     { namespace: 'needle_touch', key: 'size_chart_code', name: 'Size Chart Code', type: 'single_line_text_field', owner_type: 'PRODUCT', example: 'NT-RTW-COORDS' },
+    { namespace: 'needle_touch', key: 'size_chart_data', name: 'Product Size Chart Metaobject / JSON', type: 'json', owner_type: 'PRODUCT', example: '{"title":"RTW Guide","unit":"Inches","size_labels":["XS","S","M"],"tables":[]}' },
     { namespace: 'needle_touch', key: 'sub_pills', name: 'Collection Sub-Filter Pills', type: 'json', owner_type: 'COLLECTION', example: '[{"label":"Luxury","url":"/collections/luxury"}]' }
   ];
   fs.writeFileSync(path.join(EXPORT_DIR, 'store-data', 'metafield-definitions.json'), JSON.stringify({ metafields: metafieldDefinitions }, null, 2), 'utf8');
@@ -388,10 +389,10 @@ ${validation.themeCheck.output || 'Completed'}
   const merchantGuide = `# Needle Touch Merchant Management Guide (Shopify Admin & Theme Editor)
 
 ## Where Settings Live
-- **Shopify Store Settings** (\`Settings -> Store details / Shipping / Payments / Policies\`): Store name, PKR currency, legal policies, Pakistan shipping rates (Rs. 150 / Free Prepaid), COD & card payment providers.
-- **Shopify Navigation** (\`Content -> Menus\`): Edit \`main-menu\`, \`footer-about\`, and \`footer-info\` to add/remove/reorder top-level links, mega-menu columns, or footer links without touching code.
-- **Shopify Products & Collections** (\`Products\`): Add new garments, upload 5+ product images, edit PKR prices & compare-at prices, manage sizes/colors/SKUs/inventory, and create new Fabric collections.
-- **Shopify Theme Editor** (\`Online Store -> Themes -> Customize\`): Edit Announcement Bar, Hero Slideshow images/CTAs, Split & Full Banners, Shop by Fabric (\`fabric_collections\` picker or tiles), Customer Reviews, Logos, Colors, Contact info, Social links, and FAQ items.
+- **Shopify Store Settings** (\`Settings -> Store details / Shipping and delivery / Payments / Policies\`): Store name, PKR currency, legal policies, and **actual live Shopify Checkout shipping rates & free-shipping thresholds** (theme settings alone do not alter native Shopify Checkout shipping charges).
+- **Shopify Navigation** (\`Content -> Menus\`): Edit \`main-menu\`, \`footer-about\`, and \`footer-info\` to add/remove/reorder links without touching code.
+- **Shopify Products, Collections & Size Charts** (\`Products\`, \`Settings -> Custom data\`): Add garments, upload 5+ images, edit PKR prices/variants/SKUs/SEO, and assign \`needle_touch.size_chart_code\` or \`needle_touch.size_chart_data\` metafields/metaobjects for per-category size charts.
+- **Shopify Theme Editor** (\`Online Store -> Themes -> Customize\`): Edit Announcement Bar, Hero Slideshow, Split/Full Banners, Shop by Fabric, Product Delivery/COD/Exchange Notices, Size Guide page, FAQs (categorized blocks), Contact info, and Owner Social links. Note: \`Developed by Ali Hamza · @itx._.mian.ali\` footer attribution is permanently locked.
 `;
 
   fs.writeFileSync(path.join(EXPORT_DIR, 'documentation', 'INSTALLATION.md'), installDoc, 'utf8');

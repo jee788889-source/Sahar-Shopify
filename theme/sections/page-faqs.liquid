@@ -1,21 +1,56 @@
 <div class="z-page-banner">
   <h1>{{ section.settings.heading }}</h1>
+  {%- if section.settings.subtitle != blank -%}
+    <p style="margin: 8px auto 0; max-width: 620px; font-size: 14px; color: var(--z-ink-body);">{{ section.settings.subtitle }}</p>
+  {%- endif -%}
 </div>
-<section class="z-container" style="max-width: 820px; padding-bottom: 72px;">
-  <div class="z-accordions" data-accordion-group>
-    {%- for block in section.blocks -%}
-      <div class="z-accordion__item{% if forloop.first %} is-open{% endif %}" {{ block.shopify_attributes }}>
-        <button type="button" class="z-accordion__trigger" data-accordion-btn>
-          <span>{{ block.settings.question }}</span>
-          <span>{% if forloop.first %}&minus;{% else %}+{% endif %}</span>
-        </button>
-        <div class="z-accordion__panel">
-          <div class="z-accordion__inner">
-            <div class="z-accordion__content">{{ block.settings.answer }}</div>
+<section class="z-container" style="max-width: 860px; padding-bottom: 72px;">
+  <div id="z-faq-cats" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px;">
+    {%- if faq_categories != blank and faq_categories.size > 0 -%}
+      {%- for cat in faq_categories -%}
+        <button type="button" class="z-active-chip{% if forloop.first %} is-active{% endif %}" data-faq-cat="{{ cat | escape }}" style="{% if forloop.first %}background:#000;color:#fff;border-color:#000;{% endif %}cursor:pointer;">{{ cat }}</button>
+      {%- endfor -%}
+    {%- else -%}
+      <button type="button" class="z-active-chip is-active" data-faq-cat="All" style="background:#000;color:#fff;border-color:#000;cursor:pointer;">All</button>
+      <button type="button" class="z-active-chip" data-faq-cat="Orders" style="cursor:pointer;">Orders</button>
+      <button type="button" class="z-active-chip" data-faq-cat="Delivery" style="cursor:pointer;">Delivery</button>
+      <button type="button" class="z-active-chip" data-faq-cat="Payments" style="cursor:pointer;">Payments</button>
+      <button type="button" class="z-active-chip" data-faq-cat="Size Guide" style="cursor:pointer;">Size Guide</button>
+      <button type="button" class="z-active-chip" data-faq-cat="Returns" style="cursor:pointer;">Returns</button>
+      <button type="button" class="z-active-chip" data-faq-cat="Exchanges" style="cursor:pointer;">Exchanges</button>
+    {%- endif -%}
+  </div>
+
+  <div class="z-accordions" data-accordion-group id="z-faq-accordion-list">
+    {%- if faqs_list != blank and faqs_list.size > 0 -%}
+      {%- for item in faqs_list -%}
+        <div class="z-accordion__item{% if forloop.first %} is-open{% endif %}" data-faq-item-cat="{{ item.category | escape }}">
+          <button type="button" class="z-accordion__trigger" data-accordion-btn>
+            <span><small style="display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--z-ink-body);margin-right:8px;">{{ item.category }}</small>{{ item.question }}</span>
+            <span>{% if forloop.first %}&minus;{% else %}+{% endif %}</span>
+          </button>
+          <div class="z-accordion__panel">
+            <div class="z-accordion__inner">
+              <div class="z-accordion__content">{{ item.answer }}</div>
+            </div>
           </div>
         </div>
-      </div>
-    {%- endfor -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        <div class="z-accordion__item{% if forloop.first %} is-open{% endif %}" data-faq-item-cat="{{ block.settings.category | default: 'Orders' | escape }}" {{ block.shopify_attributes }}>
+          <button type="button" class="z-accordion__trigger" data-accordion-btn>
+            <span><small style="display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--z-ink-body);margin-right:8px;">{{ block.settings.category | default: 'Orders' }}</small>{{ block.settings.question }}</span>
+            <span>{% if forloop.first %}&minus;{% else %}+{% endif %}</span>
+          </button>
+          <div class="z-accordion__panel">
+            <div class="z-accordion__inner">
+              <div class="z-accordion__content">{{ block.settings.answer }}</div>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
   </div>
 </section>
 
@@ -23,15 +58,30 @@
 {
   "name": "FAQs Page",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently Asked Questions" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently Asked Questions" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Answers below reflect current store delivery, payment, size guide, cancellation, return, and exchange policies." }
   ],
   "blocks": [
     {
       "type": "faq",
       "name": "FAQ Item",
       "settings": [
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "options": [
+            { "value": "Orders", "label": "Orders" },
+            { "value": "Delivery", "label": "Delivery" },
+            { "value": "Payments", "label": "Payments" },
+            { "value": "Size Guide", "label": "Size Guide" },
+            { "value": "Returns", "label": "Returns" },
+            { "value": "Exchanges", "label": "Exchanges" }
+          ],
+          "default": "Orders"
+        },
         { "type": "text", "id": "question", "label": "Question", "default": "How long does delivery take across Pakistan?" },
-        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Local orders arrive within 2–5 working days. International deliveries take 5–7 working days." }
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Estimated local and international delivery timelines are shown in our Shipping Policy and kept in sync with store settings." }
       ]
     }
   ],
@@ -39,10 +89,10 @@
     {
       "name": "FAQs Page",
       "blocks": [
-        { "type": "faq", "settings": { "question": "How long does delivery take across Pakistan?", "answer": "Local orders across Lahore, Karachi, Islamabad, and nationwide cities arrive within 2–5 working days. International deliveries take 5–7 working days." } },
-        { "type": "faq", "settings": { "question": "What are the shipping charges and Cash on Delivery limits?", "answer": "Standard local shipping is Rs. 150 and complimentary on prepaid online orders. Cash on Delivery (COD) is available on local Pakistan orders below Rs. 30,000." } },
-        { "type": "faq", "settings": { "question": "What is your exchange policy?", "answer": "Unworn garments with original tags intact may be exchanged within 7 days of delivery. Sale items and custom-altered pieces are final sale." } },
-        { "type": "faq", "settings": { "question": "How do I check my E-Gift Card balance?", "answer": "Enter your 16-character gift card code at checkout or contact concierge@needletouch.pk for instant balance verification." } }
+        { "type": "faq", "settings": { "category": "Delivery", "question": "How long does delivery take across Pakistan?", "answer": "Estimated domestic and international delivery windows are synchronized with our Shipping Policy and displayed at checkout." } },
+        { "type": "faq", "settings": { "category": "Payments", "question": "What payment methods and COD limits apply?", "answer": "Eligible Cash on Delivery (COD) limits and supported prepaid online gateways are configured by the merchant and validated server-side at checkout." } },
+        { "type": "faq", "settings": { "category": "Exchanges", "question": "What is your exchange policy?", "answer": "Eligibility windows and conditions for unworn garments with intact tags are published in our Returns, Exchanges, Refunds & Cancellations Policy." } },
+        { "type": "faq", "settings": { "category": "Size Guide", "question": "How do I choose my size?", "answer": "Open the Size Chart modal on any garment page or visit our Size Guide page for category-specific measurements and fitting tips." } }
       ]
     }
   ]

@@ -12,8 +12,10 @@
     assign is_gift = true
   endif
   assign show_size_chart = false
-  if product.metafields.needle_touch.size_chart_code != blank
-    assign show_size_chart = true
+  if is_gift == false
+    if product.size_chart != blank or product.metafields.needle_touch.size_chart_code != blank or product.metafields.needle_touch.size_chart_data != blank
+      assign show_size_chart = true
+    endif
   endif
 -%}
 
@@ -261,6 +263,31 @@
                     <td>{%- for v in product.variants -%}{{ v.option1 | default: v.title }}{% unless forloop.last %}, {% endunless %}{%- endfor -%}</td>
                   </tr>
                 </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="z-accordion__item">
+          <button type="button" class="z-accordion__trigger" data-accordion-btn>
+            <span>Delivery, Returns &amp; Payment FAQs</span>
+            <span>+</span>
+          </button>
+          <div class="z-accordion__panel">
+            <div class="z-accordion__inner">
+              <div class="z-accordion__content" style="display:grid;gap:10px;">
+                {%- if pdp_faqs != blank and pdp_faqs.size > 0 -%}
+                  {%- for faq in pdp_faqs -%}
+                    <div>
+                      <strong style="display:block;font-size:13px;color:var(--z-ink-dark);">{{ faq.question }}</strong>
+                      <div style="font-size:12.5px;color:var(--z-ink-body);">{{ faq.answer }}</div>
+                    </div>
+                  {%- endfor -%}
+                {%- else -%}
+                  <div><strong>Delivery:</strong> Local {{ settings.local_delivery_window | default: '2–5 working days' }} &bull; International {{ settings.intl_delivery_window | default: '5–7 working days' }}</div>
+                  <div><strong>Shipping:</strong> {{ settings.shipping_rate_label | default: 'Rs. 150 delivery (free if paid online)' }} &bull; {{ settings.cod_limit_note | default: 'Cash on delivery (local orders below Rs. 30,000)' }}</div>
+                  <div><strong>Exchanges &amp; Returns:</strong> {{ settings.exchange_policy_label | default: '7-working-day exchange policy' }}. <a href="/pages/exchange-return-policy" style="text-decoration:underline;">View full policy &amp; FAQs &rarr;</a></div>
+                {%- endif -%}
               </div>
             </div>
           </div>

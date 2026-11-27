@@ -9,6 +9,8 @@
     products: [],
     collections: [],
     media: [],
+    sizeCharts: [],
+    faqs: [],
     pages: [],
     reviews: [],
     shopifyCustomers: null,
@@ -134,7 +136,9 @@
       reviews: 'Customer Reviews & Moderation',
       customers: 'Shopify Native Customers (CRM)',
       homepage: 'Visual Homepage Builder',
-      pages: 'Pages & Privacy Policy Editor',
+      'size-charts': 'Size Charts & Category Guides',
+      faqs: 'Categorized FAQs Manager',
+      pages: 'Pages & Legal Policy Approval',
       navigation: 'Navigation & Menu Builder',
       media: 'Central Media Library',
       brand: 'Brand Identity, Socials, WhatsApp & Attribution',
@@ -152,11 +156,27 @@
         state.overview = await api('/api/admin/overview');
         renderOverview();
       } else if (tab === 'products') {
-        const [pr, mr, cr] = await Promise.all([api('/api/admin/products'), api('/api/admin/media'), api('/api/admin/collections')]);
+        const [pr, mr, cr, scr] = await Promise.all([
+          api('/api/admin/products'),
+          api('/api/admin/media'),
+          api('/api/admin/collections'),
+          api('/api/admin/size-charts').catch(() => ({ sizeCharts: [] }))
+        ]);
         state.products = pr.products;
         state.media = mr.media;
         state.collections = cr.collections;
+        state.sizeCharts = scr.sizeCharts || [];
         renderProducts();
+      } else if (tab === 'size-charts') {
+        const [scr, cr, mr] = await Promise.all([api('/api/admin/size-charts'), api('/api/admin/collections'), api('/api/admin/media')]);
+        state.sizeCharts = scr.sizeCharts || [];
+        state.collections = cr.collections || [];
+        state.media = mr.media || [];
+        renderSizeCharts();
+      } else if (tab === 'faqs') {
+        const fr = await api('/api/admin/faqs');
+        state.faqs = fr.faqs || [];
+        renderFaqs();
       } else if (tab === 'collections') {
         const [cr, mr] = await Promise.all([api('/api/admin/collections'), api('/api/admin/media')]);
         state.collections = cr.collections;
@@ -384,6 +404,7 @@
           <div class="ad-field"><label>Compare-At Price (PKR, optional)</label><input type="number" id="pe-compare" value="${prod.compare_at_price || ''}"></div>
           <div class="ad-field"><label>Pieces</label><input id="pe-pieces" value="${esc(prod.pieces)}"></div>
           <div class="ad-field"><label>Color &amp; Hex</label><div style="display:flex;gap:8px;"><input id="pe-color" value="${esc(prod.color)}"><input type="color" id="pe-hex" value="${esc(prod.color_hex || '#222222')}" style="width:54px;padding:2px;"></div></div>
+          <div class="ad-field"><label>Assigned Size Chart</label><select id="pe-sc"><option value="">Auto (Match Collection) / None</option>${(state.sizeCharts || []).map((sc) => `<option value="${esc(sc.code)}" ${prod.size_chart_code === sc.code ? 'selected' : ''}>${esc(sc.code)} &mdash; ${esc(sc.title)}</option>`).join('')}</select></div>
         </div>
         <div class="ad-field"><label>Description</label><textarea id="pe-desc" rows="3">${esc(prod.description)}</textarea></div>
         <div class="ad-field"><label>Collections (comma-separated handles)</label><input id="pe-colls" value="${esc((prod.collections || []).join(', '))}"></div>
@@ -460,6 +481,7 @@
         prod.pieces = $('#pe-pieces').value.trim();
         prod.color = $('#pe-color').value.trim();
         prod.color_hex = $('#pe-hex').value;
+        prod.size_chart_code = $('#pe-sc')?.value || '';
         prod.description = $('#pe-desc').value;
         prod.collections = $('#pe-colls').value.split(',').map((s) => s.trim()).filter(Boolean);
         prod.seo_title = $('#pe-seo-t').value;
@@ -916,22 +938,268 @@
     };
   }
 
-  /* 7. PAGES & DEDICATED PRIVACY POLICY EDITOR */
-  function renderPages() {
+  /* 7A. SIZE CHARTS MANAGER */
+  function renderSizeCharts() {
     $('#ad-content').innerHTML = `
+      <div class="ad-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h3 style="margin:0;">Category &amp; Product Size Charts</h3>
+            <small style="color:#666;">Assign charts to collections/categories (applied automatically to products) or override per product in the Product Editor. All active charts also publish dynamically on <a href="/pages/size-guide" target="_blank">/pages/size-guide</a>.</small>
+          </div>
+          <button class="ad-btn" id="new-sc-btn">+ Add Size Chart</button>
+        </div>
+        <table class="ad-table">
+          <thead><tr><th>Code</th><th>Title</th><th>Category</th><th>Unit</th><th>Size Labels</th><th>Assigned Collections</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${state.sizeCharts.map((sc) => `<tr>
+              <td><code>${esc(sc.code)}</code></td>
+              <td><strong>${esc(sc.title)}</strong></td>
+              <td>${esc(sc.category)}</td>
+              <td>${esc(sc.unit)}</td>
+              <td>${esc((sc.size_labels || []).join(', '))}</td>
+              <td style="font-size:12px;">${esc((sc.assigned_collections || []).join(', ') || 'Manual Product Assignment Only')}</td>
+              <td>
+                <div style="display:flex;gap:6px;">
+                  <button class="ad-btn ad-btn--sm" data-edit-sc="${esc(sc.code)}">Edit</button>
+                  <button class="ad-btn ad-btn--danger ad-btn--sm" data-del-sc="${esc(sc.code)}">Delete</button>
+                </div>
+              </td>
+            </tr>`).join('') || '<tr><td colspan="7" style="color:#666;">No size charts configured yet.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+    $('#new-sc-btn').onclick = () => openSizeChartModal(null);
+    $$('[data-edit-sc]').forEach((b) => b.onclick = () => openSizeChartModal(state.sizeCharts.find((x) => x.code === b.dataset.editSc)));
+    $$('[data-del-sc]').forEach((b) => b.onclick = async () => {
+      if (!confirm(`Delete size chart ${b.dataset.delSc}?`)) return;
+      await api(`/api/admin/size-charts/${encodeURIComponent(b.dataset.delSc)}`, { method: 'DELETE' });
+      toast('Size chart deleted');
+      loadTab('size-charts');
+    });
+  }
+
+  function openSizeChartModal(existing) {
+    const sc = existing ? JSON.parse(JSON.stringify(existing)) : {
+      code: '', title: '', category: 'Ready to Wear', unit: 'Inches',
+      tolerance_note: 'Allow +/- 0.5 inch tailoring tolerance.',
+      fitting_instructions: '', guide_image: '',
+      size_labels: ['XS', 'S', 'M', 'L', 'XL'],
+      tables: [{ heading: 'Garment Measurements', rows: [{ label: 'Chest', values: ['18.5', '19.5', '21.0', '22.5', '24.0'] }] }],
+      assigned_collections: [], sort_order: state.sizeCharts.length + 1
+    };
+
+    const draw = () => {
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2 style="margin:0;">${existing ? 'Edit Size Chart: ' + esc(sc.code) : 'New Size Chart'}</h2>
+          <button class="ad-btn ad-btn--out ad-btn--sm" id="sc-close">Close</button>
+        </div>
+        <div class="ad-grid-2">
+          <div class="ad-field"><label>Chart Code (e.g. NT-RTW-COORDS)</label><input id="sc-code" value="${esc(sc.code)}" ${existing ? 'readonly' : ''}></div>
+          <div class="ad-field"><label>Title</label><input id="sc-title" value="${esc(sc.title)}"></div>
+          <div class="ad-field"><label>Category</label><input id="sc-cat" value="${esc(sc.category)}"></div>
+          <div class="ad-field"><label>Unit</label><select id="sc-unit"><option value="Inches" ${sc.unit==='Inches'?'selected':''}>Inches</option><option value="cm" ${sc.unit==='cm'?'selected':''}>cm</option></select></div>
+        </div>
+        <div class="ad-field"><label>Size Labels (comma-separated, e.g. XS, S, M, L, XL)</label><input id="sc-labels" value="${esc((sc.size_labels || []).join(', '))}"></div>
+        <div class="ad-field"><label>Assigned Collection Handles (comma-separated)</label><input id="sc-colls" value="${esc((sc.assigned_collections || []).join(', '))}" placeholder="ready-to-wear, essentials"></div>
+        <div class="ad-field"><label>Measurement Guide Image URL (optional)</label>
+          <div style="display:flex;gap:8px;"><input id="sc-img" value="${esc(sc.guide_image || '')}" placeholder="/assets/..." style="flex:1;"><label class="ad-btn ad-btn--out ad-btn--sm" style="cursor:pointer;">Upload <input type="file" id="sc-up" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label></div>
+        </div>
+        <div class="ad-field"><label>Tolerance Note</label><input id="sc-tol" value="${esc(sc.tolerance_note || '')}"></div>
+        <div class="ad-field"><label>Fitting Instructions</label><textarea id="sc-fit" rows="2">${esc(sc.fitting_instructions || '')}</textarea></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;">
+          <strong>Measurement Tables (${(sc.tables || []).length})</strong>
+          <button type="button" class="ad-btn ad-btn--out ad-btn--sm" id="sc-add-tbl">+ Add Measurement Group</button>
+        </div>
+        <div style="display:grid;gap:12px;">
+          ${(sc.tables || []).map((t, ti) => `
+            <div style="border:1px solid #ddd;padding:12px;background:#faf9f6;">
+              <div style="display:flex;gap:8px;margin-bottom:8px;">
+                <input data-sct-head="${ti}" value="${esc(t.heading || '')}" placeholder="Group Heading (e.g. Shirt Measurements)" style="flex:1;padding:6px;border:1px solid #ccc;font-weight:600;">
+                <button type="button" class="ad-btn ad-btn--out ad-btn--sm" data-sct-addrow="${ti}">+ Add Row</button>
+                <button type="button" class="ad-btn ad-btn--danger ad-btn--sm" data-sct-del="${ti}">&times;</button>
+              </div>
+              ${(t.rows || []).map((r, ri) => `
+                <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                  <input data-scr-lbl="${ti}-${ri}" value="${esc(r.label || '')}" placeholder="Part (Chest)" style="width:140px;padding:5px;border:1px solid #ccc;">
+                  <input data-scr-vals="${ti}-${ri}" value="${esc((r.values || []).join(', '))}" placeholder="Values matching size columns" style="flex:1;min-width:180px;padding:5px;border:1px solid #ccc;">
+                  <button type="button" class="ad-btn ad-btn--danger ad-btn--sm" data-scr-del="${ti}-${ri}">&times;</button>
+                </div>`).join('')}
+            </div>`).join('')}
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+          <button type="button" class="ad-btn" id="sc-save">Save Size Chart</button>
+        </div>
+      `);
+
+      const collect = () => {
+        sc.code = $('#sc-code').value.trim().toUpperCase();
+        sc.title = $('#sc-title').value.trim();
+        sc.category = $('#sc-cat').value.trim();
+        sc.unit = $('#sc-unit').value;
+        sc.size_labels = $('#sc-labels').value.split(',').map((s) => s.trim()).filter(Boolean);
+        sc.assigned_collections = $('#sc-colls').value.split(',').map((s) => s.trim()).filter(Boolean);
+        sc.guide_image = $('#sc-img').value.trim();
+        sc.tolerance_note = $('#sc-tol').value.trim();
+        sc.fitting_instructions = $('#sc-fit').value.trim();
+        (sc.tables || []).forEach((t, ti) => {
+          t.heading = $(`[data-sct-head="${ti}"]`)?.value || t.heading;
+          (t.rows || []).forEach((r, ri) => {
+            r.label = $(`[data-scr-lbl="${ti}-${ri}"]`)?.value || r.label;
+            r.values = ($(`[data-scr-vals="${ti}-${ri}"]`)?.value || '').split(',').map((x) => x.trim());
+          });
+        });
+      };
+
+      $('#sc-close').onclick = closeModal;
+      $('#sc-up').onchange = async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        collect();
+        const fd = new FormData();
+        fd.append('file', f);
+        fd.append('category', 'banner');
+        const r = await api('/api/admin/media/upload', { method: 'POST', body: fd });
+        sc.guide_image = r.media.url;
+        draw();
+      };
+      $('#sc-add-tbl').onclick = () => {
+        collect();
+        sc.tables.push({ heading: 'New Measurements', rows: [{ label: 'Length', values: sc.size_labels.map(() => '—') }] });
+        draw();
+      };
+      $$('[data-sct-del]').forEach((b) => b.onclick = () => { collect(); sc.tables.splice(Number(b.dataset.sctDel), 1); draw(); });
+      $$('[data-sct-addrow]').forEach((b) => b.onclick = () => {
+        collect();
+        sc.tables[Number(b.dataset.sctAddrow)].rows.push({ label: 'Measurement', values: sc.size_labels.map(() => '—') });
+        draw();
+      });
+      $$('[data-scr-del]').forEach((b) => b.onclick = () => {
+        collect();
+        const [ti, ri] = b.dataset.scrDel.split('-').map(Number);
+        sc.tables[ti].rows.splice(ri, 1);
+        draw();
+      });
+      $('#sc-save').onclick = async () => {
+        collect();
+        try {
+          await api('/api/admin/size-charts', { method: 'POST', body: JSON.stringify(sc) });
+          toast('Size Chart saved live!');
+          closeModal();
+          loadTab('size-charts');
+        } catch (err) { toast(err.message); }
+      };
+    };
+    draw();
+  }
+
+  /* 7B. CATEGORIZED FAQS MANAGER */
+  function renderFaqs() {
+    $('#ad-content').innerHTML = `
+      <div class="ad-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h3 style="margin:0;">Categorized FAQs &amp; Live Policy Sync</h3>
+            <small style="color:#666;">Live tokens (e.g. <code>{{LOCAL_DELIVERY_WINDOW}}</code>, <code>{{DOMESTIC_SHIPPING_FEE}}</code>, <code>{{INTL_SHIPPING_FEE}}</code>, <code>{{COD_MAX_PKR}}</code>, <code>{{EXCHANGE_WINDOW_DAYS}}</code>) update automatically when store rules change.</small>
+          </div>
+          <button class="ad-btn" id="new-faq-btn">+ Add FAQ</button>
+        </div>
+        <table class="ad-table">
+          <thead><tr><th>Order</th><th>Category</th><th>Question</th><th>Show on PDP</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${state.faqs.map((f, idx) => `<tr>
+              <td style="white-space:nowrap;">
+                <button class="ad-btn ad-btn--out ad-btn--sm" data-faq-up="${f.id}" ${idx===0?'disabled':''}>&uarr;</button>
+                <button class="ad-btn ad-btn--out ad-btn--sm" data-faq-dn="${f.id}" ${idx===state.faqs.length-1?'disabled':''}>&darr;</button>
+              </td>
+              <td><span class="ad-pill">${esc(f.category)}</span></td>
+              <td><strong>${esc(f.question)}</strong><div style="font-size:12px;color:#666;margin-top:3px;">${esc(f.answer.slice(0, 120))}${f.answer.length > 120 ? '...' : ''}</div></td>
+              <td>${f.show_on_pdp ? '<span class="ad-pill ad-pill--ok">Yes</span>' : 'FAQ Page Only'}</td>
+              <td style="white-space:nowrap;">
+                <button class="ad-btn ad-btn--sm" data-edit-faq="${f.id}">Edit</button>
+                <button class="ad-btn ad-btn--danger ad-btn--sm" data-del-faq="${f.id}">Delete</button>
+              </td>
+            </tr>`).join('') || '<tr><td colspan="5" style="color:#666;">No FAQs added yet.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+    $('#new-faq-btn').onclick = () => openFaqModal(null);
+    $$('[data-edit-faq]').forEach((b) => b.onclick = () => openFaqModal(state.faqs.find((x) => x.id === Number(b.dataset.editFaq))));
+    $$('[data-faq-up]').forEach((b) => b.onclick = async () => { await api(`/api/admin/faqs/${b.dataset.faqUp}/reorder`, { method: 'POST', body: JSON.stringify({ direction: -1 }) }); loadTab('faqs'); });
+    $$('[data-faq-dn]').forEach((b) => b.onclick = async () => { await api(`/api/admin/faqs/${b.dataset.faqDn}/reorder`, { method: 'POST', body: JSON.stringify({ direction: 1 }) }); loadTab('faqs'); });
+    $$('[data-del-faq]').forEach((b) => b.onclick = async () => {
+      if (!confirm('Delete this FAQ entry?')) return;
+      await api(`/api/admin/faqs/${b.dataset.delFaq}`, { method: 'DELETE' });
+      toast('FAQ removed');
+      loadTab('faqs');
+    });
+  }
+
+  function openFaqModal(existing) {
+    const f = existing ? { ...existing } : { category: 'Orders', question: '', answer: '', show_on_pdp: 0, visible: 1 };
+    const cats = ['Orders', 'Delivery', 'Payments', 'Size Guide', 'Returns', 'Exchanges'];
+    openModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="margin:0;">${existing ? 'Edit FAQ' : 'Add FAQ Entry'}</h2>
+        <button class="ad-btn ad-btn--out ad-btn--sm" id="fq-close">Close</button>
+      </div>
+      <div class="ad-field"><label>Category</label><select id="fq-cat">${cats.map((c) => `<option value="${c}" ${f.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="ad-field"><label>Question</label><input id="fq-q" value="${esc(f.question)}"></div>
+      <div class="ad-field"><label>Answer (supports sync tokens like {{LOCAL_DELIVERY_WINDOW}}, {{DOMESTIC_SHIPPING_FEE}}, {{EXCHANGE_WINDOW_DAYS}})</label><textarea id="fq-a" rows="4">${esc(f.answer)}</textarea></div>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;"><input type="checkbox" id="fq-pdp" ${f.show_on_pdp ? 'checked' : ''}> Highlight in Product Page &ldquo;Delivery, Returns &amp; Payment FAQs&rdquo; accordion</label>
+      <div style="display:flex;justify-content:flex-end;"><button class="ad-btn" id="fq-save">Save FAQ</button></div>
+    `);
+    $('#fq-close').onclick = closeModal;
+    $('#fq-save').onclick = async () => {
+      try {
+        await api('/api/admin/faqs', {
+          method: 'POST',
+          body: JSON.stringify({
+            id: f.id || undefined,
+            category: $('#fq-cat').value,
+            question: $('#fq-q').value.trim(),
+            answer: $('#fq-a').value.trim(),
+            show_on_pdp: $('#fq-pdp').checked
+          })
+        });
+        toast('FAQ saved live!');
+        closeModal();
+        loadTab('faqs');
+      } catch (err) { toast(err.message); }
+    };
+  }
+
+  /* 7. PAGES & LEGAL POLICY APPROVAL */
+  function renderPages() {
+    const pendingReview = state.pages.filter((p) => p.status === 'review_required');
+    $('#ad-content').innerHTML = `
+      ${pendingReview.length ? `
+        <div class="ad-card" style="margin-bottom:16px;border-color:#f59e0b;background:#fffbeb;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong style="color:#92400e;">Contractual Policy Updates Pending Owner Review (${pendingReview.map((x) => x.title).join(', ')})</strong>
+              <div style="font-size:12.5px;color:#78350f;margin-top:4px;">Business rule changes were staged into policy drafts and last-reviewed dates were updated without silently overwriting published legal text. Review drafts below or approve all synced changes now.</div>
+            </div>
+            <button class="ad-btn" id="approve-all-policies">Approve &amp; Publish Synced Policies</button>
+          </div>
+        </div>` : ''}
       <div class="ad-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <h3 style="margin:0;">Website Pages &amp; Legal Policies</h3>
           <button class="ad-btn" id="new-page-btn">+ Create New Page</button>
         </div>
         <table class="ad-table">
-          <thead><tr><th>Page</th><th>Handle / URL</th><th>Effective / Updated</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Page</th><th>Handle / URL</th><th>Effective / Last Reviewed</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody>
             ${state.pages.map((p) => `<tr>
               <td><strong>${esc(p.title)}</strong></td>
               <td><code>/pages/${esc(p.handle)}</code></td>
               <td>${esc(p.last_updated || p.updated_at.slice(0, 10))}</td>
-              <td><span class="ad-pill ad-pill--ok">${esc(p.status)}</span></td>
+              <td><span class="ad-pill ${p.status === 'published' ? 'ad-pill--ok' : 'ad-pill--warn'}">${esc(p.status === 'review_required' ? 'REVIEW REQUIRED' : p.status)}</span></td>
               <td>
                 <div style="display:flex;gap:6px;">
                   <button class="ad-btn ad-btn--sm" data-edit-page="${esc(p.handle)}">Edit &amp; Revisions</button>
@@ -943,6 +1211,11 @@
         </table>
       </div>
     `;
+    $('#approve-all-policies')?.addEventListener('click', async () => {
+      await api('/api/admin/policies/approve-synced', { method: 'POST', body: JSON.stringify({}) });
+      toast('Synced legal policies reviewed & published live!');
+      loadTab('pages');
+    });
     $('#new-page-btn').onclick = () => openPageEditor(null);
     $$('[data-edit-page]').forEach((b) => b.onclick = () => openPageEditor(b.dataset.editPage));
   }
@@ -1280,11 +1553,14 @@
             <label style="display:block;margin-bottom:10px;"><input type="checkbox" id="sp-cod-on" ${sp.cod_enabled !== false ? 'checked' : ''}> Enable Cash on Delivery (COD)</label>
             <div class="ad-field"><label>COD Display Label</label><input id="sp-cod-lbl" value="${esc(sp.cod_label || 'Cash on Delivery (COD)')}"></div>
             <div class="ad-grid-2">
-              <div class="ad-field"><label>Standard Shipping (PKR)</label><input type="number" id="sp-fee" value="${sp.standard_shipping_fee ?? 150}"></div>
+              <div class="ad-field"><label>Domestic Shipping Fee (PKR)</label><input type="number" id="sp-fee" value="${sp.standard_shipping_fee ?? 150}"></div>
+              <div class="ad-field"><label>International Shipping Fee (PKR)</label><input type="number" id="sp-intl-fee" value="${sp.international_shipping_fee ?? 3500}"></div>
+              <div class="ad-field"><label>Free Domestic Shipping Threshold (PKR, 0 = off)</label><input type="number" id="sp-free-thresh" value="${sp.free_shipping_threshold_pkr ?? 0}"></div>
               <div class="ad-field"><label>COD Max Order Cap (PKR)</label><input type="number" id="sp-cod" value="${sp.cod_max_order_pkr ?? 30000}"></div>
             </div>
             <div class="ad-field"><label>COD Customer Instructions</label><input id="sp-cod-inst" value="${esc(sp.cod_instructions || '')}"></div>
             <label><input type="checkbox" id="sp-prepaid" ${sp.prepaid_free_shipping ? 'checked' : ''}> Free Shipping on Prepaid Online / Bank Orders</label>
+            <p style="font-size:11.5px;color:#666;margin:8px 0 0;">Note: Standalone Checkout calculates shipping from these rules; on live Shopify stores, checkout charges follow <strong>Shopify Admin &rarr; Settings &rarr; Shipping and delivery</strong>.</p>
           </div>
 
           <div style="border:1px solid var(--ad-border);padding:16px;background:#faf9f6;">
@@ -1358,7 +1634,7 @@
           <div class="ad-field"><label>Refund Processing Time (Working Days)</label><input type="number" id="pol-ref" value="${Number(sp.refund_processing_days ?? 7)}"></div>
           <div class="ad-field"><label>Damaged / Wrong Item Report Window (Hours)</label><input type="number" id="pol-dmg" value="${Number(sp.damaged_report_hours ?? 48)}"></div>
         </div>
-        <label style="display:flex;align-items:center;gap:8px;margin-top:6px;"><input type="checkbox" id="pol-conf" ${sp.policies_owner_confirmed ? 'checked' : ''}> I confirm these shipping, cancellation, exchange &amp; refund rules are approved for public storefront display (legal counsel review still advised per jurisdiction).</label>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:6px;"><input type="checkbox" id="pol-conf" ${sp.policies_owner_confirmed ? 'checked' : ''}> Approve &amp; publish synced Shipping, Payment, Returns &amp; Terms policies immediately on save (leave unchecked to stage drafts as Review Required first).</label>
       </div>
 
       <div class="ad-card" style="margin-bottom:20px;">
@@ -1402,6 +1678,8 @@
           method: 'POST',
           body: JSON.stringify({
             standard_shipping_fee: Number($('#sp-fee').value || 0),
+            international_shipping_fee: Number($('#sp-intl-fee').value ?? 3500),
+            free_shipping_threshold_pkr: Number($('#sp-free-thresh').value ?? 0),
             prepaid_free_shipping: $('#sp-prepaid').checked,
             cod_enabled: $('#sp-cod-on').checked,
             cod_max_order_pkr: Number($('#sp-cod').value || 30000),
@@ -1441,11 +1719,14 @@
             cancellation_window_hours: Number($('#pol-canc')?.value ?? 12),
             refund_processing_days: Number($('#pol-ref')?.value ?? 7),
             damaged_report_hours: Number($('#pol-dmg')?.value ?? 48),
-            policies_owner_confirmed: Boolean($('#pol-conf')?.checked)
+            policies_owner_confirmed: Boolean($('#pol-conf')?.checked),
+            approvePolicies: Boolean($('#pol-conf')?.checked)
           })
         });
         state.payments = res;
-        toast('Pakistan Payment & Shipping configuration saved live!');
+        toast(res.policySyncResult?.pendingReview
+          ? 'Settings saved & legal policy drafts flagged Review Required in Pages tab!'
+          : 'Pakistan Payment, Shipping & Policies saved live!');
         renderCommerceSettings(txnFilter);
       } catch (err) { toast(err.message); }
     };

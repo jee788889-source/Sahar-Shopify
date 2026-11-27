@@ -1,7 +1,7 @@
 # Needle Touch Merchant Management Guide (Shopify Admin & Theme Editor)
 
 ## Where Settings Live
-- **Shopify Store Settings** (`Settings -> Store details / Shipping / Payments / Policies`): Store name, PKR currency, legal policies, Pakistan shipping rates (Rs. 150 / Free Prepaid), COD & card payment providers.
-- **Shopify Navigation** (`Content -> Menus`): Edit `main-menu`, `footer-about`, and `footer-info` to add/remove/reorder top-level links, mega-menu columns, or footer links without touching code.
-- **Shopify Products & Collections** (`Products`): Add new garments, upload 5+ product images, edit PKR prices & compare-at prices, manage sizes/colors/SKUs/inventory, and create new Fabric collections.
-- **Shopify Theme Editor** (`Online Store -> Themes -> Customize`): Edit Announcement Bar, Hero Slideshow images/CTAs, Split & Full Banners, Shop by Fabric (`fabric_collections` picker or tiles), Customer Reviews, Logos, Colors, Contact info, Social links, and FAQ items.
+- **Shopify Store Settings** (`Settings -> Store details / Shipping and delivery / Payments / Policies`): Store name, PKR currency, legal policies, and **actual live Shopify Checkout shipping rates & free-shipping thresholds** (theme settings alone do not alter native Shopify Checkout shipping charges).
+- **Shopify Navigation** (`Content -> Menus`): Edit `main-menu`, `footer-about`, and `footer-info` to add/remove/reorder links without touching code.
+- **Shopify Products, Collections & Size Charts** (`Products`, `Settings -> Custom data`): Add garments, upload 5+ images, edit PKR prices/variants/SKUs/SEO, and assign `needle_touch.size_chart_code` or `needle_touch.size_chart_data` metafields/metaobjects for per-category size charts.
+- **Shopify Theme Editor** (`Online Store -> Themes -> Customize`): Edit Announcement Bar, Hero Slideshow, Split/Full Banners, Shop by Fabric, Product Delivery/COD/Exchange Notices, Size Guide page, FAQs (categorized blocks), Contact info, and Owner Social links. Note: `Developed by Ali Hamza · @itx._.mian.ali` footer attribution is permanently locked.

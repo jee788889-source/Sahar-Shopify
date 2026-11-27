@@ -247,6 +247,16 @@
       },
       {
         "type": "text",
+        "id": "default_size_chart_title",
+        "label": "Default Size Guide Fallback Title",
+        "default": "Ready-to-Wear Size Guide"
+      },
+      {
+        "type": "paragraph",
+        "content": "Important: On Shopify Online Store, actual checkout shipping rates and thresholds are controlled inside Shopify Admin -> Settings -> Shipping and delivery. Keep these Theme Editor labels aligned with your Shopify Shipping Settings."
+      },
+      {
+        "type": "text",
         "id": "instagram_username",
         "label": "Owner Instagram Username (without @)",
         "default": ""

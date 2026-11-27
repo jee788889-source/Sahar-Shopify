@@ -1027,12 +1027,36 @@
       revealEls.forEach((el) => el.classList.add('is-visible'));
     }
 
-    // Currency info pill trigger
+    // Currency info pill trigger (synced from live store settings)
     $$('[data-currency-info]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        showToast('Prices in PKR · Pakistan Delivery Rs. 150 (FREE Prepaid) · Worldwide DHL Rs. 3,500');
+        const cur = cfg.currency || 'PKR';
+        const loc = cfg.shippingNoticeLocal || 'Rs. 150 delivery (free if paid online)';
+        const intl = cfg.shippingNoticeIntl || 'International DHL Express: Rs. 3,500 (5–7 working days)';
+        showToast(`Prices in ${cur} · ${loc} · ${intl}`);
       });
     });
+
+    // Categorized FAQ Filter Tabs
+    const faqCatBtns = $$('#z-faq-cats [data-faq-cat]');
+    if (faqCatBtns.length) {
+      faqCatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.faqCat || 'All';
+          faqCatBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.style.background = active ? '#000' : '';
+            b.style.color = active ? '#fff' : '';
+            b.style.borderColor = active ? '#000' : '';
+          });
+          $$('#z-faq-accordion-list [data-faq-item-cat]').forEach((item) => {
+            const match = target === 'All' || item.dataset.faqItemCat === target;
+            item.style.display = match ? '' : 'none';
+          });
+        });
+      });
+    }
 
     // Storefront Review Toggles & Real Moderation Submission
     $('#z-toggle-store-review-btn')?.addEventListener('click', () => {

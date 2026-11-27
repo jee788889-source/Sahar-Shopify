@@ -15,7 +15,8 @@ const {
   getDb,
   hashPassword,
   logAudit,
-  recordSecurityAlert
+  recordSecurityAlert,
+  DEFAULT_POLICY_TEMPLATES
 } = require('../db/database');
 const {
   ROLE_PERMISSIONS,
@@ -118,6 +119,109 @@ function getPublishedConfig(key, useDraft = false) {
   return JSON.parse(useDraft ? row.draft_json : row.published_json);
 }
 
+function getAllSizeCharts() {
+  const rows = db.prepare('SELECT * FROM size_charts ORDER BY sort_order ASC, id ASC').all();
+  return rows.map((r) => ({
+    id: r.id,
+    code: r.code,
+    title: r.title,
+    category: r.category,
+    unit: r.unit || 'Inches',
+    tolerance_note: r.tolerance_note || '',
+    fitting_instructions: r.fitting_instructions || '',
+    guide_image: r.guide_image || '',
+    size_labels: JSON.parse(r.size_labels_json || '[]'),
+    tables: JSON.parse(r.tables_json || '[]'),
+    assigned_collections: JSON.parse(r.assigned_collections_json || '[]'),
+    sort_order: r.sort_order,
+    updated_at: r.updated_at
+  }));
+}
+
+function buildTokenValues(sp = {}, brand = {}) {
+  const domFee = Number(sp.standard_shipping_fee ?? 150);
+  const intlFee = Number(sp.international_shipping_fee ?? 3500);
+  const freeThresh = Number(sp.free_shipping_threshold_pkr ?? 0);
+  const codCap = Number(sp.cod_max_order_pkr ?? 30000);
+  const prepaidFree = Boolean(sp.prepaid_free_shipping);
+  const freeParts = [];
+  if (prepaidFree) freeParts.push('complimentary on prepaid online orders');
+  if (freeThresh > 0) freeParts.push(`free on domestic orders of Rs. ${freeThresh.toLocaleString('en-PK')} or more`);
+  const freeNote = freeParts.length ? freeParts.join('; ') : 'standard flat courier rate applies';
+  const codEnabled = sp.cod_enabled !== false;
+  const codText = codEnabled
+    ? `Cash on Delivery is available on domestic Pakistan orders strictly below Rs. ${codCap.toLocaleString('en-PK')}.`
+    : 'Cash on Delivery is currently disabled; orders must be completed via prepaid online or configured bank methods.';
+
+  return {
+    BRAND_NAME: escHtml(brand.brand_name || 'Needle Touch'),
+    SUPPORT_EMAIL: escHtml(brand.email || 'concierge@needletouch.pk'),
+    SUPPORT_PHONE: escHtml(brand.phone_calls || '+92 300 000 4121'),
+    SUPPORT_WHATSAPP: escHtml(`+${brand.whatsapp || '923000004120'}`),
+    STUDIO_ADDRESS: escHtml(brand.address || '18-B Gulberg III, MM Alam Road, Lahore, Pakistan'),
+    LOCAL_DELIVERY_WINDOW: escHtml(sp.delivery_window_local || '2–5 working days'),
+    INTL_DELIVERY_WINDOW: escHtml(sp.international_delivery_window || '5–7 working days'),
+    DOMESTIC_SHIPPING_FEE: domFee.toLocaleString('en-PK'),
+    INTL_SHIPPING_FEE: intlFee.toLocaleString('en-PK'),
+    FREE_SHIPPING_THRESHOLD: freeThresh > 0 ? `Rs. ${freeThresh.toLocaleString('en-PK')}` : 'None configured',
+    FREE_SHIPPING_NOTE: escHtml(freeNote),
+    FREE_SHIPPING_RULE: freeParts.length ? freeParts.join(' & ') : 'standard delivery charges apply',
+    COD_MAX_PKR: codCap.toLocaleString('en-PK'),
+    COD_STATUS_TEXT: escHtml(codText),
+    EXCHANGE_WINDOW_DAYS: String(sp.exchange_window_days ?? 7),
+    DAMAGED_REPORT_HOURS: String(sp.damaged_report_hours ?? 48),
+    CANCELLATION_WINDOW_HOURS: String(sp.cancellation_window_hours ?? 12),
+    REFUND_PROCESSING_DAYS: String(sp.refund_processing_days ?? 7)
+  };
+}
+
+function resolveStoreTokens(str, sp = {}, brand = {}) {
+  const s = String(str ?? '');
+  if (!s.includes('{{')) return s;
+  const map = buildTokenValues(sp, brand);
+  return s.replace(/\{\{([A-Z0-9_]+)\}\}/g, (m, k) => (k in map ? map[k] : m));
+}
+
+function resolvePageContentTokens(contentObj, sp, brand) {
+  const c = contentObj || {};
+  return {
+    ...c,
+    intro: resolveStoreTokens(c.intro || '', sp, brand),
+    sections: (c.sections || []).map((sec) => ({
+      ...sec,
+      heading: resolveStoreTokens(sec.heading || '', sp, brand),
+      body: resolveStoreTokens(sec.body || '', sp, brand)
+    }))
+  };
+}
+
+function syncPolicyDraftsOnBusinessChange(sp, brand, actorEmail, approveNow = false) {
+  const now = new Date().toISOString();
+  const today = now.slice(0, 10);
+  const handles = ['shipping-policy', 'exchange-return-policy', 'payment-policy', 'terms-conditions'];
+  const syncedHandles = [];
+  for (const h of handles) {
+    const row = db.prepare('SELECT * FROM pages WHERE handle = ?').get(h);
+    const tpl = DEFAULT_POLICY_TEMPLATES[h];
+    if (!row || !tpl) continue;
+    const resolved = resolvePageContentTokens({ intro: tpl.intro, sections: tpl.sections }, sp, brand);
+    const json = JSON.stringify(resolved);
+    db.prepare('INSERT INTO page_revisions (page_handle, snapshot_json, note, actor_email, created_at) VALUES (?, ?, ?, ?, ?)')
+      .run(h, row.published_json, approveNow ? 'Approved policy sync snapshot' : 'Policy sync staged draft', actorEmail || 'system', now);
+    if (approveNow) {
+      db.prepare(`
+        UPDATE pages SET title=?, last_updated=?, draft_json=?, published_json=?, status='published', updated_at=? WHERE handle=?
+      `).run(tpl.title, today, json, json, now, h);
+    } else {
+      db.prepare(`
+        UPDATE pages SET draft_json=?, last_updated=?, status='review_required', updated_at=? WHERE handle=?
+      `).run(json, today, now, h);
+    }
+    syncedHandles.push(h);
+  }
+  return syncedHandles;
+}
+
 /* ============================================================================
    MAGIC-BYTE IMAGE SIGNATURE CHECK (No extension-only trust, no SVG scripts)
    ============================================================================ */
@@ -135,6 +239,8 @@ function detectImageMagic(buf) {
    ============================================================================ */
 function getAllActiveCollectionsAndProducts() {
   const brand = getPublishedConfig('brand');
+  const sizeCharts = getAllSizeCharts();
+  const chartByCode = new Map(sizeCharts.map((sc) => [sc.code, sc]));
   const prodRows = db.prepare("SELECT * FROM products WHERE status = 'active' ORDER BY id ASC").all();
   const products = prodRows.map((row) => {
     const media = JSON.parse(row.media_json || '[]');
@@ -150,6 +256,10 @@ function getAllActiveCollectionsAndProducts() {
       featured_image: v.image_url ? { src: v.image_url } : null
     }));
     const firstAvail = variants.find((v) => v.available) || variants[0] || {};
+    const matchedSizeChart = (row.size_chart_code && chartByCode.get(row.size_chart_code))
+      || sizeCharts.find((sc) => (sc.assigned_collections || []).some((ch) => collections.includes(ch)))
+      || null;
+    const effectiveChartCode = row.size_chart_code || (matchedSizeChart ? matchedSizeChart.code : null);
     return {
       id: row.id,
       handle: row.handle,
@@ -169,6 +279,7 @@ function getAllActiveCollectionsAndProducts() {
       has_only_default_variant: variants.length <= 1 && variants[0]?.title === 'Unstitched',
       options_with_values: [{ name: row.is_gift_card ? 'Denomination' : 'Size', values: variants.map((v) => v.option1) }],
       selected_or_first_available_variant: firstAvail,
+      size_chart: Boolean(row.is_gift_card) ? null : matchedSizeChart,
       metafields: {
         needle_touch: {
           pieces: row.pieces,
@@ -178,7 +289,7 @@ function getAllActiveCollectionsAndProducts() {
           color: row.color,
           color_hex: row.color_hex,
           fabric_breakdown: fabricBreakdown,
-          size_chart_code: row.size_chart_code
+          size_chart_code: Boolean(row.is_gift_card) ? null : effectiveChartCode
         }
       }
     };
@@ -497,12 +608,14 @@ function calculateServerOrderQuote({ discountCode = '', shippingMethod = 'standa
 
   const afterDiscount = Math.max(0, subtotalPkr - discountAmount);
   const stdFee = Number(sp.standard_shipping_fee ?? 150);
+  const intlFee = Number(sp.international_shipping_fee ?? 3500);
+  const freeThresh = Number(sp.free_shipping_threshold_pkr ?? 0);
   const isPrepaid = ['prepaid', 'jazzcash', 'card', 'manual_transfer'].includes(paymentMethod) || shippingMethod === 'prepaid_free';
   let shippingAmount = 0;
   if (subtotalPkr > 0) {
     if (country !== 'Pakistan') {
-      shippingAmount = 3500;
-    } else if (isPrepaid && sp.prepaid_free_shipping) {
+      shippingAmount = intlFee;
+    } else if ((isPrepaid && sp.prepaid_free_shipping) || (freeThresh > 0 && afterDiscount >= freeThresh)) {
       shippingAmount = 0;
     } else {
       shippingAmount = stdFee;
@@ -687,6 +800,25 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
     ? `https://www.instagram.com/${ownerIgUser}/`
     : (validateSafeHttpUrl(brand.instagram_url) || '');
 
+  const allSizeCharts = getAllSizeCharts();
+  const faqRows = db.prepare('SELECT * FROM faqs WHERE visible = 1 ORDER BY sort_order ASC, id ASC').all();
+  const faqsList = faqRows.map((f) => ({
+    id: f.id,
+    category: f.category,
+    question: resolveStoreTokens(f.question, shippingPayments, brand),
+    answer: resolveStoreTokens(f.answer, shippingPayments, brand),
+    show_on_pdp: Boolean(f.show_on_pdp),
+    sort_order: f.sort_order
+  }));
+  const faqCategories = ['All', ...Array.from(new Set(['Orders', 'Delivery', 'Payments', 'Size Guide', 'Returns', 'Exchanges', ...faqsList.map((f) => f.category)]))];
+
+  const domFee = Number(shippingPayments.standard_shipping_fee ?? 150);
+  const intlFee = Number(shippingPayments.international_shipping_fee ?? 3500);
+  const freeThresh = Number(shippingPayments.free_shipping_threshold_pkr ?? 0);
+  const freeLabelParts = [];
+  if (shippingPayments.prepaid_free_shipping) freeLabelParts.push('free if paid online');
+  if (freeThresh > 0) freeLabelParts.push(`free over Rs. ${freeThresh.toLocaleString('en-PK')}`);
+
   const mergedSettings = {
     ...baseSettings,
     brand_name: brand.brand_name || 'Needle Touch',
@@ -712,13 +844,18 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
     tiktok_url: validateSafeHttpUrl(brand.tiktok_url) || '',
     pinterest_url: validateSafeHttpUrl(brand.pinterest_url) || '',
     youtube_url: validateSafeHttpUrl(brand.youtube_url) || '',
-    shipping_rate_label: shippingPayments.prepaid_free_shipping
-      ? `Rs. ${shippingPayments.standard_shipping_fee} delivery (free if paid online)`
-      : `Rs. ${shippingPayments.standard_shipping_fee} standard delivery`,
+    domestic_shipping_fee: domFee,
+    intl_shipping_fee: intlFee,
+    free_shipping_threshold_pkr: freeThresh,
+    shipping_rate_label: freeLabelParts.length
+      ? `Rs. ${domFee.toLocaleString('en-PK')} delivery (${freeLabelParts.join(', ')})`
+      : `Rs. ${domFee.toLocaleString('en-PK')} standard delivery`,
     local_delivery_window: shippingPayments.delivery_window_local || '2–5 working days',
     intl_delivery_window: shippingPayments.international_delivery_window || '5–7 working days',
-    intl_shipping_label: shippingPayments.international_shipping_note || 'International DHL Express (Rs. 3,500 · 5–7 working days)',
-    cod_limit_note: `Cash on delivery (local orders below Rs. ${Number(shippingPayments.cod_max_order_pkr || 30000).toLocaleString('en-PK')})`,
+    intl_shipping_label: `International DHL Express: Rs. ${intlFee.toLocaleString('en-PK')} (${shippingPayments.international_delivery_window || '5–7 working days'})`,
+    cod_limit_note: shippingPayments.cod_enabled !== false
+      ? `Cash on delivery (local orders below Rs. ${Number(shippingPayments.cod_max_order_pkr || 30000).toLocaleString('en-PK')})`
+      : 'Prepaid checkout only (Cash on delivery disabled)',
     exchange_policy_label: `${Number(shippingPayments.exchange_window_days ?? 7)}-working-day exchange policy`
   };
 
@@ -726,6 +863,10 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
   const baseCtx = {
     shop: { name: siteTitle, url: `http://localhost:${PORT}`, description: brand.tagline || '', standalone_runtime: true },
     store_reviews: storeReviews,
+    all_size_charts: allSizeCharts,
+    faqs_list: faqsList,
+    faq_categories: faqCategories,
+    pdp_faqs: faqsList.filter((f) => f.show_on_pdp),
     request: { locale: { iso_code: 'en' } },
     current_page: 1,
     current_tags: null,
@@ -1280,7 +1421,7 @@ app.put('/api/admin/products/:id', requireAdmin('products'), (req, res) => {
       title=?, handle=?, sku_prefix=?, description=?, product_type=?, category_badge=?,
       pieces=?, fabric=?, color=?, color_hex=?, price=?, compare_at_price=?,
       available=?, status=?, seo_title=?, seo_description=?, collections_json=?,
-      media_json=?, variants_json=?, updated_at=?
+      media_json=?, variants_json=?, size_chart_code=?, updated_at=?
     WHERE id=?
   `).run(
     p.title ?? prev.title, p.handle ?? prev.handle, p.sku_prefix ?? prev.sku_prefix,
@@ -1292,6 +1433,7 @@ app.put('/api/admin/products/:id', requireAdmin('products'), (req, res) => {
     'collections' in p ? JSON.stringify(p.collections || []) : prev.collections_json,
     'media' in p ? JSON.stringify(p.media || []) : prev.media_json,
     'variants' in p ? JSON.stringify(p.variants || []) : prev.variants_json,
+    'size_chart_code' in p ? (p.size_chart_code || null) : prev.size_chart_code,
     now, id
   );
   logAudit(db, req.adminSession.user.email, 'product_update', 'product', id, { title: p.title }, ip);
@@ -1475,9 +1617,112 @@ app.post('/api/admin/pages', requireAdmin('pages'), (req, res) => {
 app.post('/api/admin/pages/:handle/restore/:revId', requireAdmin('pages'), (req, res) => {
   const rev = db.prepare('SELECT * FROM page_revisions WHERE id = ? AND page_handle = ?').get(Number(req.params.revId), req.params.handle);
   if (!rev) return res.status(404).json({ ok: false, error: 'Revision not found.' });
-  db.prepare('UPDATE pages SET draft_json = ?, published_json = ?, updated_at = ? WHERE handle = ?')
+  db.prepare('UPDATE pages SET draft_json = ?, published_json = ?, status = \'published\', updated_at = ? WHERE handle = ?')
     .run(rev.snapshot_json, rev.snapshot_json, new Date().toISOString(), req.params.handle);
   logAudit(db, req.adminSession.user.email, 'page_restore', 'page', req.params.handle, { revId: rev.id }, getClientIp(req));
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/policies/approve-synced', requireAdmin('pages'), (req, res) => {
+  const handles = ['shipping-policy', 'exchange-return-policy', 'payment-policy', 'terms-conditions', 'privacy-policy'];
+  const now = new Date().toISOString();
+  const today = now.slice(0, 10);
+  const sp = getPublishedConfig('shipping_payments');
+  const brand = getPublishedConfig('brand');
+  syncPolicyDraftsOnBusinessChange(sp, brand, req.adminSession.user.email, true);
+  // Also approve privacy-policy draft if flagged
+  const priv = db.prepare("SELECT * FROM pages WHERE handle = 'privacy-policy'").get();
+  if (priv && priv.status === 'review_required') {
+    db.prepare("UPDATE pages SET published_json = draft_json, status = 'published', last_updated = ?, updated_at = ? WHERE handle = 'privacy-policy'").run(today, now);
+  }
+  const nextSp = { ...sp, policies_pending_review: false, policies_owner_confirmed: true };
+  const spJson = JSON.stringify(nextSp);
+  db.prepare("UPDATE site_config SET draft_json = ?, published_json = ?, updated_at = ? WHERE key = 'shipping_payments'").run(spJson, spJson, now);
+  logAudit(db, req.adminSession.user.email, 'policies_approved_published', 'config', 'policies', { handles }, getClientIp(req));
+  res.json({ ok: true, approvedHandles: handles, shipping_payments: nextSp });
+});
+
+// Size Charts CRUD (Category / Collection / Product Assignment)
+app.get('/api/admin/size-charts', requireAdmin('products'), (req, res) => {
+  res.json({ ok: true, sizeCharts: getAllSizeCharts() });
+});
+
+app.post('/api/admin/size-charts', requireAdmin('products'), (req, res) => {
+  const c = req.body || {};
+  const code = String(c.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+  const title = String(c.title || '').trim();
+  if (!code || !title) return res.status(400).json({ ok: false, error: 'Size chart code and title are required.' });
+  const now = new Date().toISOString();
+  const labels = Array.isArray(c.size_labels) ? c.size_labels.map((x) => String(x || '').trim()).filter(Boolean) : ['XS', 'S', 'M', 'L', 'XL'];
+  const tables = Array.isArray(c.tables) ? c.tables : [];
+  const cols = Array.isArray(c.assigned_collections) ? c.assigned_collections.map((x) => String(x || '').trim()).filter(Boolean) : [];
+  db.prepare(`
+    INSERT INTO size_charts (code, title, category, unit, tolerance_note, fitting_instructions, guide_image, size_labels_json, tables_json, assigned_collections_json, sort_order, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(code) DO UPDATE SET
+      title=excluded.title, category=excluded.category, unit=excluded.unit,
+      tolerance_note=excluded.tolerance_note, fitting_instructions=excluded.fitting_instructions,
+      guide_image=excluded.guide_image, size_labels_json=excluded.size_labels_json,
+      tables_json=excluded.tables_json, assigned_collections_json=excluded.assigned_collections_json,
+      sort_order=excluded.sort_order, updated_at=excluded.updated_at
+  `).run(
+    code, title, String(c.category || 'Ready to Wear').trim(), String(c.unit || 'Inches').trim(),
+    String(c.tolerance_note || '').trim(), String(c.fitting_instructions || '').trim(),
+    String(c.guide_image || '').trim(), JSON.stringify(labels), JSON.stringify(tables), JSON.stringify(cols),
+    Number(c.sort_order || 1), now
+  );
+  logAudit(db, req.adminSession.user.email, 'size_chart_upsert', 'size_chart', code, { title }, getClientIp(req));
+  res.json({ ok: true, code, sizeCharts: getAllSizeCharts() });
+});
+
+app.delete('/api/admin/size-charts/:code', requireAdmin('products'), (req, res) => {
+  const code = String(req.params.code || '').trim().toUpperCase();
+  db.prepare('DELETE FROM size_charts WHERE code = ?').run(code);
+  db.prepare('UPDATE products SET size_chart_code = NULL WHERE size_chart_code = ?').run(code);
+  logAudit(db, req.adminSession.user.email, 'size_chart_delete', 'size_chart', code, {}, getClientIp(req));
+  res.json({ ok: true });
+});
+
+// Categorized FAQs CRUD + Reordering
+app.get('/api/admin/faqs', requireAdmin('pages'), (req, res) => {
+  res.json({ ok: true, faqs: db.prepare('SELECT * FROM faqs ORDER BY sort_order ASC, id ASC').all() });
+});
+
+app.post('/api/admin/faqs', requireAdmin('pages'), (req, res) => {
+  const f = req.body || {};
+  const question = String(f.question || '').trim();
+  const answer = String(f.answer || '').trim();
+  const category = ['Orders', 'Delivery', 'Payments', 'Size Guide', 'Returns', 'Exchanges'].includes(f.category) ? f.category : 'Orders';
+  if (!question || !answer) return res.status(400).json({ ok: false, error: 'Question and answer are required.' });
+  const now = new Date().toISOString();
+  if (f.id) {
+    db.prepare('UPDATE faqs SET category=?, question=?, answer=?, show_on_pdp=?, visible=?, updated_at=? WHERE id=?')
+      .run(category, question, answer, f.show_on_pdp ? 1 : 0, f.visible === false ? 0 : 1, now, Number(f.id));
+  } else {
+    const maxOrd = db.prepare('SELECT COALESCE(MAX(sort_order), 0) AS m FROM faqs').get().m;
+    db.prepare('INSERT INTO faqs (category, question, answer, sort_order, show_on_pdp, visible, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .run(category, question, answer, maxOrd + 1, f.show_on_pdp ? 1 : 0, f.visible === false ? 0 : 1, now);
+  }
+  logAudit(db, req.adminSession.user.email, f.id ? 'faq_update' : 'faq_create', 'faq', f.id || question, { category }, getClientIp(req));
+  res.json({ ok: true, faqs: db.prepare('SELECT * FROM faqs ORDER BY sort_order ASC, id ASC').all() });
+});
+
+app.post('/api/admin/faqs/:id/reorder', requireAdmin('pages'), (req, res) => {
+  const rows = db.prepare('SELECT id, sort_order FROM faqs ORDER BY sort_order ASC, id ASC').all();
+  const idx = rows.findIndex((r) => r.id === Number(req.params.id));
+  const dir = Number(req.body?.direction || 0);
+  if (idx === -1 || (dir !== -1 && dir !== 1)) return res.status(400).json({ ok: false, error: 'Invalid reorder.' });
+  const targetIdx = idx + dir;
+  if (targetIdx >= 0 && targetIdx < rows.length) {
+    [rows[idx], rows[targetIdx]] = [rows[targetIdx], rows[idx]];
+    rows.forEach((r, i) => db.prepare('UPDATE faqs SET sort_order = ? WHERE id = ?').run(i + 1, r.id));
+  }
+  res.json({ ok: true, faqs: db.prepare('SELECT * FROM faqs ORDER BY sort_order ASC, id ASC').all() });
+});
+
+app.delete('/api/admin/faqs/:id', requireAdmin('pages'), (req, res) => {
+  db.prepare('DELETE FROM faqs WHERE id = ?').run(Number(req.params.id));
+  logAudit(db, req.adminSession.user.email, 'faq_delete', 'faq', req.params.id, {}, getClientIp(req));
   res.json({ ok: true });
 });
 
@@ -1533,6 +1778,14 @@ app.post('/api/admin/config/:key', (req, res) => {
     db.prepare(`
       UPDATE site_config SET draft_json = ?, published_json = CASE WHEN ? THEN ? ELSE published_json END, updated_at = ? WHERE key = ?
     `).run(json, publish ? 1 : 0, json, now, req.params.key);
+    if (req.params.key === 'brand' && publish && existing) {
+      const prevBrand = JSON.parse(existing.published_json || '{}');
+      if (prevBrand.email !== sanitizedDraft.email || prevBrand.address !== sanitizedDraft.address || prevBrand.phone_calls !== sanitizedDraft.phone_calls) {
+        const sp = getPublishedConfig('shipping_payments');
+        syncPolicyDraftsOnBusinessChange(sp, sanitizedDraft, req.adminSession.user.email, false);
+        db.prepare("UPDATE pages SET status = 'review_required', last_updated = ?, updated_at = ? WHERE handle = 'privacy-policy'").run(now.slice(0, 10), now);
+      }
+    }
     logAudit(db, req.adminSession.user.email, publish ? 'config_publish' : 'config_draft', 'config', req.params.key, {}, getClientIp(req));
     res.json({ ok: true });
   });
@@ -1672,13 +1925,32 @@ app.post('/api/admin/payments/config', requireAdmin('shipping'), (req, res) => {
     extensible_methods: Array.isArray(b.extensible_methods) ? b.extensible_methods : (sp.extensible_methods || []),
     delivery_window_local: String(b.delivery_window_local || sp.delivery_window_local || '2–5 working days').trim().slice(0, 60),
     international_delivery_window: String(b.international_delivery_window || sp.international_delivery_window || '5–7 working days').trim().slice(0, 60),
-    international_shipping_note: String(b.international_shipping_note || sp.international_shipping_note || 'International DHL Express (5–7 working days)').trim().slice(0, 120),
+    international_shipping_fee: Math.max(0, Number(b.international_shipping_fee ?? sp.international_shipping_fee ?? 3500)),
+    free_shipping_threshold_pkr: Math.max(0, Number(b.free_shipping_threshold_pkr ?? sp.free_shipping_threshold_pkr ?? 0)),
+    international_shipping_note: `International DHL Express (Rs. ${Math.max(0, Number(b.international_shipping_fee ?? sp.international_shipping_fee ?? 3500)).toLocaleString('en-PK')} · ${String(b.international_delivery_window || sp.international_delivery_window || '5–7 working days').trim()})`,
     exchange_window_days: Math.max(0, Math.min(90, Number(b.exchange_window_days ?? sp.exchange_window_days ?? 7))),
     refund_processing_days: Math.max(1, Math.min(60, Number(b.refund_processing_days ?? sp.refund_processing_days ?? 7))),
     cancellation_window_hours: Math.max(0, Math.min(72, Number(b.cancellation_window_hours ?? sp.cancellation_window_hours ?? 12))),
     damaged_report_hours: Math.max(1, Math.min(168, Number(b.damaged_report_hours ?? sp.damaged_report_hours ?? 48))),
+    policies_pending_review: false,
     policies_owner_confirmed: Boolean(b.policies_owner_confirmed)
   };
+
+  const contractualKeys = [
+    'standard_shipping_fee', 'international_shipping_fee', 'free_shipping_threshold_pkr', 'prepaid_free_shipping',
+    'cod_enabled', 'cod_max_order_pkr', 'delivery_window_local', 'international_delivery_window',
+    'exchange_window_days', 'refund_processing_days', 'cancellation_window_hours', 'damaged_report_hours'
+  ];
+  const contractualChanged = contractualKeys.some((k) => String(sp[k] ?? '') !== String(nextSp[k] ?? ''));
+  let policySyncResult = { synced: [], pendingReview: Boolean(sp.policies_pending_review) };
+  if (contractualChanged || b.approvePolicies) {
+    const approveNow = Boolean(b.approvePolicies);
+    const brand = getPublishedConfig('brand');
+    const synced = syncPolicyDraftsOnBusinessChange(nextSp, brand, req.adminSession.user.email, approveNow);
+    nextSp.policies_pending_review = !approveNow;
+    nextSp.policies_owner_confirmed = approveNow ? true : false;
+    policySyncResult = { synced, pendingReview: nextSp.policies_pending_review };
+  }
 
   const nextSecrets = {
     jazzcash_password: b.secrets?.jazzcash_password ? String(b.secrets.jazzcash_password).trim() : sec.jazzcash_password,
@@ -1692,8 +1964,8 @@ app.post('/api/admin/payments/config', requireAdmin('shipping'), (req, res) => {
   db.prepare("INSERT INTO site_config (key, draft_json, published_json, updated_at) VALUES ('payment_secrets', ?, ?, ?) ON CONFLICT(key) DO UPDATE SET draft_json=excluded.draft_json, published_json=excluded.published_json, updated_at=excluded.updated_at")
     .run(secJson, secJson, now);
 
-  logAudit(db, req.adminSession.user.email, 'payment_settings_updated', 'config', 'shipping_payments', { cod: nextSp.cod_enabled, jazzcash: nextSp.jazzcash.enabled, card: nextSp.card.enabled, manual: nextSp.manual_transfer.enabled }, getClientIp(req));
-  res.json({ ok: true, ...getMaskedPaymentStatus() });
+  logAudit(db, req.adminSession.user.email, 'payment_settings_updated', 'config', 'shipping_payments', { cod: nextSp.cod_enabled, jazzcash: nextSp.jazzcash.enabled, card: nextSp.card.enabled, manual: nextSp.manual_transfer.enabled, policySyncResult }, getClientIp(req));
+  res.json({ ok: true, policySyncResult, ...getMaskedPaymentStatus() });
 });
 
 app.get('/api/admin/payments/transactions', requireAdmin('orders_read'), (req, res) => {
@@ -1928,7 +2200,8 @@ app.get('/pages/:slug', async (req, res, next) => {
       'faqs': 'page.faqs.json',
       '__fabric_template__': 'page.fabric.json',
       'track-order': 'page.order-tracking.json',
-      'wishlist': 'page.wishlist.json'
+      'wishlist': 'page.wishlist.json',
+      'size-guide': 'page.size-guide.json'
     };
     if (tplMap[mappedSlug]) {
       return res.send(await renderTemplate(tplMap[mappedSlug], { page_title: rawSlug.replace(/-/g, ' ') }));
@@ -1936,7 +2209,11 @@ app.get('/pages/:slug', async (req, res, next) => {
 
     const pg = db.prepare('SELECT * FROM pages WHERE handle = ? AND visible = 1').get(mappedSlug);
     if (pg) {
-      const content = JSON.parse(pg.published_json || '{}');
+      const sp = getPublishedConfig('shipping_payments');
+      const brand = getPublishedConfig('brand');
+      const rawContent = JSON.parse(pg.published_json || '{}');
+      const isContractualPolicy = ['shipping-policy', 'exchange-return-policy', 'payment-policy', 'terms-conditions', 'privacy-policy'].includes(pg.handle);
+      const content = isContractualPolicy ? rawContent : resolvePageContentTokens(rawContent, sp, brand);
       if (pg.handle === 'privacy-policy' || pg.template_suffix === 'privacy') {
         return res.send(await renderTemplate('page.privacy.json', {
           page: {
@@ -1949,8 +2226,9 @@ app.get('/pages/:slug', async (req, res, next) => {
           page_title: pg.title
         }));
       }
-      const htmlBody = (content.intro ? `<p>${content.intro}</p>` : '') +
-        (content.sections || []).map((s) => `<h2>${s.heading}</h2>${s.body}`).join('');
+      const dateBar = pg.last_updated ? `<p style="font-size:12.5px;color:var(--z-ink-body);margin-top:-6px;margin-bottom:18px;">${pg.effective_date ? `Effective: ${pg.effective_date} &bull; ` : ''}Last Reviewed: ${pg.last_updated}</p>` : '';
+      const htmlBody = dateBar + (content.intro ? `<p>${content.intro}</p>` : '') +
+        (content.sections || []).map((s) => `<h2 id="${escHtml(s.id || '')}">${s.heading}</h2>${s.body}`).join('');
       return res.send(await renderTemplate('page.json', {
         page: { title: pg.title, content: htmlBody },
         page_title: pg.title
@@ -2467,7 +2745,7 @@ app.get('/checkout', (req, res) => {
           <h2 style="margin:18px 0 10px;font-size:19px;">Payment Method</h2>
           ${paymentOptionsHtml.join('') || '<p class="chk-err" style="display:block;">No payment method is currently enabled by the store owner.</p>'}
           <p style="margin:4px 0 18px;font-size:12.5px;color:#555;line-height:1.5;">
-            All totals, coupons, shipping fees, and COD caps (&lt; Rs. ${quote.codCap.toLocaleString('en-PK')}) are enforced authoritatively on the server. Unchecked consent boxes never auto-opt you into promotional messages.
+            Domestic shipping: <strong>${Number(sp.standard_shipping_fee ?? 150) === 0 ? 'FREE' : 'Rs. ' + Number(sp.standard_shipping_fee ?? 150).toLocaleString('en-PK')}</strong>${Number(sp.free_shipping_threshold_pkr || 0) > 0 ? ` (FREE at Rs. ${Number(sp.free_shipping_threshold_pkr).toLocaleString('en-PK')}+)` : ''}${sp.prepaid_free_shipping ? ' (FREE on prepaid online orders)' : ''} &bull; International: <strong>Rs. ${Number(sp.international_shipping_fee ?? 3500).toLocaleString('en-PK')}</strong> &bull; COD limit &lt; Rs. ${quote.codCap.toLocaleString('en-PK')}. Unchecked consent boxes never auto-opt you into promotional messages.
           </p>
           <button type="submit" class="btn-black" id="chk-submit-btn">Complete order &bull; Rs. <span id="btn-tot">${quote.totalAmount.toLocaleString('en-PK')}</span></button>
           <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:#555;">

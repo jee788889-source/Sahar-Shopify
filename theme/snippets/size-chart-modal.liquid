@@ -1,47 +1,79 @@
+{%- liquid
+  assign modal_chart = product.size_chart
+  if modal_chart == blank and product.metafields.needle_touch.size_chart_data != blank
+    assign modal_chart = product.metafields.needle_touch.size_chart_data.value | default: product.metafields.needle_touch.size_chart_data
+  endif
+-%}
 <div class="z-modal" id="z-size-chart-modal" role="dialog" aria-modal="true" aria-labelledby="z-size-chart-title" aria-hidden="true">
-  <div class="z-modal__dialog" style="width: min(720px, 100%); padding: 28px;">
+  <div class="z-modal__dialog" style="width: min(740px, 100%); padding: 28px;">
     <button type="button" class="z-modal__close" data-close-modal="z-size-chart-modal" aria-label="{{ 'general.accessibility.close' | t }}">
       {%- render 'icons', icon: 'close' -%}
     </button>
-    <h2 id="z-size-chart-title" style="font-size: 24px; margin-bottom: 6px;">Ready-to-Wear Size Guide</h2>
-    <p style="font-size: 13px; color: var(--z-ink-body); margin-bottom: 18px;">Garment measurements in inches. Allow +/- 0.5 inch tailoring tolerance.</p>
 
-    <h3 style="font-size: 16px; font-weight: 600; font-family: var(--z-font-body); margin-bottom: 8px;">Shirt Measurements (Inches)</h3>
-    <table class="z-info-table" style="margin-bottom: 20px;">
-      <thead>
-        <tr>
-          <th>Measurement</th>
-          <th>XS</th>
-          <th>S</th>
-          <th>M</th>
-          <th>L</th>
-          <th>XL</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Chest</td><td>18.5</td><td>19.5</td><td>21.0</td><td>22.5</td><td>24.0</td></tr>
-        <tr><td>Shoulder</td><td>14.0</td><td>14.5</td><td>15.0</td><td>15.75</td><td>16.5</td></tr>
-        <tr><td>Sleeve Length</td><td>21.0</td><td>21.5</td><td>22.0</td><td>22.5</td><td>23.0</td></tr>
-        <tr><td>Shirt Length</td><td>37.0</td><td>37.5</td><td>38.5</td><td>39.5</td><td>40.5</td></tr>
-      </tbody>
-    </table>
+    {%- if modal_chart != blank -%}
+      <h2 id="z-size-chart-title" style="font-size: 24px; margin-bottom: 6px;">{{ modal_chart.title }}</h2>
+      <p style="font-size: 13px; color: var(--z-ink-body); margin-bottom: 16px;">
+        {%- if modal_chart.tolerance_note != blank -%}
+          {{ modal_chart.tolerance_note }}
+        {%- else -%}
+          Garment measurements in {{ modal_chart.unit | default: 'Inches' }}.
+        {%- endif -%}
+      </p>
 
-    <h3 style="font-size: 16px; font-weight: 600; font-family: var(--z-font-body); margin-bottom: 8px;">Trouser / Culottes Measurements (Inches)</h3>
-    <table class="z-info-table">
-      <thead>
-        <tr>
-          <th>Measurement</th>
-          <th>XS</th>
-          <th>S</th>
-          <th>M</th>
-          <th>L</th>
-          <th>XL</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Waist (Relaxed)</td><td>13.0</td><td>14.0</td><td>15.0</td><td>16.5</td><td>18.0</td></tr>
-        <tr><td>Length</td><td>37.0</td><td>37.5</td><td>38.0</td><td>38.5</td><td>39.0</td></tr>
-      </tbody>
-    </table>
+      {%- if modal_chart.guide_image != blank -%}
+        <img src="{{ modal_chart.guide_image | escape }}" alt="{{ modal_chart.title | escape }}" width="600" height="400" style="max-width: 300px; width: 100%; height: auto; margin-bottom: 14px; border: 1px solid #eee;" loading="lazy">
+      {%- endif -%}
+
+      {%- for tbl in modal_chart.tables -%}
+        {%- if tbl.heading != blank -%}
+          <h3 style="font-size: 16px; font-weight: 600; font-family: var(--z-font-body); margin: 12px 0 8px;">{{ tbl.heading }} ({{ modal_chart.unit | default: 'Inches' }})</h3>
+        {%- endif -%}
+        <div style="overflow-x: auto;">
+          <table class="z-info-table" style="margin-bottom: 18px;">
+            <thead>
+              <tr>
+                <th>Measurement</th>
+                {%- for lbl in modal_chart.size_labels -%}
+                  <th>{{ lbl }}</th>
+                {%- endfor -%}
+              </tr>
+            </thead>
+            <tbody>
+              {%- for row in tbl.rows -%}
+                <tr>
+                  <td>{{ row.label }}</td>
+                  {%- for val in row.values -%}
+                    <td>{{ val }}</td>
+                  {%- endfor -%}
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      {%- endfor -%}
+
+      {%- if modal_chart.fitting_instructions != blank -%}
+        <div style="background: var(--z-surface-soft); padding: 12px 14px; font-size: 13px; line-height: 1.55;">
+          <strong>Fitting Instructions:</strong> {{ modal_chart.fitting_instructions }}
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <h2 id="z-size-chart-title" style="font-size: 24px; margin-bottom: 6px;">{{ settings.default_size_chart_title | default: 'Ready-to-Wear Size Guide' }}</h2>
+      <p style="font-size: 13px; color: var(--z-ink-body); margin-bottom: 18px;">Garment measurements in inches. Allow +/- 0.5 inch tailoring tolerance.</p>
+      <div style="overflow-x: auto;">
+        <table class="z-info-table" style="margin-bottom: 16px;">
+          <thead>
+            <tr><th>Measurement</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Chest</td><td>18.5</td><td>19.5</td><td>21.0</td><td>22.5</td><td>24.0</td></tr>
+            <tr><td>Shoulder</td><td>14.0</td><td>14.5</td><td>15.0</td><td>15.75</td><td>16.5</td></tr>
+            <tr><td>Sleeve Length</td><td>21.0</td><td>21.5</td><td>22.0</td><td>22.5</td><td>23.0</td></tr>
+            <tr><td>Shirt Length</td><td>37.0</td><td>37.5</td><td>38.5</td><td>39.5</td><td>40.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 12.5px; color: var(--z-ink-body); margin: 0;">View all category charts on the <a href="/pages/size-guide" style="text-decoration: underline;">Size Guide page</a>.</p>
+    {%- endif -%}
   </div>
 </div>

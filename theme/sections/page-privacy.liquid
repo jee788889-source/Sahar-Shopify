@@ -4,7 +4,7 @@
     <p style="margin: 8px 0 0; font-size: 13px; color: var(--z-ink-body);">
       {%- if page.effective_date != blank -%}Effective: {{ page.effective_date }}{%- endif -%}
       {%- if page.effective_date != blank and page.last_updated != blank -%} &bull; {%- endif -%}
-      {%- if page.last_updated != blank -%}Last Updated: {{ page.last_updated }}{%- endif -%}
+      {%- if page.last_updated != blank -%}Last Reviewed: {{ page.last_updated }}{%- endif -%}
     </p>
   {%- endif -%}
 </div>

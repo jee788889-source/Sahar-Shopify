@@ -72,7 +72,7 @@
   {%- section 'newsletter-modal' -%}
   {%- section 'mobile-bottom-bar' -%}
 
-  {%- render 'size-chart-modal' -%}
+  {%- render 'size-chart-modal', product: product -%}
 
   {%- if settings.show_currency_pill -%}
     <button type="button" class="z-float-currency" data-currency-info aria-label="Store Currency: PKR">

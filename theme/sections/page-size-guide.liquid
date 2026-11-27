@@ -1,0 +1,85 @@
+<div class="z-page-banner">
+  <h1>{{ section.settings.heading | default: page.title | default: 'Size Guide' }}</h1>
+</div>
+<section class="z-container" style="padding-bottom: 72px;">
+  <div style="max-width: 920px; margin: 0 auto;">
+    {%- if section.settings.intro_text != blank -%}
+      <p style="font-size: 15px; line-height: 1.65; color: var(--z-ink-body); margin-bottom: 28px;">
+        {{ section.settings.intro_text }}
+      </p>
+    {%- endif -%}
+
+    {%- if all_size_charts != blank and all_size_charts.size > 0 -%}
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px;">
+        {%- for chart in all_size_charts -%}
+          <div style="border: 1px solid var(--z-border); padding: 20px; background: #fff; min-width: 0; max-width: 100%; box-sizing: border-box;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+              <h2 style="margin: 0; font-size: 24px;">{{ chart.title }}</h2>
+              <span style="font-size: 12px; color: var(--z-ink-body); text-transform: uppercase; letter-spacing: 0.06em;">{{ chart.category }} &bull; {{ chart.unit }}</span>
+            </div>
+            {%- if chart.tolerance_note != blank -%}
+              <p style="font-size: 13px; color: var(--z-ink-body); margin-bottom: 14px;">{{ chart.tolerance_note }}</p>
+            {%- endif -%}
+            {%- if chart.guide_image != blank -%}
+              <img src="{{ chart.guide_image | escape }}" alt="{{ chart.title | escape }} measurement guide" width="600" height="400" style="max-width: 360px; width: 100%; height: auto; margin-bottom: 16px; border: 1px solid #eee;" loading="lazy">
+            {%- endif -%}
+
+            {%- for tbl in chart.tables -%}
+              {%- if tbl.heading != blank -%}
+                <h3 style="font-size: 16px; font-weight: 600; font-family: var(--z-font-body); margin: 14px 0 8px;">{{ tbl.heading }} ({{ chart.unit }})</h3>
+              {%- endif -%}
+              <div style="overflow-x: auto;">
+                <table class="z-info-table" style="margin-bottom: 16px;">
+                  <thead>
+                    <tr>
+                      <th>Measurement</th>
+                      {%- for lbl in chart.size_labels -%}
+                        <th>{{ lbl }}</th>
+                      {%- endfor -%}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {%- for row in tbl.rows -%}
+                      <tr>
+                        <td>{{ row.label }}</td>
+                        {%- for val in row.values -%}
+                          <td>{{ val }}</td>
+                        {%- endfor -%}
+                      </tr>
+                    {%- endfor -%}
+                  </tbody>
+                </table>
+              </div>
+            {%- endfor -%}
+
+            {%- if chart.fitting_instructions != blank -%}
+              <div style="background: var(--z-surface-soft); padding: 12px 14px; font-size: 13px; line-height: 1.55;">
+                <strong>Fitting Instructions:</strong> {{ chart.fitting_instructions }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- elsif page.content != blank -%}
+      <div class="z-prose">{{ page.content }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.support_note != blank -%}
+      <div style="margin-top: 28px; padding: 18px; background: var(--z-surface-warm); font-size: 13.5px;">
+        {{ section.settings.support_note }}
+        <a href="/pages/contact-us" style="text-decoration: underline; margin-left: 6px;">Contact Concierge ({{ settings.support_email | default: 'concierge@needletouch.pk' }})</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Size Guide Page",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Page Heading", "default": "Size Guide" },
+    { "type": "textarea", "id": "intro_text", "label": "Introduction", "default": "Compare garment measurements below against a well-fitting piece from your wardrobe. Unstitched suits include generous fabric yardage for custom tailoring." },
+    { "type": "text", "id": "support_note", "label": "Concierge Fit Help Note", "default": "Need personalized sizing advice before ordering?" }
+  ]
+}
+{% endschema %}
