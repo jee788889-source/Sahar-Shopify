@@ -964,6 +964,15 @@
   border-left: 1px solid #d4d4d4;
   padding-left: 16px;
 }
+.z-footer__dev-credit a {
+  color: var(--z-ink-dark);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.z-footer__dev-credit a:hover {
+  color: var(--z-ink-primary);
+}
 @media (max-width: 600px) {
   .z-footer__dev-credit {
     border-left: 0;

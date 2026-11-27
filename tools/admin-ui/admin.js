@@ -1156,7 +1156,8 @@
 
   function renderBrand() {
     const b = state.brand.draft;
-    const igHandle = b.instagram_username || String(b.instagram_url || '').replace(/^https?:\/\/(www\.)?instagram\.com\/([^/?#]+).*$/i, '$2') || 'itx._.mian.ali';
+    const igHandle = String(b.instagram_username || '').replace(/^@/, '') || (b.instagram_url ? String(b.instagram_url).replace(/^https?:\/\/(www\.)?instagram\.com\/([^/?#]+).*$/i, '$2') : '');
+    const generatedIgUrl = igHandle ? `https://www.instagram.com/${igHandle}/` : '';
     $('#ad-content').innerHTML = `
       <div class="ad-card">
         <h3 style="margin-top:0;">Official Brand Identity, Website Title &amp; Social Profiles</h3>
@@ -1193,26 +1194,27 @@
           <label><input type="checkbox" id="br-cust-ver" ${b.require_email_verification !== false ? 'checked' : ''}> Show Shopify Email Verification / Password Reset Prompts</label>
         </div>
 
-        <h4 style="margin:18px 0 8px;">Social Media Profiles (blank URLs stay hidden on storefront)</h4>
+        <h4 style="margin:18px 0 8px;">Store &amp; Owner Social Profiles (blank URLs stay hidden on storefront)</h4>
         <div class="ad-grid-2">
-          <div class="ad-field"><label>Instagram Username (without @)</label><input id="br-ig-user" value="${esc(igHandle)}" placeholder="itx._.mian.ali"></div>
-          <div class="ad-field"><label>Instagram URL (auto-updated from username if cleared)</label><input type="url" id="br-ig" value="${esc(b.instagram_url || '')}" placeholder="https://www.instagram.com/itx._.mian.ali/"></div>
+          <div class="ad-field"><label>Owner Instagram Username (without @)</label><input id="br-ig-user" value="${esc(igHandle)}" placeholder="e.g. needletouch.pk"></div>
+          <div class="ad-field"><label>Owner Instagram URL (generated automatically from username)</label><input type="url" id="br-ig" value="${esc(generatedIgUrl)}" readonly style="background:#f8f8f8;color:#555;" placeholder="https://www.instagram.com/yourhandle/"></div>
           <div class="ad-field"><label>Facebook URL (https://...)</label><input type="url" id="br-fb" value="${esc(b.facebook_url || '')}" placeholder="https://facebook.com/yourpage"></div>
           <div class="ad-field"><label>TikTok URL (https://...)</label><input type="url" id="br-tt" value="${esc(b.tiktok_url || '')}" placeholder="https://tiktok.com/@yourhandle"></div>
           <div class="ad-field"><label>Pinterest URL (https://...)</label><input type="url" id="br-pi" value="${esc(b.pinterest_url || '')}" placeholder="https://pinterest.com/yourbrand"></div>
           <div class="ad-field"><label>YouTube URL (https://...)</label><input type="url" id="br-yt" value="${esc(b.youtube_url || '')}" placeholder="https://youtube.com/@yourchannel"></div>
         </div>
+        <p style="font-size:12px;color:#666;margin:4px 0 14px;">Permanent Developer Attribution in footer (<strong>Developed by Ali Hamza &middot; @itx._.mian.ali</strong>) is locked and never affected by Owner Instagram changes.</p>
         <button class="ad-btn" id="br-save">Save &amp; Publish Branding</button>
       </div>
     `;
     const igUserEl = $('#br-ig-user');
     const igUrlEl = $('#br-ig');
     igUserEl.oninput = () => {
-      const clean = igUserEl.value.trim().replace(/^@/, '');
-      if (clean) igUrlEl.value = `https://www.instagram.com/${clean}/`;
+      const clean = igUserEl.value.trim().replace(/^@/, '').replace(/[^a-zA-Z0-9._]/g, '');
+      igUrlEl.value = clean ? `https://www.instagram.com/${clean}/` : '';
     };
     $('#br-save').onclick = async () => {
-      const cleanIgUser = igUserEl.value.trim().replace(/^@/, '');
+      const cleanIgUser = igUserEl.value.trim().replace(/^@/, '').replace(/[^a-zA-Z0-9._]/g, '');
       Object.assign(b, {
         brand_name: $('#br-name').value.trim(),
         website_name: $('#br-site').value.trim() || $('#br-name').value.trim(),
@@ -1224,12 +1226,15 @@
         phone_calls: $('#br-ph').value.trim(), address: $('#br-addr').value.trim(),
         logo_light: $('#br-ll').value.trim(), logo_dark: $('#br-ld').value.trim(),
         instagram_username: cleanIgUser,
-        instagram_url: igUrlEl.value.trim() || (cleanIgUser ? `https://www.instagram.com/${cleanIgUser}/` : ''),
+        instagram_url: cleanIgUser ? `https://www.instagram.com/${cleanIgUser}/` : '',
         facebook_url: $('#br-fb').value.trim(),
         tiktok_url: $('#br-tt').value.trim(), pinterest_url: $('#br-pi').value.trim(),
         youtube_url: $('#br-yt').value.trim()
       });
       delete b.developer_attribution;
+      delete b.developer_instagram;
+      delete b.developer_instagram_url;
+      delete b.developer_instagram_username;
       try {
         await api('/api/admin/config/brand', { method: 'POST', body: JSON.stringify({ draft: b, publish: true }) });
         toast('Brand, Website Name, WhatsApp & Social settings published live!');

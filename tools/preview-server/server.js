@@ -682,6 +682,11 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
     ORDER BY id DESC LIMIT 12
   `).all();
 
+  const ownerIgUser = String(brand.instagram_username || '').trim().replace(/^@/, '').replace(/[^a-zA-Z0-9._]/g, '');
+  const ownerIgUrl = ownerIgUser
+    ? `https://www.instagram.com/${ownerIgUser}/`
+    : (validateSafeHttpUrl(brand.instagram_url) || '');
+
   const mergedSettings = {
     ...baseSettings,
     brand_name: brand.brand_name || 'Needle Touch',
@@ -697,8 +702,10 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
     phone_calls: brand.phone_calls || baseSettings.phone_calls,
     support_email: brand.email || baseSettings.support_email,
     developer_attribution: 'Developed by Ali Hamza',
-    instagram_username: String(brand.instagram_username || 'itx._.mian.ali').replace(/^@/, ''),
-    instagram_url: validateSafeHttpUrl(brand.instagram_url) || '',
+    developer_instagram_username: 'itx._.mian.ali',
+    developer_instagram_url: 'https://www.instagram.com/itx._.mian.ali/',
+    instagram_username: ownerIgUser,
+    instagram_url: ownerIgUrl,
     facebook_url: validateSafeHttpUrl(brand.facebook_url) || '',
     tiktok_url: validateSafeHttpUrl(brand.tiktok_url) || '',
     pinterest_url: validateSafeHttpUrl(brand.pinterest_url) || '',
@@ -711,7 +718,7 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
 
   const siteTitle = brand.website_name || brand.brand_name || 'Needle Touch';
   const baseCtx = {
-    shop: { name: siteTitle, url: `http://localhost:${PORT}`, description: brand.tagline || '' },
+    shop: { name: siteTitle, url: `http://localhost:${PORT}`, description: brand.tagline || '', standalone_runtime: true },
     store_reviews: storeReviews,
     request: { locale: { iso_code: 'en' } },
     current_page: 1,
@@ -1488,13 +1495,14 @@ app.post('/api/admin/config/:key', (req, res) => {
 
     if (req.params.key === 'brand') {
       delete sanitizedDraft.developer_attribution;
+      delete sanitizedDraft.developer_instagram;
+      delete sanitizedDraft.developer_instagram_url;
+      delete sanitizedDraft.developer_instagram_username;
       sanitizedDraft.brand_name = String(sanitizedDraft.brand_name || 'Needle Touch').trim().slice(0, 80);
       sanitizedDraft.website_name = String(sanitizedDraft.website_name || sanitizedDraft.brand_name || 'Needle Touch').trim().slice(0, 80);
       const rawIgUser = String(sanitizedDraft.instagram_username || '').trim().replace(/^@/, '').replace(/[^a-zA-Z0-9._]/g, '');
       sanitizedDraft.instagram_username = rawIgUser;
-      if (rawIgUser && !sanitizedDraft.instagram_url) {
-        sanitizedDraft.instagram_url = `https://www.instagram.com/${rawIgUser}/`;
-      }
+      sanitizedDraft.instagram_url = rawIgUser ? `https://www.instagram.com/${rawIgUser}/` : '';
       for (const socialKey of ['instagram_url', 'facebook_url', 'tiktok_url', 'pinterest_url', 'youtube_url', 'shopify_customer_account_url']) {
         if (sanitizedDraft[socialKey]) {
           const valid = validateSafeHttpUrl(sanitizedDraft[socialKey]);
@@ -2460,6 +2468,10 @@ app.get('/checkout', (req, res) => {
         </div>
       </div>
     </main>
+    <footer style="max-width:1120px;margin:0 auto;padding:14px 16px;border-top:1px solid #e5e5e5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:12px;color:#666;">
+      <span>&copy; ${new Date().getFullYear()} ${escHtml(brand.brand_name || 'Needle Touch')}. All rights reserved.</span>
+      <span>Developed by Ali Hamza &middot; <a href="https://www.instagram.com/itx._.mian.ali/" target="_blank" rel="noopener noreferrer" style="color:#111;text-decoration:underline;">@itx._.mian.ali</a></span>
+    </footer>
     <script>
       const idempotencyKey = ${JSON.stringify(idemp)};
       let currentCode = ${JSON.stringify(quote.appliedCode)};
@@ -2989,6 +3001,10 @@ app.get('/orders/confirmation/:orderNumber', (req, res) => {
         <a href="/pages/track-order" style="border:1px solid #000;color:#000;padding:12px 24px;text-decoration:none;font-size:14px;">Track Order</a>
       </div>
     </main>
+    <footer style="max-width:740px;margin:16px auto 0;padding:12px 4px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:12px;color:#666;">
+      <span>&copy; ${new Date().getFullYear()} ${escHtml(brand.brand_name || 'Needle Touch')}. All rights reserved.</span>
+      <span>Developed by Ali Hamza &middot; <a href="https://www.instagram.com/itx._.mian.ali/" target="_blank" rel="noopener noreferrer" style="color:#111;text-decoration:underline;">@itx._.mian.ali</a></span>
+    </footer>
   </body></html>`);
 });
 

@@ -458,6 +458,23 @@
       if (!sel) return;
       const line = Number(sel.dataset.cartVariantLine);
       const nextVariantId = Number(sel.value);
+      if (!cfg.standaloneApi) {
+        const row = sel.closest('tr');
+        const qtySpan = row?.querySelector('.z-qty-mini span');
+        const qty = Math.max(1, Number(qtySpan?.textContent || 1));
+        await fetch('/cart/change.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ line, quantity: 0 })
+        });
+        await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ id: nextVariantId, quantity: qty })
+        });
+        window.location.reload();
+        return;
+      }
       const r = await fetch('/cart/replace-variant.js', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -473,6 +490,14 @@
 
     // Cart page coupon preview & apply
     const refreshCartQuote = async (code) => {
+      const msg = $('#z-cart-coupon-msg');
+      if (!cfg.standaloneApi) {
+        if (msg) {
+          msg.style.color = 'var(--z-ink-body)';
+          msg.textContent = code ? `Discount code ${code} saved for Shopify Checkout.` : '';
+        }
+        return;
+      }
       const r = await fetch('/api/cart/quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -480,7 +505,6 @@
       });
       if (!r.ok) return;
       const q = await r.json();
-      const msg = $('#z-cart-coupon-msg');
       const dRow = $('#z-cart-page-disc-row');
       if ($('#z-cart-page-sub')) $('#z-cart-page-sub').textContent = formatPKR(q.subtotalPkr * 100);
       if (q.discountAmount > 0) {
@@ -1020,6 +1044,14 @@
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const st = form.querySelector('.z-review-status');
+        if (!cfg.standaloneApi) {
+          if (st) {
+            st.style.display = 'block';
+            st.style.color = 'var(--z-ink-body)';
+            st.textContent = 'Connect your Shopify Product Reviews app block in Theme Editor to collect store reviews.';
+          }
+          return;
+        }
         const fd = new FormData(form);
         const productHandle = form.getAttribute('data-review-form') || '';
         try {
@@ -1068,9 +1100,10 @@
       });
     });
 
-    // Contact form (persists inquiry to server or Shopify contact)
+    // Contact form (persists inquiry to server on standalone runtime or native Shopify POST /contact)
     $$('[data-contact-form], form[action*="contact"]').forEach((form) => {
       if (form.hasAttribute('data-newsletter-form')) return;
+      if (!cfg.standaloneApi) return;
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const st = form.querySelector('.z-contact-status');
@@ -1112,6 +1145,10 @@
       const box = $('#z-track-result');
       if (!box) return;
       box.style.display = 'block';
+      if (!cfg.standaloneApi) {
+        box.innerHTML = 'For Shopify store orders, please sign in to <a href="/account" style="text-decoration:underline;font-weight:600;">Customer Account</a> or open the courier tracking link in your Shopify order confirmation email.';
+        return;
+      }
       box.innerHTML = 'Checking verified order records...';
       try {
         const res = await fetch(`/api/orders/track?orderNumber=${encodeURIComponent(id)}&email=${encodeURIComponent(email)}`, {

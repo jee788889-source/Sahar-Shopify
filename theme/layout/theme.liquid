@@ -102,6 +102,7 @@
       },
       currency: {{ cart.currency.iso_code | default: 'PKR' | json }},
       whatsapp: {{ settings.whatsapp_number | default: '923000004120' | json }},
+      standaloneApi: {{ shop.standalone_runtime | default: false | json }},
       enableTerms: {{ settings.enable_cart_terms | default: true | json }},
       showNewsletterModal: {{ settings.show_newsletter_modal | default: true | json }}
     };

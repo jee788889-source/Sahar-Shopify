@@ -27,7 +27,7 @@
           <textarea id="ContactMsg" name="contact[body]" rows="4" required></textarea>
         </div>
         <button type="submit" class="z-btn z-btn--primary z-btn--full">Send Message</button>
-        <div class="z-contact-status" style="margin-top: 12px; font-size: 13px; color: var(--z-success); display: none;">
+        <div class="z-contact-status" style="margin-top: 12px; font-size: 13px; color: var(--z-success); {% if form.posted_successfully? %}display: block;{% else %}display: none;{% endif %}">
           Thank you. Our client concierge team has received your inquiry.
         </div>
       </div>

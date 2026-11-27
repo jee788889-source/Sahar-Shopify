@@ -28,6 +28,7 @@
     {%- endunless -%}
 
     <div id="z-login-pane">
+      {%- if cust_csrf != blank -%}
       <form method="post" action="/account/authorize">
         <input type="hidden" name="csrf_token" value="{{ cust_csrf | escape }}">
         <div class="z-field">
@@ -36,6 +37,9 @@
         </div>
         <button type="submit" class="z-btn z-btn--primary z-btn--full">Continue with Email Verification Code</button>
       </form>
+      {%- else -%}
+        <a href="{{ routes.account_login_url | default: '/customer_authentication/login' }}" class="z-btn z-btn--primary z-btn--full">Continue with Shopify Customer Account</a>
+      {%- endif -%}
       <div style="margin-top: 18px; display: flex; justify-content: space-between; font-size: 13px; gap: 10px; flex-wrap: wrap;">
         <a href="{{ routes.account_register_url | default: '/account/register' }}" style="text-decoration: underline;">New customer? Create account with email</a>
         <a href="/pages/track-order" style="text-decoration: underline;">Track Order</a>

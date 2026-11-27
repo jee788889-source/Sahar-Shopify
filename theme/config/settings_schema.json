@@ -212,13 +212,13 @@
       {
         "type": "text",
         "id": "instagram_username",
-        "label": "Instagram Username (without @)",
-        "default": "itx._.mian.ali"
+        "label": "Owner Instagram Username (without @)",
+        "default": ""
       },
       {
         "type": "text",
         "id": "instagram_url",
-        "label": "Instagram URL"
+        "label": "Owner Instagram URL (optional)"
       },
       {
         "type": "text",

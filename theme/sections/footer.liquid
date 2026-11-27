@@ -45,11 +45,17 @@
           <li class="z-footer__care-item">
             <a href="mailto:{{ settings.support_email | default: 'concierge@needletouch.pk' }}">{{ settings.support_email | default: 'concierge@needletouch.pk' }}</a>
           </li>
-          {%- if settings.instagram_url != blank or settings.facebook_url != blank or settings.tiktok_url != blank or settings.pinterest_url != blank or settings.youtube_url != blank -%}
+          {%- liquid
+            assign owner_ig_user = settings.instagram_username | strip | remove_first: '@'
+            assign owner_ig_url = settings.instagram_url
+            if owner_ig_url == blank and owner_ig_user != blank
+              assign owner_ig_url = 'https://www.instagram.com/' | append: owner_ig_user | append: '/'
+            endif
+          -%}
+          {%- if owner_ig_url != blank or settings.facebook_url != blank or settings.tiktok_url != blank or settings.pinterest_url != blank or settings.youtube_url != blank -%}
           <li class="z-footer__socials">
-            {%- if settings.instagram_url != blank -%}
-              {%- assign ig_user = settings.instagram_username | default: 'itx._.mian.ali' -%}
-              <a href="{{ settings.instagram_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram (@{{ ig_user | escape }})" title="@{{ ig_user | escape }}">{%- render 'icons', icon: 'instagram' -%}</a>
+            {%- if owner_ig_url != blank -%}
+              <a href="{{ owner_ig_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram{% if owner_ig_user != blank %} (@{{ owner_ig_user | escape }}){% endif %}"{% if owner_ig_user != blank %} title="@{{ owner_ig_user | escape }}"{% endif %}>{%- render 'icons', icon: 'instagram' -%}</a>
             {%- endif -%}
             {%- if settings.facebook_url != blank -%}
               <a href="{{ settings.facebook_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{%- render 'icons', icon: 'facebook' -%}</a>
@@ -90,7 +96,7 @@
       </div>
       <div class="z-footer__legal-row">
         <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: 'Needle Touch' }}. All rights reserved.</span>
-        <span class="z-footer__dev-credit">Developed by Ali Hamza</span>
+        <span class="z-footer__dev-credit">Developed by Ali Hamza &middot; <a href="https://www.instagram.com/itx._.mian.ali/" target="_blank" rel="noopener noreferrer" aria-label="Developer Instagram @itx._.mian.ali">@itx._.mian.ali</a></span>
       </div>
     </div>
   </div>
