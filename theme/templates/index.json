@@ -7,6 +7,8 @@
           "type": "slide",
           "settings": {
             "fallback_asset": "hero-khaddar-coords.webp",
+            "mobile_fallback_asset": "hero-khaddar-coords-mob.webp",
+            "hide_text_overlay": true,
             "title": "PRET",
             "script_subtitle": "Essentials",
             "caption": "EMBROIDERED KHADDAR CO-ORDS",
@@ -18,6 +20,8 @@
           "type": "slide",
           "settings": {
             "fallback_asset": "hero-winter-edit.webp",
+            "mobile_fallback_asset": "hero-winter-edit-mob.webp",
+            "hide_text_overlay": true,
             "title": "WINTER '26",
             "script_subtitle": "Embroidered Edit",
             "caption": "SHAWL & KHADDAR THREE-PIECE",
@@ -29,6 +33,8 @@
           "type": "slide",
           "settings": {
             "fallback_asset": "hero-solid-crepe.webp",
+            "mobile_fallback_asset": "hero-solid-crepe-mob.webp",
+            "hide_text_overlay": true,
             "title": "SOLID CREPE",
             "script_subtitle": "Minimalist Pret",
             "caption": "SOLIDS | 2 PIECE",
@@ -136,19 +142,16 @@
       "type": "editorial-full-banner",
       "settings": {
         "fallback_asset": "hero-occasion-wear.webp",
-        "title": "OCCASION WEAR BY NEEDLE TOUCH",
+        "title": "OCCASION WEAR",
+        "hide_text_overlay": true,
         "cta_label": "SHOP NOW",
         "link": "/collections/occasion-wear"
       }
     },
     "customer_reviews": {
       "type": "customer-reviews",
-      "blocks": {
-        "r1": { "type": "review", "settings": { "author": "Ayesha K.", "quote": "The khaddar texture and tonal embroidery on the Neelum co-ord feel truly boutique. Zero shrinkage after wash.", "rating": 5 } },
-        "r2": { "type": "review", "settings": { "author": "Mahnoor R.", "quote": "Ordered Noorani for a dholki in Islamabad—delivered in 3 days and the organza drape looks effortless.", "rating": 5 } },
-        "r3": { "type": "review", "settings": { "author": "Sana T.", "quote": "Love how true-to-size the Ready-to-Wear cuts are. The Sage Crepe set is my new travel staple.", "rating": 5 } }
-      },
-      "block_order": ["r1", "r2", "r3"],
+      "blocks": {},
+      "block_order": [],
       "settings": {
         "heading": "Customer Reviews"
       }

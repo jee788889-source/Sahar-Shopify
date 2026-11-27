@@ -75,9 +75,9 @@
   {%- render 'size-chart-modal' -%}
 
   {%- if settings.show_currency_pill -%}
-    <div class="z-float-currency" aria-label="Store Currency">
+    <button type="button" class="z-float-currency" data-currency-info aria-label="Store Currency: PKR">
       <span>PKR</span>
-    </div>
+    </button>
   {%- endif -%}
 
   {%- if settings.enable_whatsapp_button != false and settings.whatsapp_number != blank -%}

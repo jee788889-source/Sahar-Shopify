@@ -676,9 +676,16 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
   const shopData = getAllActiveCollectionsAndProducts();
   const activeCart = recalcAuthoritativeCart();
 
+  const storeReviews = db.prepare(`
+    SELECT id, product_handle, author_name, rating, title, body, verified_purchase, created_at
+    FROM reviews WHERE status = 'approved' AND (product_handle IS NULL OR product_handle = '')
+    ORDER BY id DESC LIMIT 12
+  `).all();
+
   const mergedSettings = {
     ...baseSettings,
     brand_name: brand.brand_name || 'Needle Touch',
+    website_name: brand.website_name || brand.brand_name || 'Needle Touch',
     logo_light: brand.logo_light || '',
     logo_dark: brand.logo_dark || '',
     favicon: brand.favicon || '',
@@ -689,7 +696,8 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
     whatsapp_label: brand.whatsapp_label || 'Chat with us',
     phone_calls: brand.phone_calls || baseSettings.phone_calls,
     support_email: brand.email || baseSettings.support_email,
-    developer_attribution: brand.developer_attribution || 'Developed by Ali Hamza',
+    developer_attribution: 'Developed by Ali Hamza',
+    instagram_username: String(brand.instagram_username || 'itx._.mian.ali').replace(/^@/, ''),
     instagram_url: validateSafeHttpUrl(brand.instagram_url) || '',
     facebook_url: validateSafeHttpUrl(brand.facebook_url) || '',
     tiktok_url: validateSafeHttpUrl(brand.tiktok_url) || '',
@@ -701,8 +709,10 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
     cod_limit_note: `COD is only applicable on local orders below ${Number(shippingPayments.cod_max_order_pkr || 30000).toLocaleString('en-PK')} PKR.`
   };
 
+  const siteTitle = brand.website_name || brand.brand_name || 'Needle Touch';
   const baseCtx = {
-    shop: { name: brand.brand_name || 'Needle Touch', url: `http://localhost:${PORT}`, description: brand.tagline || '' },
+    shop: { name: siteTitle, url: `http://localhost:${PORT}`, description: brand.tagline || '' },
+    store_reviews: storeReviews,
     request: { locale: { iso_code: 'en' } },
     current_page: 1,
     current_tags: null,
@@ -1260,12 +1270,16 @@ app.put('/api/admin/products/:id', requireAdmin('products'), (req, res) => {
       media_json=?, variants_json=?, updated_at=?
     WHERE id=?
   `).run(
-    p.title, p.handle, p.sku_prefix, p.description || '', p.product_type || 'Ready to Wear', p.category_badge || p.product_type,
-    p.pieces || '', p.fabric || '', p.color || '', p.color_hex || '#222222',
-    newBasePrice, p.compare_at_price ? Math.max(0, Number(p.compare_at_price)) : null,
-    (p.variants || []).some((v) => v.available) ? 1 : 0, p.status || 'active',
-    p.seo_title || '', p.seo_description || '', JSON.stringify(p.collections || []),
-    JSON.stringify(p.media || []), JSON.stringify(p.variants || []), now, id
+    p.title ?? prev.title, p.handle ?? prev.handle, p.sku_prefix ?? prev.sku_prefix,
+    p.description ?? prev.description, p.product_type ?? prev.product_type, p.category_badge ?? p.product_type ?? prev.category_badge,
+    p.pieces ?? prev.pieces, p.fabric ?? prev.fabric, p.color ?? prev.color, p.color_hex ?? prev.color_hex ?? '#222222',
+    'price' in p ? newBasePrice : prev.price, 'compare_at_price' in p ? (p.compare_at_price ? Math.max(0, Number(p.compare_at_price)) : null) : prev.compare_at_price,
+    (p.variants || JSON.parse(prev.variants_json || '[]')).some((v) => v.available) ? 1 : 0, p.status ?? prev.status,
+    p.seo_title ?? prev.seo_title, p.seo_description ?? prev.seo_description,
+    'collections' in p ? JSON.stringify(p.collections || []) : prev.collections_json,
+    'media' in p ? JSON.stringify(p.media || []) : prev.media_json,
+    'variants' in p ? JSON.stringify(p.variants || []) : prev.variants_json,
+    now, id
   );
   logAudit(db, req.adminSession.user.email, 'product_update', 'product', id, { title: p.title }, ip);
   res.json({ ok: true });
@@ -1302,6 +1316,57 @@ app.post('/api/admin/collections', requireAdmin('collections'), (req, res) => {
   `).run(handle, c.title, c.description || '', c.banner_image || '', c.is_fabric ? 1 : 0, c.fabric_season || '', c.fabric_tagline || '', Number(c.sort_order || 1), c.visible ? 1 : 0, c.show_in_fabric_nav ? 1 : 0, now);
   logAudit(db, req.adminSession.user.email, 'collection_upsert', 'collection', handle, { title: c.title }, getClientIp(req));
   res.json({ ok: true, handle });
+});
+
+app.post('/api/admin/collections/:handle/reorder', requireAdmin('collections'), (req, res) => {
+  const cols = db.prepare('SELECT handle, sort_order FROM collections ORDER BY sort_order ASC, handle ASC').all();
+  const idx = cols.findIndex((c) => c.handle === req.params.handle);
+  const dir = Number(req.body?.direction || 0);
+  if (idx === -1 || (dir !== -1 && dir !== 1)) return res.status(400).json({ ok: false, error: 'Invalid reorder request.' });
+  const targetIdx = idx + dir;
+  if (targetIdx >= 0 && targetIdx < cols.length) {
+    [cols[idx], cols[targetIdx]] = [cols[targetIdx], cols[idx]];
+    const upd = db.prepare('UPDATE collections SET sort_order = ? WHERE handle = ?');
+    cols.forEach((c, i) => upd.run(i + 1, c.handle));
+    logAudit(db, req.adminSession.user.email, 'collection_reorder', 'collection', req.params.handle, { dir }, getClientIp(req));
+  }
+  res.json({ ok: true });
+});
+
+app.delete('/api/admin/collections/:handle', requireAdmin('collections'), (req, res) => {
+  const handle = String(req.params.handle || '').trim();
+  if (!handle || handle === 'all') return res.status(400).json({ ok: false, error: 'Core "all" collection cannot be deleted.' });
+  const info = db.prepare('DELETE FROM collections WHERE handle = ?').run(handle);
+  if (info.changes === 0) return res.status(404).json({ ok: false, error: 'Collection not found.' });
+  logAudit(db, req.adminSession.user.email, 'collection_delete', 'collection', handle, {}, getClientIp(req));
+  res.json({ ok: true });
+});
+
+// Reviews Moderation (Admin)
+app.get('/api/admin/reviews', requireAdmin('reviews'), (req, res) => {
+  res.json({ ok: true, reviews: db.prepare('SELECT * FROM reviews ORDER BY id DESC LIMIT 200').all() });
+});
+
+app.post('/api/admin/reviews/:id/moderate', requireAdmin('reviews'), (req, res) => {
+  const id = Number(req.params.id);
+  const status = String(req.body?.status || '').toLowerCase();
+  if (!['approved', 'rejected', 'pending'].includes(status)) {
+    return res.status(400).json({ ok: false, error: 'Status must be approved, rejected, or pending.' });
+  }
+  const note = String(req.body?.moderatorNote || '').trim().slice(0, 240);
+  const info = db.prepare('UPDATE reviews SET status = ?, moderator_note = ?, moderated_at = ? WHERE id = ?')
+    .run(status, note, new Date().toISOString(), id);
+  if (info.changes === 0) return res.status(404).json({ ok: false, error: 'Review not found.' });
+  logAudit(db, req.adminSession.user.email, 'review_moderate', 'review', String(id), { status }, getClientIp(req));
+  res.json({ ok: true });
+});
+
+app.delete('/api/admin/reviews/:id', requireAdmin('reviews'), (req, res) => {
+  const id = Number(req.params.id);
+  const info = db.prepare('DELETE FROM reviews WHERE id = ?').run(id);
+  if (info.changes === 0) return res.status(404).json({ ok: false, error: 'Review not found.' });
+  logAudit(db, req.adminSession.user.email, 'review_delete', 'review', String(id), {}, getClientIp(req));
+  res.json({ ok: true });
 });
 
 // Media Library & Magic-Byte Hardened Upload (Phase 11)
@@ -1422,6 +1487,14 @@ app.post('/api/admin/config/:key', (req, res) => {
     const sanitizedDraft = { ...(draft || {}) };
 
     if (req.params.key === 'brand') {
+      delete sanitizedDraft.developer_attribution;
+      sanitizedDraft.brand_name = String(sanitizedDraft.brand_name || 'Needle Touch').trim().slice(0, 80);
+      sanitizedDraft.website_name = String(sanitizedDraft.website_name || sanitizedDraft.brand_name || 'Needle Touch').trim().slice(0, 80);
+      const rawIgUser = String(sanitizedDraft.instagram_username || '').trim().replace(/^@/, '').replace(/[^a-zA-Z0-9._]/g, '');
+      sanitizedDraft.instagram_username = rawIgUser;
+      if (rawIgUser && !sanitizedDraft.instagram_url) {
+        sanitizedDraft.instagram_url = `https://www.instagram.com/${rawIgUser}/`;
+      }
       for (const socialKey of ['instagram_url', 'facebook_url', 'tiktok_url', 'pinterest_url', 'youtube_url', 'shopify_customer_account_url']) {
         if (sanitizedDraft[socialKey]) {
           const valid = validateSafeHttpUrl(sanitizedDraft[socialKey]);
@@ -1800,8 +1873,13 @@ app.get('/products/:handle', async (req, res, next) => {
     const { products } = getAllActiveCollectionsAndProducts();
     const prod = products.find((p) => p.handle === req.params.handle);
     if (!prod) return res.status(404).send(await renderTemplate('404.json', { page_title: '404 Not Found' }));
+    const productReviews = db.prepare(`
+      SELECT id, product_handle, author_name, rating, title, body, verified_purchase, created_at
+      FROM reviews WHERE status = 'approved' AND product_handle = ?
+      ORDER BY id DESC LIMIT 30
+    `).all(prod.handle);
     const tpl = prod.gift_card ? 'product.gift-card.json' : 'product.json';
-    res.send(await renderTemplate(tpl, { product: prod, page_title: prod.title, page_description: prod.description }));
+    res.send(await renderTemplate(tpl, { product: prod, product_reviews: productReviews, page_title: prod.title, page_description: prod.description }));
   } catch (e) { next(e); }
 });
 
@@ -1951,6 +2029,47 @@ app.post('/cart', (req, res) => {
   if (typeof req.body.discount === 'string') activeCart.discount_code = req.body.discount.trim().toUpperCase().slice(0, 32);
   recalcAuthoritativeCart(activeCart);
   res.redirect('/checkout');
+});
+
+// Storefront Customer Reviews (Real Moderation & Honest Verified-Purchase Check)
+app.get('/api/reviews', (req, res) => {
+  const ph = String(req.query.product || '').trim();
+  const rows = ph
+    ? db.prepare("SELECT id, product_handle, author_name, rating, title, body, verified_purchase, created_at FROM reviews WHERE status = 'approved' AND product_handle = ? ORDER BY id DESC LIMIT 50").all(ph)
+    : db.prepare("SELECT id, product_handle, author_name, rating, title, body, verified_purchase, created_at FROM reviews WHERE status = 'approved' AND (product_handle IS NULL OR product_handle = '') ORDER BY id DESC LIMIT 20").all();
+  res.json({ ok: true, reviews: rows });
+});
+
+app.post('/api/reviews', rateLimit('review_submit', 600000, 10), (req, res) => {
+  const { productHandle = '', authorName = '', authorEmail = '', rating, title = '', body = '' } = req.body || {};
+  const cleanName = String(authorName || '').trim().slice(0, 80);
+  const cleanEmail = String(authorEmail || '').trim().toLowerCase();
+  const rVal = Math.floor(Number(rating));
+  const cleanTitle = String(title || '').trim().slice(0, 100);
+  const cleanBody = String(body || '').trim().slice(0, 1000);
+  const cleanHandle = String(productHandle || '').trim().slice(0, 80);
+
+  if (!cleanName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || Number.isNaN(rVal) || rVal < 1 || rVal > 5 || cleanBody.length < 8) {
+    return res.status(400).json({ ok: false, error: 'Name, valid email, rating (1-5), and review text (min 8 chars) are required.' });
+  }
+  if (cleanHandle) {
+    const prodExists = db.prepare('SELECT id FROM products WHERE handle = ?').get(cleanHandle);
+    if (!prodExists) return res.status(404).json({ ok: false, error: 'Target product not found.' });
+  }
+
+  // Strictly derive verified_purchase ONLY from authentic server order history (never fabricate)
+  const matchingOrder = db.prepare(`
+    SELECT id FROM orders WHERE LOWER(customer_email) = ? AND (financial_status = 'paid' OR fulfillment_status IN ('fulfilled', 'delivered'))
+    LIMIT 1
+  `).get(cleanEmail);
+  const verified = matchingOrder ? 1 : 0;
+
+  db.prepare(`
+    INSERT INTO reviews (product_handle, author_name, author_email, rating, title, body, verified_purchase, status, ip_address, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)
+  `).run(cleanHandle, cleanName, cleanEmail, rVal, cleanTitle, cleanBody, verified, getClientIp(req), new Date().toISOString());
+
+  res.status(201).json({ ok: true, status: 'pending', message: 'Thank you! Your review has been queued for moderator approval.' });
 });
 
 // Storefront Customer Contact & Real Order Tracking (Never Fake!)
@@ -2187,9 +2306,9 @@ app.get('/checkout', (req, res) => {
         <span>
           <input type="radio" name="pay" value="cod" ${defaultPay === 'cod' ? 'checked' : ''}>
           <strong>${escHtml(sp.cod_label || 'Cash on Delivery (COD)')}</strong>
-          <small style="display:block;color:#666;margin:3px 0 0 22px;">Pay cash upon parcel arrival (Pakistan orders below Rs. ${quote.codCap.toLocaleString('en-PK')}). ${escHtml(sp.cod_instructions || '')}</small>
+          <small style="display:block;color:#666;margin:3px 0 0 22px;">${escHtml(sp.cod_instructions || `Pay in cash upon parcel arrival (Pakistan orders below Rs. ${quote.codCap.toLocaleString('en-PK')}).`)}</small>
         </span>
-        <strong>${Number(sp.standard_shipping_fee ?? 150) === 0 ? 'FREE ship' : 'Rs. ' + Number(sp.standard_shipping_fee ?? 150) + ' ship'}</strong>
+        <strong style="white-space:nowrap;">${Number(sp.standard_shipping_fee ?? 150) === 0 ? 'FREE' : 'Rs. ' + Number(sp.standard_shipping_fee ?? 150)}</strong>
       </label>`);
   }
   if (sp.jazzcash?.enabled) {
@@ -2262,11 +2381,11 @@ app.get('/checkout', (req, res) => {
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       body{margin:0;font-family:Figtree,sans-serif;color:#111;background:#fff;}
-      .chk-head{border-bottom:1px solid #e5e5e5;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;max-width:1120px;margin:0 auto;}
+      .chk-head{border-bottom:1px solid #e5e5e5;padding:16px 36px;display:flex;justify-content:space-between;align-items:center;max-width:1120px;margin:0 auto;box-sizing:border-box;}
       .chk-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.15fr 0.85fr;min-height:85vh;}
       .chk-left{padding:32px 36px;border-right:1px solid #e5e5e5;}
       .chk-right{background:#f5f5f5;padding:32px 36px;}
-      @media(max-width:860px){.chk-grid{grid-template-columns:1fr;}.chk-left{border-right:0;padding:22px 16px;}.chk-right{order:-1;padding:22px 16px;}.row2,.row3{grid-template-columns:1fr !important;}}
+      @media(max-width:860px){.chk-head{padding:14px 16px;}.chk-grid{grid-template-columns:1fr;}.chk-left{border-right:0;padding:22px 16px;}.chk-right{order:-1;padding:22px 16px;}.row2,.row3{grid-template-columns:1fr !important;}}
       .fld{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d4d4d4;border-radius:4px;margin-bottom:12px;font-size:14px;font-family:inherit;}
       .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
       .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
@@ -2281,7 +2400,7 @@ app.get('/checkout', (req, res) => {
       <a href="/" style="display:inline-flex;align-items:center;"><img src="${escHtml(brand.logo_dark || '/assets/needle-touch-logo-dark.png')}" alt="${escHtml(brand.brand_name || 'Needle Touch')}" style="height:46px;width:auto;"></a>
       <a href="/cart" style="font-size:13px;color:#111;text-decoration:underline;">Return to Bag</a>
     </header>
-    <div class="chk-grid">
+    <main class="chk-grid" role="main">
       <div class="chk-left">
         <div id="chk-err" class="chk-err" role="alert"></div>
         <form id="chk-form">
@@ -2299,7 +2418,7 @@ app.get('/checkout', (req, res) => {
             <input class="fld" id="c-fn" type="text" required placeholder="First name">
             <input class="fld" id="c-ln" type="text" required placeholder="Last name">
           </div>
-          <input class="fld" id="c-addr" type="text" required placeholder="Street address, House #, Block / Sector / Known Landmark">
+          <input class="fld" id="c-addr" type="text" required placeholder="House #, Street, Sector / Landmark">
           <div class="row3">
             <input class="fld" id="c-city" type="text" required placeholder="City (e.g. Lahore)">
             <select class="fld" id="c-province" required>
@@ -2340,7 +2459,7 @@ app.get('/checkout', (req, res) => {
           <span>Total</span><span>PKR Rs. <span id="tot-val">${quote.totalAmount.toLocaleString('en-PK')}</span></span>
         </div>
       </div>
-    </div>
+    </main>
     <script>
       const idempotencyKey = ${JSON.stringify(idemp)};
       let currentCode = ${JSON.stringify(quote.appliedCode)};

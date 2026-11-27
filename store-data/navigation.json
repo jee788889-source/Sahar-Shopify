@@ -185,7 +185,7 @@
       { "title": "Payments", "url": "/pages/payment-policy" },
       { "title": "Shipping Information", "url": "/pages/shipping-information" },
       { "title": "Privacy Policy", "url": "/pages/privacy-policy" },
-      { "title": "Terms & Conditions", "url": "/pages/terms-and-conditions" }
+      { "title": "Terms & Conditions", "url": "/pages/terms-conditions" }
     ]
   }
 }

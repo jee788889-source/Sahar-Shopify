@@ -211,9 +211,9 @@
       },
       {
         "type": "text",
-        "id": "developer_attribution",
-        "label": "Footer Developer Attribution",
-        "default": "Developed by Ali Hamza"
+        "id": "instagram_username",
+        "label": "Instagram Username (without @)",
+        "default": "itx._.mian.ali"
       },
       {
         "type": "text",

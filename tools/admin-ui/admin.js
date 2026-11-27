@@ -10,6 +10,7 @@
     collections: [],
     media: [],
     pages: [],
+    reviews: [],
     shopifyCustomers: null,
     orders: [],
     inquiries: [],
@@ -130,6 +131,7 @@
       products: 'Products, Galleries & Server Pricing',
       collections: 'Collections & Fabric Management',
       orders: 'Orders & Customer Inquiries',
+      reviews: 'Customer Reviews & Moderation',
       customers: 'Shopify Native Customers (CRM)',
       homepage: 'Visual Homepage Builder',
       pages: 'Pages & Privacy Policy Editor',
@@ -169,6 +171,10 @@
         state.notificationStatus = or.notificationStatus || {};
         state.inquiries = ir.inquiries || [];
         renderOrders();
+      } else if (tab === 'reviews') {
+        const rr = await api('/api/admin/reviews');
+        state.reviews = rr.reviews || [];
+        renderReviews();
       } else if (tab === 'customers') {
         state.shopifyCustomers = await api('/api/admin/shopify/customers');
         renderShopifyCustomers();
@@ -259,7 +265,7 @@
           <h3 style="margin-top:0;">Quick Actions</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="ad-btn ad-btn--sm" onclick="window.__adTab('products')">+ Products &amp; Pricing</button>
-            <button class="ad-btn ad-btn--out ad-btn--sm" onclick="window.__adTab('brand')">Socials, WhatsApp &amp; Credit</button>
+            <button class="ad-btn ad-btn--out ad-btn--sm" onclick="window.__adTab('brand')">Brand, Website &amp; Socials</button>
             <button class="ad-btn ad-btn--out ad-btn--sm" onclick="window.__adTab('pages')">Edit Pages &amp; Policies</button>
             <button class="ad-btn ad-btn--out ad-btn--sm" onclick="window.__adTab('security')">Sessions &amp; Alerts</button>
           </div>
@@ -578,12 +584,16 @@
           <button class="ad-btn" id="new-fabric-btn">+ Add Fabric Category</button>
         </div>
         <table class="ad-table">
-          <thead><tr><th>Handle</th><th>Title</th><th>Season</th><th>Tagline</th><th>In Nav</th><th>Visible</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Order</th><th>Handle</th><th>Title</th><th>Season</th><th>Tagline</th><th>In Nav</th><th>Visible</th><th>Actions</th></tr></thead>
           <tbody>
             ${fabrics.map((c) => `<tr>
+              <td><button class="ad-btn ad-btn--out ad-btn--sm" data-move-col="${esc(c.handle)}" data-dir="-1">&uarr;</button> <button class="ad-btn ad-btn--out ad-btn--sm" data-move-col="${esc(c.handle)}" data-dir="1">&darr;</button></td>
               <td><code>${esc(c.handle)}</code></td><td><strong>${esc(c.title)}</strong></td><td>${esc(c.fabric_season)}</td><td>${esc(c.fabric_tagline)}</td>
               <td>${c.show_in_fabric_nav ? 'Yes' : 'No'}</td><td>${c.visible ? 'Visible' : 'Hidden'}</td>
-              <td><button class="ad-btn ad-btn--out ad-btn--sm" data-edit-col="${esc(c.handle)}">Edit</button></td>
+              <td style="white-space:nowrap;">
+                <button class="ad-btn ad-btn--out ad-btn--sm" data-edit-col="${esc(c.handle)}">Edit</button>
+                <button class="ad-btn ad-btn--danger ad-btn--sm" data-del-col="${esc(c.handle)}">Delete</button>
+              </td>
             </tr>`).join('')}
           </tbody>
         </table>
@@ -594,12 +604,16 @@
           <button class="ad-btn ad-btn--out" id="new-col-btn">+ Add Collection</button>
         </div>
         <table class="ad-table">
-          <thead><tr><th>Handle</th><th>Title</th><th>Description</th><th>Visible</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Order</th><th>Handle</th><th>Title</th><th>Description</th><th>Visible</th><th>Actions</th></tr></thead>
           <tbody>
             ${regular.map((c) => `<tr>
+              <td><button class="ad-btn ad-btn--out ad-btn--sm" data-move-col="${esc(c.handle)}" data-dir="-1">&uarr;</button> <button class="ad-btn ad-btn--out ad-btn--sm" data-move-col="${esc(c.handle)}" data-dir="1">&darr;</button></td>
               <td><code>${esc(c.handle)}</code></td><td><strong>${esc(c.title)}</strong></td><td>${esc(c.description.slice(0, 80))}</td>
               <td>${c.visible ? 'Visible' : 'Hidden'}</td>
-              <td><button class="ad-btn ad-btn--out ad-btn--sm" data-edit-col="${esc(c.handle)}">Edit</button></td>
+              <td style="white-space:nowrap;">
+                <button class="ad-btn ad-btn--out ad-btn--sm" data-edit-col="${esc(c.handle)}">Edit</button>
+                ${c.handle !== 'all' ? `<button class="ad-btn ad-btn--danger ad-btn--sm" data-del-col="${esc(c.handle)}">Delete</button>` : ''}
+              </td>
             </tr>`).join('')}
           </tbody>
         </table>
@@ -608,6 +622,20 @@
     $('#new-fabric-btn').onclick = () => openCollectionModal(null, true);
     $('#new-col-btn').onclick = () => openCollectionModal(null, false);
     $$('[data-edit-col]').forEach((b) => b.onclick = () => openCollectionModal(b.dataset.editCol));
+    $$('[data-move-col]').forEach((b) => b.onclick = async () => {
+      await api(`/api/admin/collections/${encodeURIComponent(b.dataset.moveCol)}/reorder`, {
+        method: 'POST', body: JSON.stringify({ direction: Number(b.dataset.dir) })
+      });
+      toast('Collection order updated');
+      loadTab('collections');
+    });
+    $$('[data-del-col]').forEach((b) => b.onclick = async () => {
+      const h = b.dataset.delCol;
+      if (!confirm(`Delete collection "${h}"? Products remain intact.`)) return;
+      await api(`/api/admin/collections/${encodeURIComponent(h)}`, { method: 'DELETE' });
+      toast('Collection deleted');
+      loadTab('collections');
+    });
   }
 
   function openCollectionModal(handle, defaultFabric = false) {
@@ -1078,12 +1106,60 @@
     });
   }
 
-  /* 10. BRAND IDENTITY, WHATSAPP SUPPORT, SOCIAL URLS & DEVELOPER CREDIT */
-  function renderBrand() {
-    const b = state.brand.draft;
+  /* 10. REVIEWS MODERATION & 11. BRAND IDENTITY, WHATSAPP SUPPORT & SOCIALS */
+  function renderReviews() {
+    const revs = state.reviews || [];
+    const pendingCount = revs.filter((r) => r.status === 'pending').length;
     $('#ad-content').innerHTML = `
       <div class="ad-card">
-        <h3 style="margin-top:0;">Official Brand Identity, WhatsApp Support &amp; Footer Attribution</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0;">Customer Reviews &amp; Storefront Moderation</h3>
+            <small style="color:#666;">New customer reviews enter in <strong>pending</strong> status and only appear publicly once approved. Verified Buyer badges are strictly derived from real matching order history.</small>
+          </div>
+          <span class="ad-pill ${pendingCount ? 'ad-pill--warn' : 'ad-pill--ok'}">${pendingCount} Pending</span>
+        </div>
+        <table class="ad-table">
+          <thead><tr><th>Date</th><th>Scope / Product</th><th>Customer</th><th>Rating</th><th>Review</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${revs.length ? revs.map((r) => `<tr>
+              <td>${esc((r.created_at || '').slice(0, 10))}</td>
+              <td>${r.product_handle ? `<code>${esc(r.product_handle)}</code>` : '<strong>Homepage / General</strong>'}</td>
+              <td><strong>${esc(r.author_name)}</strong><div style="font-size:11px;color:#666;">${esc(r.author_email)}</div>${r.verified_purchase ? '<span class="ad-pill ad-pill--ok" style="font-size:10px;">Verified Buyer</span>' : ''}</td>
+              <td>${r.rating} / 5</td>
+              <td style="max-width:300px;">${r.title ? `<strong>${esc(r.title)}</strong><br>` : ''}<span style="font-size:12.5px;color:#444;">${esc(r.body)}</span></td>
+              <td><span class="ad-pill ${r.status === 'approved' ? 'ad-pill--ok' : (r.status === 'rejected' ? 'ad-pill--bad' : 'ad-pill--warn')}">${esc(r.status)}</span></td>
+              <td style="white-space:nowrap;">
+                ${r.status !== 'approved' ? `<button class="ad-btn ad-btn--sm" data-rev-mod="${r.id}" data-rev-st="approved">Approve</button>` : ''}
+                ${r.status !== 'rejected' ? `<button class="ad-btn ad-btn--out ad-btn--sm" data-rev-mod="${r.id}" data-rev-st="rejected">Reject</button>` : ''}
+                <button class="ad-btn ad-btn--danger ad-btn--sm" data-rev-del="${r.id}">Delete</button>
+              </td>
+            </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;color:#666;padding:24px;">No customer reviews submitted yet.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+    $$('[data-rev-mod]').forEach((b) => b.onclick = async () => {
+      await api(`/api/admin/reviews/${b.dataset.revMod}/moderate`, {
+        method: 'POST', body: JSON.stringify({ status: b.dataset.revSt })
+      });
+      toast(`Review marked ${b.dataset.revSt}`);
+      loadTab('reviews');
+    });
+    $$('[data-rev-del]').forEach((b) => b.onclick = async () => {
+      if (!confirm('Permanently delete this review?')) return;
+      await api(`/api/admin/reviews/${b.dataset.revDel}`, { method: 'DELETE' });
+      toast('Review deleted');
+      loadTab('reviews');
+    });
+  }
+
+  function renderBrand() {
+    const b = state.brand.draft;
+    const igHandle = b.instagram_username || String(b.instagram_url || '').replace(/^https?:\/\/(www\.)?instagram\.com\/([^/?#]+).*$/i, '$2') || 'itx._.mian.ali';
+    $('#ad-content').innerHTML = `
+      <div class="ad-card">
+        <h3 style="margin-top:0;">Official Brand Identity, Website Title &amp; Social Profiles</h3>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;">
           <div style="border:1px solid #ddd;padding:14px;background:#fff;text-align:center;">
             <small style="display:block;margin-bottom:8px;color:#666;">Dark Logo (White Header &amp; Footer)</small>
@@ -1100,12 +1176,12 @@
         </div>
 
         <div class="ad-grid-2">
-          <div class="ad-field"><label>Brand Name</label><input id="br-name" value="${esc(b.brand_name)}"></div>
+          <div class="ad-field"><label>Business / Brand Name</label><input id="br-name" value="${esc(b.brand_name)}"></div>
+          <div class="ad-field"><label>Website / Store Name</label><input id="br-site" value="${esc(b.website_name || b.brand_name)}"></div>
           <div class="ad-field"><label>Tagline</label><input id="br-tag" value="${esc(b.tagline)}"></div>
           <div class="ad-field"><label>Support Email</label><input id="br-em" value="${esc(b.email)}"></div>
           <div class="ad-field"><label>Calls Number</label><input id="br-ph" value="${esc(b.phone_calls)}"></div>
           <div class="ad-field"><label>Studio Address</label><input id="br-addr" value="${esc(b.address)}"></div>
-          <div class="ad-field"><label>Footer Developer Attribution</label><input id="br-dev" value="${esc(b.developer_attribution ?? 'Developed by Ali Hamza')}"></div>
           <div class="ad-field"><label>WhatsApp Support Number (digits, no +)</label><input id="br-wa" value="${esc(b.whatsapp)}"></div>
           <div class="ad-field"><label>WhatsApp Button Label</label><input id="br-walbl" value="${esc(b.whatsapp_label || 'Chat with us')}"></div>
           <div class="ad-field"><label>Light Logo URL</label><input id="br-ll" value="${esc(b.logo_light)}"></div>
@@ -1119,7 +1195,8 @@
 
         <h4 style="margin:18px 0 8px;">Social Media Profiles (blank URLs stay hidden on storefront)</h4>
         <div class="ad-grid-2">
-          <div class="ad-field"><label>Instagram URL (https://...)</label><input type="url" id="br-ig" value="${esc(b.instagram_url || '')}" placeholder="https://instagram.com/yourhandle"></div>
+          <div class="ad-field"><label>Instagram Username (without @)</label><input id="br-ig-user" value="${esc(igHandle)}" placeholder="itx._.mian.ali"></div>
+          <div class="ad-field"><label>Instagram URL (auto-updated from username if cleared)</label><input type="url" id="br-ig" value="${esc(b.instagram_url || '')}" placeholder="https://www.instagram.com/itx._.mian.ali/"></div>
           <div class="ad-field"><label>Facebook URL (https://...)</label><input type="url" id="br-fb" value="${esc(b.facebook_url || '')}" placeholder="https://facebook.com/yourpage"></div>
           <div class="ad-field"><label>TikTok URL (https://...)</label><input type="url" id="br-tt" value="${esc(b.tiktok_url || '')}" placeholder="https://tiktok.com/@yourhandle"></div>
           <div class="ad-field"><label>Pinterest URL (https://...)</label><input type="url" id="br-pi" value="${esc(b.pinterest_url || '')}" placeholder="https://pinterest.com/yourbrand"></div>
@@ -1128,23 +1205,34 @@
         <button class="ad-btn" id="br-save">Save &amp; Publish Branding</button>
       </div>
     `;
+    const igUserEl = $('#br-ig-user');
+    const igUrlEl = $('#br-ig');
+    igUserEl.oninput = () => {
+      const clean = igUserEl.value.trim().replace(/^@/, '');
+      if (clean) igUrlEl.value = `https://www.instagram.com/${clean}/`;
+    };
     $('#br-save').onclick = async () => {
+      const cleanIgUser = igUserEl.value.trim().replace(/^@/, '');
       Object.assign(b, {
-        brand_name: $('#br-name').value.trim(), tagline: $('#br-tag').value.trim(),
+        brand_name: $('#br-name').value.trim(),
+        website_name: $('#br-site').value.trim() || $('#br-name').value.trim(),
+        tagline: $('#br-tag').value.trim(),
         email: $('#br-em').value.trim(), enable_whatsapp_button: $('#br-wa-on').checked,
         enable_customer_accounts: $('#br-cust-on').checked,
         require_email_verification: $('#br-cust-ver').checked,
         whatsapp: $('#br-wa').value.trim(), whatsapp_label: $('#br-walbl').value.trim() || 'Chat with us',
         phone_calls: $('#br-ph').value.trim(), address: $('#br-addr').value.trim(),
-        developer_attribution: $('#br-dev').value.trim(),
         logo_light: $('#br-ll').value.trim(), logo_dark: $('#br-ld').value.trim(),
-        instagram_url: $('#br-ig').value.trim(), facebook_url: $('#br-fb').value.trim(),
+        instagram_username: cleanIgUser,
+        instagram_url: igUrlEl.value.trim() || (cleanIgUser ? `https://www.instagram.com/${cleanIgUser}/` : ''),
+        facebook_url: $('#br-fb').value.trim(),
         tiktok_url: $('#br-tt').value.trim(), pinterest_url: $('#br-pi').value.trim(),
         youtube_url: $('#br-yt').value.trim()
       });
+      delete b.developer_attribution;
       try {
         await api('/api/admin/config/brand', { method: 'POST', body: JSON.stringify({ draft: b, publish: true }) });
-        toast('Brand, WhatsApp & Social settings published live!');
+        toast('Brand, Website Name, WhatsApp & Social settings published live!');
       } catch (err) { toast(err.message); }
     };
   }

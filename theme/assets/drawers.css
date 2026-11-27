@@ -47,7 +47,7 @@
   right: 0;
   bottom: auto;
   width: 100%;
-  max-height: 85vh;
+  max-height: 92dvh;
   transform: translateY(-100%);
 }
 .z-drawer.is-open {
@@ -435,7 +435,7 @@
   z-index: 480;
   grid-template-columns: repeat(5, 1fr);
 }
-@media (max-width: 1024px) {
+@media (max-width: 767px) {
   .z-mobile-bar { display: grid; }
 }
 .z-mobile-bar__item {
@@ -465,6 +465,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  cursor: pointer;
 }
 .z-float-whatsapp {
   position: fixed;
@@ -492,25 +493,28 @@
   background: #000000;
   border-color: #baa586;
 }
-@media (max-width: 1024px) {
-  .z-float-currency,
-  .z-float-whatsapp {
-    bottom: 68px;
+@media (max-width: 767px) {
+  .z-float-currency {
+    display: none;
   }
   .z-float-whatsapp {
-    padding: 0 13px;
-    height: 40px;
-    font-size: 12px;
+    bottom: 66px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+  .z-float-whatsapp__label {
+    display: none;
   }
 }
 body.z-sticky-atc-active .z-float-whatsapp,
 body.z-sticky-atc-active .z-float-currency {
   bottom: 84px;
 }
-@media (max-width: 1024px) {
-  body.z-sticky-atc-active .z-float-whatsapp,
-  body.z-sticky-atc-active .z-float-currency {
-    bottom: 146px;
+@media (max-width: 767px) {
+  body.z-sticky-atc-active .z-float-whatsapp {
+    bottom: 132px;
   }
 }
 

@@ -60,11 +60,11 @@
     </div>
   {%- else -%}
     <div class="z-form-card" style="max-width: 640px; text-align: center;">
-      <h2 style="margin-top: 0; font-size: 24px;">Shopify Customer Account</h2>
+      <h2 style="margin-top: 0; font-size: 24px;">Customer Account</h2>
       <p style="color: var(--z-ink-body); margin-bottom: 20px; line-height: 1.6;">
-        Customer sign-in, email verification codes, saved addresses, and order history use Shopify&rsquo;s passwordless New Customer Accounts (no TOTP Authenticator or local password database).
+        Customer sign-in, email verification codes, saved addresses, and order history use Shopify&rsquo;s passwordless Customer Accounts flow (no Authenticator app or local password storage required).
         {%- unless shopify_connected -%}
-          <br><br><strong>Requires Shopify Customer Accounts Setup:</strong> Set <code>SHOPIFY_STORE_DOMAIN</code>, <code>SHOPIFY_SHOP_ID</code>, and <code>SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID</code> on the server and whitelist <code>/account/callback</code>.
+          <br><br>Live email-code account portal is awaiting store domain connection by the merchant. You can place orders at <a href="/collections/all" style="text-decoration:underline;">Storefront</a> or check any order status via <a href="/pages/track-order" style="text-decoration:underline;">Track an Order</a>.
         {%- endunless -%}
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">

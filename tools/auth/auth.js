@@ -14,13 +14,13 @@ const ROLE_PERMISSIONS = {
   administrator: [
     'overview', 'products', 'collections', 'media', 'inventory',
     'homepage', 'pages', 'banners', 'navigation', 'brand', 'seo',
-    'orders', 'orders_read', 'shipping', 'customers_read', 'shopify_ops',
+    'orders', 'orders_read', 'shipping', 'customers_read', 'shopify_ops', 'reviews',
     'export', 'sessions', 'security_read'
   ],
   product_manager: ['overview', 'products', 'collections', 'media', 'inventory', 'sessions'],
-  content_editor: ['overview', 'homepage', 'pages', 'banners', 'navigation', 'brand', 'media', 'seo', 'sessions'],
+  content_editor: ['overview', 'homepage', 'pages', 'banners', 'navigation', 'brand', 'media', 'seo', 'reviews', 'sessions'],
   order_manager: ['overview', 'orders', 'orders_read', 'shipping', 'inquiries', 'sessions'],
-  customer_support: ['overview', 'customers_read', 'orders_read', 'inquiries', 'sessions']
+  customer_support: ['overview', 'customers_read', 'orders_read', 'inquiries', 'reviews', 'sessions']
 };
 
 const CONFIG_KEY_PERMISSIONS = {

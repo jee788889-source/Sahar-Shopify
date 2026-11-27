@@ -1,6 +1,6 @@
 # Shopify Export & Validation Report
 
-- **Export Timestamp**: 2026-11-26T13:01:25.476Z
+- **Export Timestamp**: 2026-11-27T00:05:59.155Z
 - **Theme Name**: Needle Touch Atelier OS 2.0
 - **Validation Status**: PASS
 - **Missing Directories**: 0
@@ -8,9 +8,9 @@
 - **Missing Assets**: 0
 - **JSON Errors**: 0
 - **Section Schema Errors**: 0
-- **Catalog Products Exported**: 17
+- **Catalog Products Exported**: 21
 - **Collections Documented**: 25
-- **Theme ZIP**: `shopify-export/theme/shopify-theme.zip` (9867.8 KB)
+- **Theme ZIP**: `shopify-export/theme/shopify-theme.zip` (15364.8 KB)
 - **Metafield Dependencies**: needle_touch.sub_pills, needle_touch.fabric, needle_touch.piece_count, needle_touch.work_type, needle_touch.color, needle_touch.size_chart_code, needle_touch.fabric_breakdown, needle_touch.color_hex, needle_touch.pieces
 
 ## Shopify CLI Theme Check Output

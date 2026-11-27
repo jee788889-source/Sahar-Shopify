@@ -23,7 +23,7 @@
 
     {%- unless new_customer_accounts_connected -%}
       <div style="background:#fef9e8;border:1px solid #e7d9b0;color:#5c4813;padding:12px;font-size:12.5px;margin-bottom:16px;line-height:1.55;">
-        <strong>BLOCKED &mdash; Shopify Customer Accounts Not Yet Configured:</strong> Set <code>SHOPIFY_STORE_DOMAIN</code>, <code>SHOPIFY_SHOP_ID</code>, and <code>SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID</code> on the server and whitelist callback URI <code>/account/callback</code> inside Shopify Admin &rarr; Settings &rarr; Customer accounts.
+        Customer account email verification requires live store connection in Admin Settings. You can continue shopping as a guest or track orders using your order number and email.
       </div>
     {%- endunless -%}
 

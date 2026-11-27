@@ -436,6 +436,22 @@ function getDb() {
       cart_json TEXT NOT NULL,
       updated_at INTEGER NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS reviews (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      product_handle TEXT DEFAULT '',
+      author_name TEXT NOT NULL,
+      author_email TEXT NOT NULL,
+      rating INTEGER NOT NULL,
+      title TEXT DEFAULT '',
+      body TEXT NOT NULL,
+      verified_purchase INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'pending',
+      moderator_note TEXT DEFAULT '',
+      ip_address TEXT DEFAULT '',
+      created_at TEXT NOT NULL,
+      moderated_at TEXT DEFAULT NULL
+    );
   `);
 
   // Safe migrations for existing databases
@@ -484,13 +500,16 @@ function seedInitialData(db) {
 
   for (const p of catalog.products) {
     const isGift = Boolean(p.is_gift_card);
-    const media = (p.images || []).map((file, idx) => ({
-      id: `${p.id}-m${idx + 1}`,
-      url: `/assets/${file}`,
-      filename: file,
-      role: idx === 0 ? 'primary' : idx === 1 ? 'secondary' : `gallery_${idx + 1}`,
-      alt: `${p.title} - view ${idx + 1}`
-    }));
+    const media = (p.images || []).map((file, idx) => {
+      const cleanName = String(file).replace(/^\/assets\//, '');
+      return {
+        id: `${p.id}-m${idx + 1}`,
+        url: `/assets/${cleanName}`,
+        filename: cleanName,
+        role: idx === 0 ? 'primary' : idx === 1 ? 'secondary' : `gallery_${idx + 1}`,
+        alt: `${p.title} - view ${idx + 1}`
+      };
+    });
 
     const variants = (p.sizes || []).map((s, idx) => {
       const sku = isGift ? `${p.sku_prefix}-${idx + 1}` : (s.size === 'Unstitched' ? p.sku_prefix : `${p.sku_prefix}-${s.size}`);
@@ -557,6 +576,7 @@ function seedInitialData(db) {
 
   const brandCfg = {
     brand_name: 'Needle Touch',
+    website_name: 'Needle Touch',
     tagline: 'Clothing Brand · Crafted Heritage, Contemporary Form',
     logo_light: '/assets/needle-touch-logo-light.png',
     logo_dark: '/assets/needle-touch-logo-dark.png',
@@ -573,10 +593,10 @@ function seedInitialData(db) {
     whatsapp_label: 'Chat with us',
     phone_calls: '+92 300 000 4121',
     address: '18-B Gulberg III, MM Alam Road, Lahore, Pakistan',
-    developer_attribution: 'Developed by Ali Hamza',
     shopify_customer_account_url: '',
     enable_customer_accounts: true,
     require_email_verification: true,
+    instagram_username: 'itx._.mian.ali',
     instagram_url: 'https://www.instagram.com/itx._.mian.ali/',
     facebook_url: '',
     tiktok_url: '',

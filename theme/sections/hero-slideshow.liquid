@@ -3,11 +3,12 @@
     {%- for block in section.blocks -%}
       {%- liquid
         assign slide_img = block.settings.fallback_asset | default: 'hero-khaddar-coords.webp'
+        assign mob_img = block.settings.mobile_fallback_asset
       -%}
       <div class="z-hero__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
           <img
-            class="z-hero__img"
+            class="z-hero__img{% if block.settings.mobile_image != blank or mob_img != blank %} z-hero__img--desktop{% endif %}"
             src="{{ block.settings.image | image_url: width: 1920 }}"
             alt="{{ block.settings.title | escape }}"
             width="1600"
@@ -16,24 +17,48 @@
           >
         {%- else -%}
           <img
-            class="z-hero__img"
+            class="z-hero__img{% if block.settings.mobile_image != blank or mob_img != blank %} z-hero__img--desktop{% endif %}"
             src="{{ slide_img | asset_url }}"
             alt="{{ block.settings.title | escape }}"
             width="1600"
-            height="900"
+            height="720"
+            {% if forloop.first %}fetchpriority="high"{% else %}decoding="async"{% endif %}
+          >
+        {%- endif -%}
+
+        {%- if block.settings.mobile_image != blank -%}
+          <img
+            class="z-hero__img z-hero__img--mobile"
+            src="{{ block.settings.mobile_image | image_url: width: 900 }}"
+            alt="{{ block.settings.title | escape }}"
+            width="860"
+            height="1200"
+            {% if forloop.first %}fetchpriority="high"{% else %}decoding="async"{% endif %}
+          >
+        {%- elsif mob_img != blank -%}
+          <img
+            class="z-hero__img z-hero__img--mobile"
+            src="{{ mob_img | asset_url }}"
+            alt="{{ block.settings.title | escape }}"
+            width="860"
+            height="1200"
             {% if forloop.first %}fetchpriority="high"{% else %}decoding="async"{% endif %}
           >
         {%- endif -%}
         <div class="z-hero__scrim"></div>
-        <div class="z-hero__content">
-          {%- if block.settings.title != blank -%}
-            <h2 class="z-hero__title">{{ block.settings.title }}</h2>
-          {%- endif -%}
-          {%- if block.settings.script_subtitle != blank -%}
-            <div class="z-hero__script">{{ block.settings.script_subtitle }}</div>
-          {%- endif -%}
-          {%- if block.settings.caption != blank -%}
-            <div class="z-hero__sub">{{ block.settings.caption }}</div>
+        <div class="z-hero__content{% if block.settings.hide_text_overlay %} z-hero__content--cta-only{% endif %}">
+          {%- if block.settings.hide_text_overlay -%}
+            <h2 class="z-sr-only">{{ block.settings.title }} {{ block.settings.script_subtitle }}</h2>
+          {%- else -%}
+            {%- if block.settings.title != blank -%}
+              <h2 class="z-hero__title">{{ block.settings.title }}</h2>
+            {%- endif -%}
+            {%- if block.settings.script_subtitle != blank -%}
+              <div class="z-hero__script">{{ block.settings.script_subtitle }}</div>
+            {%- endif -%}
+            {%- if block.settings.caption != blank -%}
+              <div class="z-hero__sub">{{ block.settings.caption }}</div>
+            {%- endif -%}
           {%- endif -%}
           {%- if block.settings.cta_label != blank -%}
             <a class="z-btn z-btn--pill" href="{{ block.settings.cta_link | default: '/collections/new-arrivals' }}">
@@ -78,7 +103,10 @@
       "name": "Campaign Slide",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Desktop Banner Image" },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile Banner Image" },
         { "type": "text", "id": "fallback_asset", "label": "Bundled Asset Filename", "default": "hero-khaddar-coords.webp" },
+        { "type": "text", "id": "mobile_fallback_asset", "label": "Bundled Mobile Asset Filename", "default": "hero-khaddar-coords-mob.webp" },
+        { "type": "checkbox", "id": "hide_text_overlay", "label": "Hide text overlay (artwork already includes heading)", "default": false },
         { "type": "text", "id": "title", "label": "Headline", "default": "PRET" },
         { "type": "text", "id": "script_subtitle", "label": "Italic Subheading", "default": "Essentials" },
         { "type": "text", "id": "caption", "label": "Collection Tagline", "default": "EMBROIDERED KHADDAR CO-ORDS" },
@@ -95,8 +123,10 @@
           "type": "slide",
           "settings": {
             "fallback_asset": "hero-khaddar-coords.webp",
-            "title": "PRET",
-            "script_subtitle": "Essentials",
+            "mobile_fallback_asset": "hero-khaddar-coords-mob.webp",
+            "hide_text_overlay": true,
+            "title": "PRET Essentials",
+            "script_subtitle": "Embroidered Khaddar Co-ords",
             "caption": "EMBROIDERED KHADDAR CO-ORDS",
             "cta_label": "SHOP NOW",
             "cta_link": "/collections/ready-to-wear"
@@ -106,6 +136,8 @@
           "type": "slide",
           "settings": {
             "fallback_asset": "hero-winter-edit.webp",
+            "mobile_fallback_asset": "hero-winter-edit-mob.webp",
+            "hide_text_overlay": true,
             "title": "WINTER '26",
             "script_subtitle": "Embroidered Edit",
             "caption": "SHAWL & KHADDAR THREE-PIECE",
@@ -117,6 +149,8 @@
           "type": "slide",
           "settings": {
             "fallback_asset": "hero-solid-crepe.webp",
+            "mobile_fallback_asset": "hero-solid-crepe-mob.webp",
+            "hide_text_overlay": true,
             "title": "SOLID CREPE",
             "script_subtitle": "Minimalist Pret",
             "caption": "EFFORTLESS TWO-PIECE SILHOUETTES",

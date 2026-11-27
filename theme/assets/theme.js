@@ -49,21 +49,25 @@
     const stickyEnabled = header.dataset.sticky !== 'false';
     let lastY = window.scrollY;
 
-    if (stickyEnabled) {
-      window.addEventListener('scroll', () => {
-        const y = window.scrollY;
+    const syncScrollState = () => {
+      const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 40);
+      if (stickyEnabled) {
         if (y <= 40) {
           header.classList.remove('is-stuck', 'is-hidden');
         } else if (y > 140 && y > lastY) {
           header.classList.add('is-hidden');
           header.classList.remove('is-stuck');
-        } else if (y < lastY && y > 40) {
+        } else {
           header.classList.remove('is-hidden');
           header.classList.add('is-stuck');
         }
-        lastY = y;
-      }, { passive: true });
-    }
+      }
+      lastY = y;
+    };
+
+    window.addEventListener('scroll', syncScrollState, { passive: true });
+    syncScrollState();
 
     $$('.z-nav__item', header).forEach((item) => {
       if (item.querySelector('.z-mega')) {
@@ -312,6 +316,10 @@
       $$('[data-cart-subtotal]').forEach((el) => { el.textContent = formatPKR(cart.total_price); });
 
       const container = $('[data-cart-items]');
+      const inCartHandles = new Set((cart.items || []).map((it) => String(it.url || '').split('/').pop().split('?')[0]).filter(Boolean));
+      $$('#z-cart-upsell-list [data-upsell-handle]').forEach((card) => {
+        card.style.display = inCartHandles.has(card.dataset.upsellHandle) ? 'none' : '';
+      });
       if (container) {
         if (!cart.items || cart.items.length === 0) {
           container.innerHTML = `
@@ -777,11 +785,12 @@
 
     stickyAtcBtn?.addEventListener('click', () => pdpForm?.dispatchEvent(new Event('submit', { cancelable: true })));
 
-    // Sticky ATC bar observer
+    // Sticky ATC bar observer (only visible after scrolling past main ATC button)
     const stickyBar = $('#z-sticky-atc');
     if (stickyBar && atcBtn && 'IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
-        const vis = !entries[0].isIntersecting;
+        const rect = entries[0].boundingClientRect;
+        const vis = !entries[0].isIntersecting && rect.bottom < 0;
         stickyBar.classList.toggle('is-visible', vis);
         document.body.classList.toggle('z-sticky-atc-active', vis);
       }, { threshold: 0 });
@@ -965,6 +974,15 @@
      11. Scroll Reveals, Forms & Newsletter Modal
      ------------------------------------------------------------ */
   function initMisc() {
+    const revealEls = $$('.z-reveal');
+    const checkReveals = () => {
+      const cutoff = window.innerHeight * 1.15;
+      revealEls.forEach((el) => {
+        if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= cutoff) {
+          el.classList.add('is-visible');
+        }
+      });
+    };
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
@@ -973,11 +991,68 @@
             obs.unobserve(en.target);
           }
         });
-      }, { threshold: 0.08 });
-      $$('.z-reveal').forEach((el) => obs.observe(el));
+      }, { threshold: 0.02, rootMargin: '120px 0px' });
+      revealEls.forEach((el) => obs.observe(el));
+      window.addEventListener('scroll', checkReveals, { passive: true });
+      checkReveals();
+      setTimeout(() => revealEls.forEach((el) => el.classList.add('is-visible')), 900);
     } else {
-      $$('.z-reveal').forEach((el) => el.classList.add('is-visible'));
+      revealEls.forEach((el) => el.classList.add('is-visible'));
     }
+
+    // Currency info pill trigger
+    $$('[data-currency-info]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        showToast('Prices in PKR · Pakistan Delivery Rs. 150 (FREE Prepaid) · Worldwide DHL Rs. 3,500');
+      });
+    });
+
+    // Storefront Review Toggles & Real Moderation Submission
+    $('#z-toggle-store-review-btn')?.addEventListener('click', () => {
+      const f = $('#z-store-review-form');
+      if (f) f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    });
+    $('#z-pdp-toggle-review-btn')?.addEventListener('click', () => {
+      const f = $('#z-pdp-review-form');
+      if (f) f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    });
+    $$('[data-review-form]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const st = form.querySelector('.z-review-status');
+        const fd = new FormData(form);
+        const productHandle = form.getAttribute('data-review-form') || '';
+        try {
+          const res = await fetch('/api/reviews', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              productHandle,
+              authorName: fd.get('authorName') || '',
+              authorEmail: fd.get('authorEmail') || '',
+              rating: Number(fd.get('rating') || 5),
+              title: fd.get('title') || '',
+              body: fd.get('body') || ''
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (st) {
+            st.style.display = 'block';
+            st.style.color = res.ok && data.ok ? 'var(--z-success)' : '#b42318';
+            st.textContent = res.ok && data.ok
+              ? (data.message || 'Thank you! Your review has been submitted for moderator approval.')
+              : (data.error || 'Could not submit review.');
+          }
+          if (res.ok && data.ok) form.reset();
+        } catch {
+          if (st) {
+            st.style.display = 'block';
+            st.style.color = '#b42318';
+            st.textContent = 'Network error submitting review.';
+          }
+        }
+      });
+    });
 
     // Newsletter forms
     $$('[data-newsletter-form]').forEach((form) => {

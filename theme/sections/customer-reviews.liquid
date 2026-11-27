@@ -1,19 +1,71 @@
-<section class="z-reviews z-reveal">
+<section class="z-reviews z-reveal" id="customer-reviews">
   <div class="z-container z-reviews__wrap">
     <h2 class="z-reviews__heading">{{ section.settings.heading }}</h2>
-    <div class="z-reviews__grid">
-      {%- for block in section.blocks limit: 3 -%}
-        <article class="z-review-card" {{ block.shopify_attributes }}>
-          <div class="z-review-card__author">{{ block.settings.author }}</div>
-          <p class="z-review-card__quote">{{ block.settings.quote }}</p>
-          <div class="z-review-card__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
-            {%- for i in (1..block.settings.rating) -%}
-              {%- render 'icons', icon: 'star' -%}
-            {%- endfor -%}
-          </div>
-        </article>
-      {%- endfor -%}
+    {%- assign db_reviews = store_reviews -%}
+    {%- if db_reviews != blank and db_reviews.size > 0 -%}
+      <div class="z-reviews__grid">
+        {%- for rev in db_reviews limit: 6 -%}
+          <article class="z-review-card">
+            <div class="z-review-card__author">
+              {{ rev.author_name | escape }}
+              {%- if rev.verified_purchase -%}
+                <span style="display:inline-block;margin-left:6px;padding:1px 6px;font-size:10px;background:#166534;color:#fff;border-radius:3px;font-family:var(--z-font-body);vertical-align:middle;">Verified Buyer</span>
+              {%- endif -%}
+            </div>
+            {%- if rev.title != blank -%}
+              <div style="font-size:13px;font-weight:600;color:var(--z-ink-primary);margin-bottom:4px;">{{ rev.title | escape }}</div>
+            {%- endif -%}
+            <p class="z-review-card__quote">&ldquo;{{ rev.body | escape }}&rdquo;</p>
+            <div class="z-review-card__stars" aria-label="{{ rev.rating }} out of 5 stars">
+              {%- for i in (1..rev.rating) -%}
+                {%- render 'icons', icon: 'star' -%}
+              {%- endfor -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- elsif section.blocks.size > 0 -%}
+      <div class="z-reviews__grid">
+        {%- for block in section.blocks limit: 3 -%}
+          <article class="z-review-card" {{ block.shopify_attributes }}>
+            <div class="z-review-card__author">{{ block.settings.author }}</div>
+            <p class="z-review-card__quote">{{ block.settings.quote }}</p>
+            <div class="z-review-card__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+              {%- for i in (1..block.settings.rating) -%}
+                {%- render 'icons', icon: 'star' -%}
+              {%- endfor -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p style="text-align:center;color:var(--z-ink-body);max-width:560px;margin:0 auto 24px;font-size:14px;">
+        No moderated customer testimonials published yet. Share genuine feedback on any garment page or below &mdash; every review is verified before appearing here.
+      </p>
+    {%- endif -%}
+
+    <div style="text-align:center;margin-top:26px;">
+      <button type="button" class="z-btn z-btn--outline" id="z-toggle-store-review-btn">Write a Review</button>
     </div>
+
+    <form id="z-store-review-form" data-review-form="" style="display:none;max-width:560px;margin:22px auto 0;background:#fff;border:1px solid var(--z-border);padding:20px;text-align:left;">
+      <div class="z-field"><label for="sr-name">Your Name</label><input id="sr-name" name="authorName" required maxlength="80" placeholder="Full name"></div>
+      <div class="z-field"><label for="sr-email">Email (for order verification, never shown publicly)</label><input id="sr-email" type="email" name="authorEmail" required placeholder="you@example.com"></div>
+      <div class="z-field">
+        <label for="sr-rating">Rating</label>
+        <select id="sr-rating" name="rating" required>
+          <option value="5">5 Stars — Excellent</option>
+          <option value="4">4 Stars — Very Good</option>
+          <option value="3">3 Stars — Good</option>
+          <option value="2">2 Stars — Fair</option>
+          <option value="1">1 Star — Needs Improvement</option>
+        </select>
+      </div>
+      <div class="z-field"><label for="sr-title">Headline</label><input id="sr-title" name="title" maxlength="100" placeholder="Short summary"></div>
+      <div class="z-field"><label for="sr-body">Review</label><textarea id="sr-body" name="body" rows="3" required minlength="8" maxlength="1000" placeholder="Share fabric feel, fit, and stitching feedback"></textarea></div>
+      <button type="submit" class="z-btn z-btn--primary z-btn--full">Submit Review for Moderation</button>
+      <div class="z-review-status" style="margin-top:10px;font-size:13px;display:none;"></div>
+    </form>
   </div>
 </section>
 
@@ -26,22 +78,17 @@
   "blocks": [
     {
       "type": "review",
-      "name": "Review",
+      "name": "Shopify Curated Review Block",
       "settings": [
-        { "type": "text", "id": "author", "label": "Customer Name", "default": "Ayesha K." },
-        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The khaddar texture and tonal embroidery feel truly boutique. Zero shrinkage after wash." },
+        { "type": "text", "id": "author", "label": "Customer Name" },
+        { "type": "textarea", "id": "quote", "label": "Review Quote" },
         { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "label": "Star Rating", "default": 5 }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Customer Reviews",
-      "blocks": [
-        { "type": "review", "settings": { "author": "Ayesha K.", "quote": "The khaddar texture and tonal embroidery on the Neelum co-ord feel truly boutique. Zero shrinkage after wash.", "rating": 5 } },
-        { "type": "review", "settings": { "author": "Mahnoor R.", "quote": "Ordered Noorani for a dholki in Islamabad—delivered in 3 days and the organza drape looks effortless.", "rating": 5 } },
-        { "type": "review", "settings": { "author": "Sana T.", "quote": "Love how true-to-size the Ready-to-Wear cuts are. The Sage Crepe set is my new travel staple.", "rating": 5 } }
-      ]
+      "name": "Customer Reviews"
     }
   ]
 }

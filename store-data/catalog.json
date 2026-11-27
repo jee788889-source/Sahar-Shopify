@@ -779,8 +779,8 @@
       "fabric": "Velvet",
       "work_type": "Embroidered",
       "tier": "Luxury",
-      "color": "Emerald Pine",
-      "color_hex": "#144533",
+      "color": "Midnight Indigo",
+      "color_hex": "#161B33",
       "price": 28990,
       "compare_at_price": null,
       "available": true,
@@ -807,7 +807,7 @@
           "material": "Embroidered Organza Velvet"
         }
       ],
-      "description": "Sumptuous emerald micro-velvet shirt hand-worked in antique gold tilla along the neckline and cuffs, completed with raw silk trousers and a bordered formal shawl.",
+      "description": "Sumptuous midnight indigo micro-velvet shirt hand-worked in antique gold tilla along the neckline and cuffs, completed with raw silk trousers and a bordered formal shawl.",
       "images": [
         "prod-chandni-1.webp",
         "prod-chandni-2.webp",
@@ -1465,6 +1465,256 @@
         }
       ],
       "size_chart_code": "NT-RTW-COORDS"
+    },
+    {
+      "id": 9001018,
+      "handle": "sabz-olive-cross-hatch",
+      "title": "Sabz Cross Hatch",
+      "sku_prefix": "NT-9001018",
+      "description": "Olive green shirt with floral embroidery, detailed neckline and embroidered sleeves, paired with an embroidered shawl and plain cross-hatch trousers fabric. 1)Dyed Embroidered Fron",
+      "vendor": "Needle Touch",
+      "product_type": "Unstitched",
+      "category_badge": "Unstitched",
+      "badge": "",
+      "badge_type": "",
+      "pieces": "Shirt/Trouser/Dupatta",
+      "piece_count": "3 Pc",
+      "fabric": "Cross Hatch",
+      "work_type": "Embroidered",
+      "tier": "Essentials",
+      "color": "Olive Green",
+      "color_hex": "#556B2F",
+      "price": 8590,
+      "compare_at_price": null,
+      "available": true,
+      "featured": false,
+      "collections": [
+        "unstitched",
+        "winter",
+        "cross-hatch",
+        "essentials",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Fabric",
+          "material": "Cross Hatch"
+        }
+      ],
+      "images": [
+        "prod-sabz-1.webp",
+        "prod-sabz-2.webp",
+        "prod-sabz-3.webp",
+        "prod-sabz-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "Unstitched",
+          "sku": "NT-9001018-US",
+          "available": true,
+          "inventory": 18
+        }
+      ],
+      "size_chart_code": null
+    },
+    {
+      "id": 9001019,
+      "handle": "moonstone-self-jacquard",
+      "title": "Moonstone Self Jacquard",
+      "sku_prefix": "NT-9001019",
+      "description": "This ivory co-ord set features a band collar, full sleeves, and a front open placket with buttons. It has a soft blue co",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "category_badge": "Ready to Wear",
+      "badge": "",
+      "badge_type": "",
+      "pieces": "Shirt/Trouser",
+      "piece_count": "2 Pc",
+      "fabric": "Self Jacquard",
+      "work_type": "Embroidered",
+      "tier": "Essentials",
+      "color": "Moonstone Grey",
+      "color_hex": "#8C9296",
+      "price": 8490,
+      "compare_at_price": null,
+      "available": true,
+      "featured": false,
+      "collections": [
+        "ready-to-wear",
+        "self-jacquard",
+        "essentials",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Fabric",
+          "material": "Self Jacquard"
+        }
+      ],
+      "images": [
+        "prod-moonstone-1.webp",
+        "prod-moonstone-2.webp",
+        "prod-moonstone-3.webp",
+        "prod-moonstone-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "sku": "NT-9001019-XS",
+          "available": true,
+          "inventory": 10
+        },
+        {
+          "size": "S",
+          "sku": "NT-9001019-S",
+          "available": true,
+          "inventory": 11
+        },
+        {
+          "size": "M",
+          "sku": "NT-9001019-M",
+          "available": true,
+          "inventory": 12
+        },
+        {
+          "size": "L",
+          "sku": "NT-9001019-L",
+          "available": true,
+          "inventory": 13
+        },
+        {
+          "size": "XL",
+          "sku": "NT-9001019-XL",
+          "available": true,
+          "inventory": 14
+        }
+      ],
+      "size_chart_code": "NT-RTW-STD"
+    },
+    {
+      "id": 9001020,
+      "handle": "washed-sky-dobby-jacquard",
+      "title": "Washed Sky Dobby Jacquard",
+      "sku_prefix": "NT-9001020",
+      "description": "This blue two-piece outfit displays intricate linear floral embroidery across the shirt, accented with lace trims on the",
+      "vendor": "Needle Touch",
+      "product_type": "Ready to Wear",
+      "category_badge": "Ready to Wear",
+      "badge": "",
+      "badge_type": "",
+      "pieces": "Shirt/Trouser",
+      "piece_count": "2 Pc",
+      "fabric": "Dobby Jacquard",
+      "work_type": "Solid",
+      "tier": "Essentials",
+      "color": "Washed Sky",
+      "color_hex": "#7BA0B8",
+      "price": 6990,
+      "compare_at_price": null,
+      "available": true,
+      "featured": false,
+      "collections": [
+        "ready-to-wear",
+        "dobby-jacquard",
+        "essentials",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Fabric",
+          "material": "Dobby Jacquard"
+        }
+      ],
+      "images": [
+        "prod-washedsky-1.webp",
+        "prod-washedsky-2.webp",
+        "prod-washedsky-3.webp",
+        "prod-washedsky-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "XS",
+          "sku": "NT-9001020-XS",
+          "available": true,
+          "inventory": 10
+        },
+        {
+          "size": "S",
+          "sku": "NT-9001020-S",
+          "available": true,
+          "inventory": 11
+        },
+        {
+          "size": "M",
+          "sku": "NT-9001020-M",
+          "available": true,
+          "inventory": 12
+        },
+        {
+          "size": "L",
+          "sku": "NT-9001020-L",
+          "available": true,
+          "inventory": 13
+        },
+        {
+          "size": "XL",
+          "sku": "NT-9001020-XL",
+          "available": true,
+          "inventory": 14
+        }
+      ],
+      "size_chart_code": "NT-RTW-STD"
+    },
+    {
+      "id": 9001021,
+      "handle": "saffrienne-cotton-viscose",
+      "title": "Saffrienne Cotton",
+      "sku_prefix": "NT-9001021",
+      "description": "A warm ochre-gold ensemble scattered with delicate florals and framed with an intricate garden-inspired dupatta. Rich yet understated, blend",
+      "vendor": "Needle Touch",
+      "product_type": "Unstitched",
+      "category_badge": "Unstitched",
+      "badge": "",
+      "badge_type": "",
+      "pieces": "Shirt/Trouser/Dupatta",
+      "piece_count": "3 Pc",
+      "fabric": "Cotton",
+      "work_type": "Printed",
+      "tier": "Essentials",
+      "color": "Warm Amber",
+      "color_hex": "#B87A4B",
+      "price": 4890,
+      "compare_at_price": null,
+      "available": true,
+      "featured": false,
+      "collections": [
+        "unstitched",
+        "cotton",
+        "viscose",
+        "essentials",
+        "all"
+      ],
+      "fabric_breakdown": [
+        {
+          "part": "Fabric",
+          "material": "Cotton"
+        }
+      ],
+      "images": [
+        "prod-saffrienne-1.webp",
+        "prod-saffrienne-2.webp",
+        "prod-saffrienne-3.webp",
+        "prod-saffrienne-4.webp"
+      ],
+      "sizes": [
+        {
+          "size": "Unstitched",
+          "sku": "NT-9001021-US",
+          "available": true,
+          "inventory": 18
+        }
+      ],
+      "size_chart_code": null
     }
   ],
   "fabrics": [

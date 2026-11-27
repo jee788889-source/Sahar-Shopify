@@ -268,6 +268,60 @@
       </div>
     </div>
   </div>
+
+  <!-- Product Customer Reviews & Submission (DB-moderated on standalone / @app block on Shopify) -->
+  <section style="margin-top:42px;padding-top:34px;border-top:1px solid var(--z-border);" id="z-pdp-reviews" data-pdp-reviews="{{ product.handle }}">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+      <div>
+        <h2 style="margin:0;font-size:24px;">Customer Reviews</h2>
+        <div id="z-pdp-reviews-summary" style="font-size:13px;color:var(--z-ink-body);margin-top:4px;">Verified reviews curated by Needle Touch</div>
+      </div>
+      <button type="button" class="z-btn z-btn--outline" id="z-pdp-toggle-review-btn">Write a Review</button>
+    </div>
+
+    <form id="z-pdp-review-form" data-review-form="{{ product.handle }}" style="display:none;background:#faf9f6;border:1px solid var(--z-border);padding:20px;margin-bottom:24px;max-width:620px;">
+      <div class="z-field"><label for="pr-name">Your Name</label><input id="pr-name" name="authorName" required maxlength="80" placeholder="Full name"></div>
+      <div class="z-field"><label for="pr-email">Email (checked for Verified Buyer badge, never published)</label><input id="pr-email" type="email" name="authorEmail" required placeholder="you@example.com"></div>
+      <div class="z-field">
+        <label for="pr-rating">Star Rating</label>
+        <select id="pr-rating" name="rating" required>
+          <option value="5">5 Stars — Excellent</option>
+          <option value="4">4 Stars — Very Good</option>
+          <option value="3">3 Stars — Good</option>
+          <option value="2">2 Stars — Fair</option>
+          <option value="1">1 Star — Needs Improvement</option>
+        </select>
+      </div>
+      <div class="z-field"><label for="pr-title">Review Title</label><input id="pr-title" name="title" maxlength="100" placeholder="Summary of your experience"></div>
+      <div class="z-field"><label for="pr-body">Review Details</label><textarea id="pr-body" name="body" rows="3" required minlength="8" maxlength="1000" placeholder="Comment on fabric quality, fit, embroidery, or delivery"></textarea></div>
+      <button type="submit" class="z-btn z-btn--primary">Submit Review for Moderation</button>
+      <div class="z-review-status" style="margin-top:10px;font-size:13px;display:none;"></div>
+    </form>
+
+    <div id="z-pdp-reviews-list" class="z-reviews__grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+      {%- if product_reviews != blank and product_reviews.size > 0 -%}
+        {%- for rev in product_reviews -%}
+          <article class="z-review-card" style="text-align:left;background:#fff;border:1px solid var(--z-border);padding:16px;">
+            <div class="z-review-card__author">
+              {{ rev.author_name | escape }}
+              {%- if rev.verified_purchase -%}<span style="display:inline-block;margin-left:6px;padding:1px 6px;font-size:10px;background:#166534;color:#fff;border-radius:3px;">Verified Buyer</span>{%- endif -%}
+            </div>
+            {%- if rev.title != blank -%}<div style="font-size:13px;font-weight:600;margin-bottom:4px;">{{ rev.title | escape }}</div>{%- endif -%}
+            <p class="z-review-card__quote" style="margin-bottom:8px;">&ldquo;{{ rev.body | escape }}&rdquo;</p>
+            <div class="z-review-card__stars">{%- for i in (1..rev.rating) -%}{%- render 'icons', icon: 'star' -%}{%- endfor -%}</div>
+          </article>
+        {%- endfor -%}
+      {%- else -%}
+        <p style="color:var(--z-ink-body);font-size:13.5px;grid-column:1/-1;">No moderated customer reviews for this piece yet. Be the first to review it.</p>
+      {%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}
+        <div {{ block.shopify_attributes }}>{%- render block -%}</div>
+      {%- endif -%}
+    {%- endfor -%}
+  </section>
 </section>
 
 <!-- Image Lightbox Modal -->
@@ -299,6 +353,9 @@
 {% schema %}
 {
   "name": "Product Information",
-  "settings": []
+  "settings": [],
+  "blocks": [
+    { "type": "@app" }
+  ]
 }
 {% endschema %}
