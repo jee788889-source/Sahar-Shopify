@@ -1,6 +1,8 @@
 {%- liquid
-  assign col1_links = linklists[section.settings.col1_menu].links
-  assign col2_links = linklists[section.settings.col2_menu].links
+  assign col1_list = linklists[section.settings.col1_menu] | default: linklists['footer-about'] | default: linklists['footer']
+  assign col2_list = linklists[section.settings.col2_menu] | default: linklists['footer-info'] | default: linklists['footer']
+  assign col1_links = col1_list.links
+  assign col2_links = col2_list.links
 -%}
 
 <footer class="z-footer">
@@ -110,9 +112,9 @@
   "name": "Footer",
   "settings": [
     { "type": "text", "id": "col1_title", "label": "Column 1 heading", "default": "About the brand" },
-    { "type": "link_list", "id": "col1_menu", "label": "Column 1 menu", "default": "footer-about" },
+    { "type": "link_list", "id": "col1_menu", "label": "Column 1 menu", "default": "footer" },
     { "type": "text", "id": "col2_title", "label": "Column 2 heading", "default": "Information" },
-    { "type": "link_list", "id": "col2_menu", "label": "Column 2 menu", "default": "footer-info" },
+    { "type": "link_list", "id": "col2_menu", "label": "Column 2 menu", "default": "footer" },
     { "type": "text", "id": "col3_title", "label": "Column 3 heading", "default": "Customer Care" },
     { "type": "text", "id": "contact_label", "label": "Contact link label", "default": "Contact us" },
     { "type": "url", "id": "contact_url", "label": "Contact link URL" },

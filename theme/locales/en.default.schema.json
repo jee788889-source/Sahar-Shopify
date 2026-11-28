@@ -1,4 +1,12 @@
 {
+  "sections": {
+    "header": {
+      "name": "Header"
+    },
+    "footer": {
+      "name": "Footer"
+    }
+  },
   "settings_schema": {
     "brand": {
       "name": "Brand & Logos"

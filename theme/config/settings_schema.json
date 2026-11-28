@@ -258,8 +258,7 @@
       {
         "type": "text",
         "id": "instagram_username",
-        "label": "Owner Instagram Username (without @)",
-        "default": ""
+        "label": "Owner Instagram Username (without @)"
       },
       {
         "type": "text",
