@@ -874,6 +874,7 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
     page_description: seo.default_description || brand.tagline || '',
     routes: {
       root_url: '/',
+      collections_url: '/collections',
       all_products_collection_url: '/collections/all',
       cart_url: '/cart',
       cart_add_url: '/cart/add.js',

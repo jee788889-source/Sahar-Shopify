@@ -5,11 +5,7 @@
     role="region"
     aria-label="Announcement"
   >
-    {%- if section.settings.link != blank -%}
-      <a href="{{ section.settings.link }}">{{ section.settings.text }}</a>
-    {%- else -%}
-      <span>{{ section.settings.text }}</span>
-    {%- endif -%}
+    <a href="{{ section.settings.link | default: '/collections/ready-to-wear' }}">{{ section.settings.text }}</a>
   </div>
 {%- endif -%}
 

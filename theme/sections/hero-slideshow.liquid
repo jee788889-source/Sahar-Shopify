@@ -61,7 +61,22 @@
             {%- endif -%}
           {%- endif -%}
           {%- if block.settings.cta_label != blank -%}
-            <a class="z-btn z-btn--pill" href="{{ block.settings.cta_link | default: '/collections/new-arrivals' }}">
+            {%- liquid
+              assign slide_cta_url = block.settings.cta_link
+              if slide_cta_url == blank
+                assign fa_lc = block.settings.fallback_asset | downcase
+                if fa_lc contains 'winter'
+                  assign slide_cta_url = '/collections/winter'
+                elsif fa_lc contains 'crepe'
+                  assign slide_cta_url = '/collections/essentials'
+                elsif fa_lc contains 'khaddar'
+                  assign slide_cta_url = '/collections/ready-to-wear'
+                else
+                  assign slide_cta_url = '/collections/new-arrivals'
+                endif
+              endif
+            -%}
+            <a class="z-btn z-btn--pill" href="{{ slide_cta_url }}">
               {{ block.settings.cta_label }}
             </a>
           {%- endif -%}

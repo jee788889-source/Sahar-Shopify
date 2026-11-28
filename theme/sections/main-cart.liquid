@@ -6,7 +6,7 @@
   {%- if cart.item_count == 0 -%}
     <div style="text-align: center; padding: 36px 0 72px;">
       <p style="margin-bottom: 20px; font-size: 16px;">{{ 'cart.general.empty' | t }}</p>
-      <a href="/collections/all" class="z-btn z-btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
+      <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" class="z-btn z-btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
     </div>
   {%- else -%}
     <form action="{{ routes.cart_url }}" method="post" id="z-cart-page-form">

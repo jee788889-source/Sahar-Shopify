@@ -1,5 +1,13 @@
 {%- liquid
-  assign target_collection = collections[section.settings.collection] | default: collections['new-arrivals'] | default: collections.all
+  assign sel_col = section.settings.collection
+  if sel_col.title != blank
+    assign target_collection = sel_col
+  elsif sel_col != blank
+    assign target_collection = collections[sel_col]
+  endif
+  if target_collection == blank
+    assign target_collection = collections['new-arrivals'] | default: collections.all
+  endif
   assign limit_count = section.settings.products_limit | default: 8
 -%}
 

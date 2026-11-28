@@ -64,7 +64,7 @@
       <p style="color: var(--z-ink-body); margin-bottom: 20px; line-height: 1.6;">
         Customer sign-in, email verification codes, saved addresses, and order history use Shopify&rsquo;s passwordless Customer Accounts flow (no Authenticator app or local password storage required).
         {%- unless shopify_connected -%}
-          <br><br>Live email-code account portal is awaiting store domain connection by the merchant. You can place orders at <a href="/collections/all" style="text-decoration:underline;">Storefront</a> or check any order status via <a href="/pages/track-order" style="text-decoration:underline;">Track an Order</a>.
+          <br><br>Live email-code account portal is awaiting store domain connection by the merchant. You can place orders at <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" style="text-decoration:underline;">Storefront</a> or check any order status via <a href="/pages/track-order" style="text-decoration:underline;">Track an Order</a>.
         {%- endunless -%}
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">

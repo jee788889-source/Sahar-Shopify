@@ -1,7 +1,14 @@
 <section class="z-split-grid z-reveal">
   {%- for block in section.blocks -%}
-    {%- assign fallback = block.settings.fallback_asset | default: 'banner-unstitched.webp' -%}
-    <a class="z-banner-tile" href="{{ block.settings.link | default: '/collections/all' }}" {{ block.shopify_attributes }}>
+    {%- liquid
+      assign fallback = block.settings.fallback_asset | default: 'banner-unstitched.webp'
+      assign tile_handle = block.settings.title | handleize
+      assign tile_default_url = '/collections/' | append: tile_handle
+      if tile_handle == blank
+        assign tile_default_url = routes.all_products_collection_url | default: '/collections/all'
+      endif
+    -%}
+    <a class="z-banner-tile" href="{{ block.settings.link | default: tile_default_url }}" {{ block.shopify_attributes }}>
       {%- if block.settings.image != blank -%}
         <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.title | escape }}" width="900" height="1125" loading="lazy">
       {%- else -%}

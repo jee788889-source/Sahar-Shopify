@@ -7,7 +7,7 @@
   <div class="z-fabric-directory">
     {%- for block in section.blocks -%}
       {%- assign fab_img = block.settings.fallback_asset | default: 'fabric-khaddar.webp' -%}
-      <a class="z-fabric-card" href="/collections/{{ block.settings.handle }}" {{ block.shopify_attributes }}>
+      <a class="z-fabric-card" href="{{ routes.collections_url | default: '/collections' }}/{{ block.settings.handle }}" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
           <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" width="800" height="1200" loading="lazy">
         {%- else -%}

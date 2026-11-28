@@ -9,31 +9,32 @@
       <p class="z-collection-head__desc">{{ collection.description }}</p>
     {%- endif -%}
 
+    {%- assign coll_base = routes.collections_url | default: '/collections' -%}
     {%- if collection.handle == 'ready-to-wear' -%}
       <div class="z-subpills">
-        <a class="z-subpill" href="/collections/luxury">Luxury</a>
-        <a class="z-subpill" href="/collections/essentials">Essentials</a>
-        <a class="z-subpill" href="/collections/ready-to-wear?pieces=2+Pc">2 Pc</a>
-        <a class="z-subpill" href="/collections/ready-to-wear?pieces=3+Pc">3 Pc</a>
+        <a class="z-subpill" href="{{ coll_base }}/luxury">Luxury</a>
+        <a class="z-subpill" href="{{ coll_base }}/essentials">Essentials</a>
+        <a class="z-subpill" href="{{ coll_base }}/ready-to-wear?pieces=2+Pc">2 Pc</a>
+        <a class="z-subpill" href="{{ coll_base }}/ready-to-wear?pieces=3+Pc">3 Pc</a>
       </div>
     {%- elsif collection.handle == 'unstitched' -%}
       <div class="z-subpills">
-        <a class="z-subpill" href="/collections/luxury">Luxury</a>
-        <a class="z-subpill" href="/collections/essentials">Essentials</a>
-        <a class="z-subpill" href="/collections/unstitched?type=Printed">Printed</a>
-        <a class="z-subpill" href="/collections/unstitched?type=Embroidered">Embroidered</a>
+        <a class="z-subpill" href="{{ coll_base }}/luxury">Luxury</a>
+        <a class="z-subpill" href="{{ coll_base }}/essentials">Essentials</a>
+        <a class="z-subpill" href="{{ coll_base }}/unstitched?type=Printed">Printed</a>
+        <a class="z-subpill" href="{{ coll_base }}/unstitched?type=Embroidered">Embroidered</a>
       </div>
     {%- elsif collection.handle == 'winter' -%}
       <div class="z-subpills">
-        <a class="z-subpill" href="/collections/khaddar">Khaddar</a>
-        <a class="z-subpill" href="/collections/marina-twill">Marina Twill</a>
-        <a class="z-subpill" href="/collections/viscose">Viscose</a>
+        <a class="z-subpill" href="{{ coll_base }}/khaddar">Khaddar</a>
+        <a class="z-subpill" href="{{ coll_base }}/marina-twill">Marina Twill</a>
+        <a class="z-subpill" href="{{ coll_base }}/viscose">Viscose</a>
       </div>
     {%- elsif collection.handle == 'wedding-edit' -%}
       <div class="z-subpills">
-        <a class="z-subpill" href="/collections/organza">Organza</a>
-        <a class="z-subpill" href="/collections/raw-silk">Raw Silk</a>
-        <a class="z-subpill" href="/collections/velvet">Velvet</a>
+        <a class="z-subpill" href="{{ coll_base }}/organza">Organza</a>
+        <a class="z-subpill" href="{{ coll_base }}/raw-silk">Raw Silk</a>
+        <a class="z-subpill" href="{{ coll_base }}/velvet">Velvet</a>
       </div>
     {%- endif -%}
   </div>

@@ -11,7 +11,7 @@
       {%- if cart.item_count == 0 -%}
         <div style="text-align: center; padding: 48px 16px;">
           <p style="margin-bottom: 18px; color: var(--z-ink-body);">{{ 'cart.general.empty' | t }}</p>
-          <a href="/collections/all" class="z-btn z-btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
+          <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" class="z-btn z-btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
         </div>
       {%- else -%}
         {%- for item in cart.items -%}
@@ -84,7 +84,7 @@
     {%- endif -%}
 
     <div class="z-cart-foot-btns">
-      <a href="/cart" class="z-btn z-btn--outline z-btn--full">VIEW SHOPPING BAG</a>
+      <a href="{{ routes.cart_url | default: '/cart' }}" class="z-btn z-btn--outline z-btn--full">VIEW SHOPPING BAG</a>
       <form action="{{ routes.cart_url }}" method="post">
         <button type="submit" name="checkout" class="z-btn z-btn--primary z-btn--full" data-checkout-btn>
           {{ 'cart.general.checkout' | t }}

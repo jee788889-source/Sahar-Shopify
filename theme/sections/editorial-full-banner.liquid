@@ -1,6 +1,13 @@
 <section class="z-reveal">
-  {%- assign fallback = section.settings.fallback_asset | default: 'banner-separates.webp' -%}
-  <a class="z-banner-tile z-banner-tile--full" href="{{ section.settings.link | default: '/collections/matching-separates' }}">
+  {%- liquid
+    assign fallback = section.settings.fallback_asset | default: 'banner-separates.webp'
+    assign banner_handle = section.settings.title | handleize
+    assign banner_default_url = '/collections/' | append: banner_handle
+    if banner_handle == blank
+      assign banner_default_url = '/collections/matching-separates'
+    endif
+  -%}
+  <a class="z-banner-tile z-banner-tile--full" href="{{ section.settings.link | default: banner_default_url }}">
     {%- if section.settings.image != blank -%}
       <img src="{{ section.settings.image | image_url: width: 1920 }}" alt="{{ section.settings.title | escape }}" width="1600" height="900" loading="lazy">
     {%- else -%}

@@ -86,8 +86,18 @@
                     {%- endfor -%}
 
                     {%- if tile_block -%}
-                      {%- assign tile_asset = tile_block.settings.fallback_asset | default: 'banner-rtw.webp' -%}
-                      <a class="z-mega__tile" href="{{ tile_block.settings.link | default: link.url }}">
+                      {%- liquid
+                        assign tile_asset = tile_block.settings.fallback_asset | default: 'banner-rtw.webp'
+                        assign mt_handle = tile_block.settings.menu_title | handleize
+                        if mt_handle == 'fabric'
+                          assign tile_default_url = '/pages/fabric'
+                        elsif mt_handle != blank
+                          assign tile_default_url = '/collections/' | append: mt_handle
+                        else
+                          assign tile_default_url = link.url
+                        endif
+                      -%}
+                      <a class="z-mega__tile" href="{{ tile_block.settings.link | default: tile_default_url }}">
                         {%- if tile_block.settings.image != blank -%}
                           <img src="{{ tile_block.settings.image | image_url: width: 440 }}" alt="{{ tile_block.settings.label | escape }}" width="220" height="275" loading="lazy">
                         {%- else -%}

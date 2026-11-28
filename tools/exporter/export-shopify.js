@@ -321,11 +321,12 @@ function packageThemeZip() {
     archive.pipe(output);
 
     for (const dir of ['assets', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates']) {
+      archive.append(Buffer.alloc(0), {
+        name: `${dir}/`,
+        mode: 0o755,
+        stats: { isDirectory: () => true, isFile: () => false, mode: 0o40755 }
+      });
       archive.directory(path.join(THEME_DIR, dir), dir);
-    }
-    const screenshotPath = path.join(THEME_DIR, 'screenshot.png');
-    if (fs.existsSync(screenshotPath)) {
-      archive.file(screenshotPath, { name: 'screenshot.png' });
     }
     archive.finalize();
   });
@@ -387,7 +388,7 @@ In **Online Store -> Pages**, create each page from \`data-manifest.json\` and a
 - **Missing Assets**: ${validation.missingAssets.length}
 - **JSON Errors**: ${validation.jsonErrors.length}
 - **Section Schema Errors**: ${validation.schemaErrors.length}
-- **Preview Thumbnail (\`screenshot.png\`)**: ${validation.validScreenshotPng ? 'Valid PNG at ZIP root' : 'Missing or invalid'}
+- **Local Visual Preview (\`theme/screenshot.png\`)**: ${validation.validScreenshotPng ? 'Valid PNG on disk (ZIP omits root PNG to match shopify theme package OS 2.0 spec)' : 'Missing or invalid'}
 - **Catalog Products Exported**: ${storeStats.productCount}
 - **Collections Documented**: ${storeStats.collectionCount}
 - **Theme ZIP**: \`shopify-export/theme/shopify-theme.zip\` (${(zipInfo.bytes / 1024).toFixed(1)} KB)

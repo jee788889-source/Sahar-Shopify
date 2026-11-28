@@ -12,8 +12,7 @@
             "title": "PRET",
             "script_subtitle": "Essentials",
             "caption": "EMBROIDERED KHADDAR CO-ORDS",
-            "cta_label": "SHOP NOW",
-            "cta_link": "/collections/ready-to-wear"
+            "cta_label": "SHOP NOW"
           }
         },
         "slide_2": {
@@ -25,8 +24,7 @@
             "title": "WINTER '26",
             "script_subtitle": "Embroidered Edit",
             "caption": "SHAWL & KHADDAR THREE-PIECE",
-            "cta_label": "SHOP NOW",
-            "cta_link": "/collections/winter"
+            "cta_label": "SHOP NOW"
           }
         },
         "slide_3": {
@@ -38,8 +36,7 @@
             "title": "SOLID CREPE",
             "script_subtitle": "Minimalist Pret",
             "caption": "SOLIDS | 2 PIECE",
-            "cta_label": "SHOP NOW",
-            "cta_link": "/collections/essentials"
+            "cta_label": "SHOP NOW"
           }
         }
       },
@@ -64,8 +61,7 @@
           "settings": {
             "fallback_asset": "banner-unstitched.webp",
             "title": "UNSTITCHED",
-            "cta_label": "SHOP NOW",
-            "link": "/collections/unstitched"
+            "cta_label": "SHOP NOW"
           }
         },
         "rtw": {
@@ -73,8 +69,7 @@
           "settings": {
             "fallback_asset": "banner-rtw.webp",
             "title": "READY TO WEAR",
-            "cta_label": "SHOP NOW",
-            "link": "/collections/ready-to-wear"
+            "cta_label": "SHOP NOW"
           }
         }
       },
@@ -88,8 +83,7 @@
           "settings": {
             "fallback_asset": "banner-essentials.webp",
             "title": "ESSENTIALS",
-            "cta_label": "SHOP NOW",
-            "link": "/collections/essentials"
+            "cta_label": "SHOP NOW"
           }
         },
         "luxury": {
@@ -97,8 +91,7 @@
           "settings": {
             "fallback_asset": "banner-luxury.webp",
             "title": "LUXURY",
-            "cta_label": "SHOP NOW",
-            "link": "/collections/luxury"
+            "cta_label": "SHOP NOW"
           }
         }
       },
@@ -109,27 +102,26 @@
       "settings": {
         "fallback_asset": "banner-separates.webp",
         "title": "MATCHING SEPARATES",
-        "cta_label": "SHOP NOW",
-        "link": "/collections/matching-separates"
+        "cta_label": "SHOP NOW"
       }
     },
     "shop_by_fabric": {
       "type": "shop-by-fabric",
       "blocks": {
-        "khaddar": { "type": "fabric", "settings": { "fallback_asset": "fabric-khaddar.webp", "title": "Khaddar", "link": "/collections/khaddar" } },
-        "crepe": { "type": "fabric", "settings": { "fallback_asset": "fabric-crepe.webp", "title": "Crepe", "link": "/collections/crepe" } },
-        "cross-hatch": { "type": "fabric", "settings": { "fallback_asset": "fabric-cross-hatch.webp", "title": "Cross Hatch", "link": "/collections/cross-hatch" } },
-        "viscose": { "type": "fabric", "settings": { "fallback_asset": "fabric-viscose.webp", "title": "Viscose", "link": "/collections/viscose" } },
-        "marina-twill": { "type": "fabric", "settings": { "fallback_asset": "fabric-marina.webp", "title": "Marina Twill", "link": "/collections/marina-twill" } },
-        "cambric": { "type": "fabric", "settings": { "fallback_asset": "fabric-cambric.webp", "title": "Cambric", "link": "/collections/cambric" } },
-        "cotton": { "type": "fabric", "settings": { "fallback_asset": "fabric-cotton.webp", "title": "Cotton", "link": "/collections/cotton" } },
-        "self-jacquard": { "type": "fabric", "settings": { "fallback_asset": "fabric-self-jacquard.webp", "title": "Self Jacquard", "link": "/collections/self-jacquard" } },
-        "lawn": { "type": "fabric", "settings": { "fallback_asset": "fabric-lawn.webp", "title": "Lawn", "link": "/collections/lawn" } },
-        "raw-silk": { "type": "fabric", "settings": { "fallback_asset": "fabric-raw-silk.webp", "title": "Raw Silk", "link": "/collections/raw-silk" } },
-        "velvet": { "type": "fabric", "settings": { "fallback_asset": "fabric-velvet.webp", "title": "Velvet", "link": "/collections/velvet" } },
-        "dobby-jacquard": { "type": "fabric", "settings": { "fallback_asset": "fabric-dobby-jacquard.webp", "title": "Dobby Jacquard", "link": "/collections/dobby-jacquard" } },
-        "organza": { "type": "fabric", "settings": { "fallback_asset": "fabric-organza.webp", "title": "Organza", "link": "/collections/organza" } },
-        "jacquard": { "type": "fabric", "settings": { "fallback_asset": "fabric-jacquard.webp", "title": "Jacquard", "link": "/collections/jacquard" } }
+        "khaddar": { "type": "fabric", "settings": { "fallback_asset": "fabric-khaddar.webp", "title": "Khaddar" } },
+        "crepe": { "type": "fabric", "settings": { "fallback_asset": "fabric-crepe.webp", "title": "Crepe" } },
+        "cross-hatch": { "type": "fabric", "settings": { "fallback_asset": "fabric-cross-hatch.webp", "title": "Cross Hatch" } },
+        "viscose": { "type": "fabric", "settings": { "fallback_asset": "fabric-viscose.webp", "title": "Viscose" } },
+        "marina-twill": { "type": "fabric", "settings": { "fallback_asset": "fabric-marina.webp", "title": "Marina Twill" } },
+        "cambric": { "type": "fabric", "settings": { "fallback_asset": "fabric-cambric.webp", "title": "Cambric" } },
+        "cotton": { "type": "fabric", "settings": { "fallback_asset": "fabric-cotton.webp", "title": "Cotton" } },
+        "self-jacquard": { "type": "fabric", "settings": { "fallback_asset": "fabric-self-jacquard.webp", "title": "Self Jacquard" } },
+        "lawn": { "type": "fabric", "settings": { "fallback_asset": "fabric-lawn.webp", "title": "Lawn" } },
+        "raw-silk": { "type": "fabric", "settings": { "fallback_asset": "fabric-raw-silk.webp", "title": "Raw Silk" } },
+        "velvet": { "type": "fabric", "settings": { "fallback_asset": "fabric-velvet.webp", "title": "Velvet" } },
+        "dobby-jacquard": { "type": "fabric", "settings": { "fallback_asset": "fabric-dobby-jacquard.webp", "title": "Dobby Jacquard" } },
+        "organza": { "type": "fabric", "settings": { "fallback_asset": "fabric-organza.webp", "title": "Organza" } },
+        "jacquard": { "type": "fabric", "settings": { "fallback_asset": "fabric-jacquard.webp", "title": "Jacquard" } }
       },
       "block_order": ["khaddar", "crepe", "cross-hatch", "viscose", "marina-twill", "cambric", "cotton", "self-jacquard", "lawn", "raw-silk", "velvet", "dobby-jacquard", "organza", "jacquard"],
       "settings": {
@@ -143,8 +135,7 @@
         "fallback_asset": "hero-occasion-wear.webp",
         "title": "OCCASION WEAR",
         "hide_text_overlay": true,
-        "cta_label": "SHOP NOW",
-        "link": "/collections/occasion-wear"
+        "cta_label": "SHOP NOW"
       }
     },
     "customer_reviews": {

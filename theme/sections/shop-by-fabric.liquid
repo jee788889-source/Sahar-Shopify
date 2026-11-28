@@ -28,8 +28,16 @@
         {%- for block in section.blocks -%}
           {%- liquid
             assign title_handle = block.settings.title | handleize
-            assign col_handle = block.settings.collection | default: block.id
-            assign fab_col = collections[col_handle] | default: collections[title_handle]
+            assign sel_col = block.settings.collection
+            assign fab_col = nil
+            if sel_col.title != blank
+              assign fab_col = sel_col
+            elsif sel_col != blank
+              assign fab_col = collections[sel_col]
+            endif
+            if fab_col == blank
+              assign fab_col = collections[block.id] | default: collections[title_handle]
+            endif
             assign fab_img = block.settings.fallback_asset | default: 'fabric-khaddar.webp'
             assign fab_fallback_url = '/collections/' | append: title_handle
           -%}
