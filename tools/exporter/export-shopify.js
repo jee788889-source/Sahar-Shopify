@@ -65,9 +65,16 @@ function validateThemeStructure() {
     'templates/product.json',
     'templates/cart.json',
     'templates/search.json',
-    'templates/404.json'
+    'templates/404.json',
+    'screenshot.png'
   ];
   const missingTemplates = requiredFiles.filter((f) => !fs.existsSync(path.join(THEME_DIR, f)));
+  const screenshotPath = path.join(THEME_DIR, 'screenshot.png');
+  let validScreenshotPng = false;
+  if (fs.existsSync(screenshotPath)) {
+    const hdr = fs.readFileSync(screenshotPath).subarray(0, 8);
+    validScreenshotPng = hdr.equals(Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]));
+  }
 
   const jsonErrors = [];
   const schemaErrors = [];
@@ -172,8 +179,9 @@ function validateThemeStructure() {
     schemaErrors,
     missingAssets,
     metafieldDeps: Array.from(metafieldDeps),
+    validScreenshotPng,
     themeCheck,
-    passed: missingDirs.length === 0 && missingTemplates.length === 0 && jsonErrors.length === 0 && schemaErrors.length === 0 && missingAssets.length === 0
+    passed: missingDirs.length === 0 && missingTemplates.length === 0 && validScreenshotPng && jsonErrors.length === 0 && schemaErrors.length === 0 && missingAssets.length === 0
   };
 }
 
@@ -315,6 +323,10 @@ function packageThemeZip() {
     for (const dir of ['assets', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates']) {
       archive.directory(path.join(THEME_DIR, dir), dir);
     }
+    const screenshotPath = path.join(THEME_DIR, 'screenshot.png');
+    if (fs.existsSync(screenshotPath)) {
+      archive.file(screenshotPath, { name: 'screenshot.png' });
+    }
     archive.finalize();
   });
 }
@@ -375,6 +387,7 @@ In **Online Store -> Pages**, create each page from \`data-manifest.json\` and a
 - **Missing Assets**: ${validation.missingAssets.length}
 - **JSON Errors**: ${validation.jsonErrors.length}
 - **Section Schema Errors**: ${validation.schemaErrors.length}
+- **Preview Thumbnail (\`screenshot.png\`)**: ${validation.validScreenshotPng ? 'Valid PNG at ZIP root' : 'Missing or invalid'}
 - **Catalog Products Exported**: ${storeStats.productCount}
 - **Collections Documented**: ${storeStats.collectionCount}
 - **Theme ZIP**: \`shopify-export/theme/shopify-theme.zip\` (${(zipInfo.bytes / 1024).toFixed(1)} KB)
