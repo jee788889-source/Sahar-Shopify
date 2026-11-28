@@ -330,10 +330,10 @@
         } else {
           container.innerHTML = cart.items.map((item, idx) => `
             <div class="z-cart-item" data-cart-line="${idx + 1}">
-              <img class="z-cart-item__img" src="${item.image}" alt="${item.product_title}" width="82" height="123">
+              ${item.image ? `<img class="z-cart-item__img" src="${escHtml(item.image)}" alt="${escHtml(item.product_title)}" width="82" height="123">` : `<div class="z-cart-item__img" style="background:var(--z-surface-soft);"></div>`}
               <div>
-                <a class="z-cart-item__title" href="${item.url}">${item.product_title}</a>
-                ${item.variant_title && item.variant_title !== 'Default Title' ? `<div class="z-cart-item__variant">${item.variant_title}</div>` : ''}
+                <a class="z-cart-item__title" href="${escHtml(item.url || '#')}">${escHtml(item.product_title)}</a>
+                ${item.variant_title && item.variant_title !== 'Default Title' ? `<div class="z-cart-item__variant">${escHtml(item.variant_title)}</div>` : ''}
                 <div class="z-cart-item__price">${formatPKR(item.final_line_price)}</div>
                 <div class="z-cart-item__controls">
                   <div class="z-qty-mini">
@@ -626,6 +626,7 @@
 
       try {
         const res = await fetch(`/products/${handle}.js`);
+        if (!res.ok) return;
         const prod = await res.json();
         qvImages = (prod.images || [prod.featured_image]).filter(Boolean);
         qvImgIdx = 0;

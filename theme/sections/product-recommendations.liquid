@@ -3,7 +3,11 @@
     {{ section.settings.heading }}
   </h2>
   <div class="z-product-grid">
-    {%- assign rec_coll = collections['new-arrivals'] | default: collections.all -%}
+    {%- if collections['new-arrivals'] != blank and collections['new-arrivals'].products.size > 0 -%}
+      {%- assign rec_coll = collections['new-arrivals'] -%}
+    {%- else -%}
+      {%- assign rec_coll = collections.all -%}
+    {%- endif -%}
     {%- assign shown = 0 -%}
     {%- for item in rec_coll.products -%}
       {%- if item.handle != product.handle and shown < 4 -%}

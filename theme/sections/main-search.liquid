@@ -21,7 +21,11 @@
     {%- endif -%}
   {%- else -%}
     <div class="z-product-grid">
-      {%- assign fallback_coll = collections['new-arrivals'] | default: collections.all -%}
+      {%- if collections['new-arrivals'] != blank and collections['new-arrivals'].products.size > 0 -%}
+        {%- assign fallback_coll = collections['new-arrivals'] -%}
+      {%- else -%}
+        {%- assign fallback_coll = collections.all -%}
+      {%- endif -%}
       {%- for prod in fallback_coll.products limit: 8 -%}
         {%- render 'product-card', product: prod -%}
       {%- endfor -%}

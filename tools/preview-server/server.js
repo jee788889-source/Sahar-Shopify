@@ -860,8 +860,14 @@ async function renderTemplate(templateRel, extraCtx = {}, previewDraft = false) 
   };
 
   const siteTitle = brand.website_name || brand.brand_name || 'Needle Touch';
+  const pageRows = db.prepare('SELECT handle, title FROM pages WHERE visible = 1').all();
+  const pagesMap = {};
+  for (const pr of pageRows) {
+    pagesMap[pr.handle] = { handle: pr.handle, title: pr.title, url: `/pages/${pr.handle}` };
+  }
   const baseCtx = {
     shop: { name: siteTitle, url: `http://localhost:${PORT}`, description: brand.tagline || '', standalone_runtime: true },
+    pages: pagesMap,
     store_reviews: storeReviews,
     all_size_charts: allSizeCharts,
     faqs_list: faqsList,

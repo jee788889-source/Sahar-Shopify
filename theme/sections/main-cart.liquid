@@ -25,7 +25,11 @@
             <tr>
               <td>
                 <div style="display: flex; align-items: center; gap: 14px;">
-                  <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.product_title | escape }}" width="66" height="99" style="object-fit: cover;">
+                  {%- if item.image != blank -%}
+                    <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.product_title | escape }}" width="66" height="99" style="object-fit: cover;">
+                  {%- else -%}
+                    <img src="{{ 'prod-neelum-1.webp' | asset_url }}" alt="{{ item.product_title | escape }}" width="66" height="99" style="object-fit: cover;">
+                  {%- endif -%}
                   <div>
                     <a href="{{ item.url }}" style="font-weight: 500; color: var(--z-ink-dark);">{{ item.product_title }}</a>
                     {%- unless item.product.has_only_default_variant -%}
@@ -121,7 +125,7 @@
           {%- if settings.enable_cart_terms -%}
             <label class="z-terms-check">
               <input type="checkbox" id="z-page-terms">
-              <span>{{ settings.cart_terms_text | default: 'I agree with the terms and conditions.' }} (<a href="{{ settings.cart_terms_url | default: '/pages/terms-conditions' }}">Read Terms</a>)</span>
+              <span>{{ settings.cart_terms_text | default: 'I agree with the terms and conditions.' }} (<a href="{{ settings.cart_terms_url | default: pages['terms-conditions'].url | default: shop.terms_of_service.url | default: '/pages/terms-conditions' }}">Read Terms</a>)</span>
             </label>
           {%- endif -%}
 
@@ -129,9 +133,9 @@
             {{ 'cart.general.checkout' | t }}
           </button>
           <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--z-ink-body);">
-            <a href="{{ settings.shipping_policy_url | default: '/pages/shipping-policy' }}" style="text-decoration:underline;">Shipping Policy</a>
-            <a href="{{ settings.refund_policy_url | default: '/pages/exchange-return-policy' }}" style="text-decoration:underline;">Returns &amp; Exchanges</a>
-            <a href="{{ settings.privacy_policy_url | default: '/pages/privacy-policy' }}" style="text-decoration:underline;">Privacy Policy</a>
+            <a href="{{ settings.shipping_policy_url | default: pages['shipping-policy'].url | default: shop.shipping_policy.url | default: '/pages/shipping-policy' }}" style="text-decoration:underline;">Shipping Policy</a>
+            <a href="{{ settings.refund_policy_url | default: pages['exchange-return-policy'].url | default: shop.refund_policy.url | default: '/pages/exchange-return-policy' }}" style="text-decoration:underline;">Returns &amp; Exchanges</a>
+            <a href="{{ settings.privacy_policy_url | default: pages['privacy-policy'].url | default: shop.privacy_policy.url | default: '/pages/privacy-policy' }}" style="text-decoration:underline;">Privacy Policy</a>
           </div>
         </div>
       </div>
@@ -141,7 +145,11 @@
   <div style="margin-top: 28px; padding-bottom: 64px;">
     <h2 style="text-align: center; margin-bottom: 24px;">{{ 'cart.general.similar_title' | t }}</h2>
     <div class="z-product-grid">
-      {%- assign sim = collections['ready-to-wear'] | default: collections.all -%}
+      {%- if collections['ready-to-wear'] != blank and collections['ready-to-wear'].products.size > 0 -%}
+        {%- assign sim = collections['ready-to-wear'] -%}
+      {%- else -%}
+        {%- assign sim = collections.all -%}
+      {%- endif -%}
       {%- for prod in sim.products limit: 4 -%}
         {%- render 'product-card', product: prod -%}
       {%- endfor -%}

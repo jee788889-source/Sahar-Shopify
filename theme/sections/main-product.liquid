@@ -13,9 +13,7 @@
   endif
   assign show_size_chart = false
   if is_gift == false
-    if product.size_chart != blank or product.metafields.needle_touch.size_chart_code != blank or product.metafields.needle_touch.size_chart_data != blank
-      assign show_size_chart = true
-    endif
+    assign show_size_chart = true
   endif
 -%}
 
@@ -39,11 +37,18 @@
       </div>
 
       <div class="z-pdp-stage">
-        {%- assign hero_media = product.featured_image | default: product.images.first -%}
+        {%- liquid
+          assign hero_media = product.featured_image | default: product.images.first
+          if hero_media != blank
+            assign hero_media_src = hero_media | image_url: width: 1200
+          else
+            assign hero_media_src = 'prod-neelum-1.webp' | asset_url
+          endif
+        -%}
         <img
           id="z-pdp-main-img"
           class="z-pdp-stage__img"
-          src="{{ hero_media | image_url: width: 1200 }}"
+          src="{{ hero_media_src }}"
           alt="{{ product.title | escape }}"
           width="800"
           height="1200"
@@ -81,8 +86,9 @@
       </div>
 
       {%- if product.metafields.needle_touch.fabric_breakdown != blank -%}
+        {%- assign fb_list = product.metafields.needle_touch.fabric_breakdown.value | default: product.metafields.needle_touch.fabric_breakdown -%}
         <div class="z-pdp-info__fabrics">
-          {%- for fb in product.metafields.needle_touch.fabric_breakdown -%}
+          {%- for fb in fb_list -%}
             <div><strong>{{ fb.part }}:</strong> {{ fb.material }}</div>
           {%- endfor -%}
         </div>
@@ -102,12 +108,20 @@
       <form action="{{ routes.cart_add_url }}" method="post" id="z-pdp-form">
         <input type="hidden" name="id" id="z-pdp-variant-id" value="{{ current_variant.id }}">
 
+        {%- assign is_default_single_variant = false -%}
+        {%- if product.has_only_default_variant and product.variants.size == 1 and current_variant.title == 'Default Title' -%}
+          {%- assign is_default_single_variant = true -%}
+        {%- endif -%}
         <div class="z-option-group">
           <div class="z-option-group__head">
-            <span class="z-option-group__label">
-              {%- if is_gift -%}Denomination{%- else -%}Size{%- endif -%}:
-              <span id="z-pdp-selected-size">{{ current_variant.option1 | default: current_variant.title }}</span>
-            </span>
+            {%- unless is_default_single_variant -%}
+              <span class="z-option-group__label">
+                {%- if is_gift -%}Denomination{%- else -%}Size{%- endif -%}:
+                <span id="z-pdp-selected-size">{{ current_variant.option1 | default: current_variant.title }}</span>
+              </span>
+            {%- else -%}
+              <span></span>
+            {%- endunless -%}
             {%- if show_size_chart -%}
               <button type="button" class="z-size-chart-btn" data-open-modal="z-size-chart-modal">
                 {%- render 'icons', icon: 'ruler' -%}
@@ -116,8 +130,18 @@
             {%- endif -%}
           </div>
 
+          {%- unless is_default_single_variant -%}
           <div class="z-size-pills" id="z-pdp-size-pills">
             {%- for variant in product.variants -%}
+              {%- liquid
+                if variant.image_url != blank
+                  assign var_img_src = variant.image_url
+                elsif variant.featured_image != blank
+                  assign var_img_src = variant.featured_image | image_url: width: 1200
+                else
+                  assign var_img_src = ''
+                endif
+              -%}
               <button
                 type="button"
                 class="z-size-pill{% if variant.id == current_variant.id %} is-selected{% endif %}"
@@ -127,7 +151,7 @@
                 data-variant-price-raw="{{ variant.price | default: 0 }}"
                 data-variant-compare="{{ variant.compare_at_price | money_without_trailing_zeros }}"
                 data-variant-compare-raw="{{ variant.compare_at_price | default: 0 }}"
-                data-variant-image="{{ variant.image_url | default: variant.featured_image }}"
+                data-variant-image="{{ var_img_src }}"
                 data-variant-available="{{ variant.available }}"
                 data-option-label="{{ variant.option1 | default: variant.title | escape }}"
                 {% unless variant.available %}disabled{% endunless %}
@@ -136,6 +160,7 @@
               </button>
             {%- endfor -%}
           </div>
+          {%- endunless -%}
         </div>
 
         {%- if is_gift -%}
@@ -286,7 +311,7 @@
                 {%- else -%}
                   <div><strong>Delivery:</strong> Local {{ settings.local_delivery_window | default: '2–5 working days' }} &bull; International {{ settings.intl_delivery_window | default: '5–7 working days' }}</div>
                   <div><strong>Shipping:</strong> {{ settings.shipping_rate_label | default: 'Rs. 150 delivery (free if paid online)' }} &bull; {{ settings.cod_limit_note | default: 'Cash on delivery (local orders below Rs. 30,000)' }}</div>
-                  <div><strong>Exchanges &amp; Returns:</strong> {{ settings.exchange_policy_label | default: '7-working-day exchange policy' }}. <a href="/pages/exchange-return-policy" style="text-decoration:underline;">View full policy &amp; FAQs &rarr;</a></div>
+                  <div><strong>Exchanges &amp; Returns:</strong> {{ settings.exchange_policy_label | default: '7-working-day exchange policy' }}. <a href="{{ pages['exchange-return-policy'].url | default: shop.refund_policy.url | default: '/pages/exchange-return-policy' }}" style="text-decoration:underline;">View full policy &amp; FAQs &rarr;</a></div>
                 {%- endif -%}
               </div>
             </div>
@@ -356,13 +381,13 @@
   <button type="button" class="z-modal__close" data-close-modal="z-lightbox-modal" aria-label="Close lightbox">
     {%- render 'icons', icon: 'close' -%}
   </button>
-  <img id="z-lightbox-img" class="z-lightbox__img" src="{{ hero_media | image_url: width: 1200 }}" alt="{{ product.title | escape }}" width="800" height="1200">
+  <img id="z-lightbox-img" class="z-lightbox__img" src="{{ hero_media_src }}" alt="{{ product.title | escape }}" width="800" height="1200">
 </div>
 
 <!-- Sticky Bottom ATC Bar -->
 <div class="z-sticky-atc" id="z-sticky-atc">
   <div class="z-sticky-atc__prod">
-    <img src="{{ hero_media | image_url: width: 120 }}" alt="{{ product.title | escape }}" width="40" height="54">
+    <img src="{% if hero_media != blank %}{{ hero_media | image_url: width: 120 }}{% else %}{{ hero_media_src }}{% endif %}" alt="{{ product.title | escape }}" width="40" height="54">
     <div>
       <div style="font-size: 13.5px; font-weight: 600; color: var(--z-ink-dark);">{{ product.title }}</div>
       <div style="font-size: 12.5px; color: var(--z-ink-price);" id="z-sticky-price">{{ current_price | money_without_trailing_zeros }}</div>

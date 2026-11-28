@@ -89,12 +89,17 @@
                       {%- liquid
                         assign tile_asset = tile_block.settings.fallback_asset | default: 'banner-rtw.webp'
                         assign mt_handle = tile_block.settings.menu_title | handleize
-                        if mt_handle == 'fabric'
-                          assign tile_default_url = '/pages/fabric'
-                        elsif mt_handle != blank
-                          assign tile_default_url = '/collections/' | append: mt_handle
-                        else
+                        assign tile_col = collections[mt_handle]
+                        if mt_handle == 'fabric' and pages['fabric'] != blank
+                          assign tile_default_url = pages['fabric'].url
+                        elsif mt_handle == 'fabric'
+                          assign tile_default_url = routes.collections_url | default: '/collections'
+                        elsif tile_col != blank
+                          assign tile_default_url = tile_col.url
+                        elsif link.url != blank
                           assign tile_default_url = link.url
+                        else
+                          assign tile_default_url = routes.all_products_collection_url | default: '/collections/all'
                         endif
                       -%}
                       <a class="z-mega__tile" href="{{ tile_block.settings.link | default: tile_default_url }}">

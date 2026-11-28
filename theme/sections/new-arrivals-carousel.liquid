@@ -6,7 +6,11 @@
     assign target_collection = collections[sel_col]
   endif
   if target_collection == blank
-    assign target_collection = collections['new-arrivals'] | default: collections.all
+    if collections['new-arrivals'] != blank and collections['new-arrivals'].products.size > 0
+      assign target_collection = collections['new-arrivals']
+    else
+      assign target_collection = collections.all
+    endif
   endif
   assign limit_count = section.settings.products_limit | default: 8
 -%}
@@ -16,7 +20,7 @@
     <div class="z-rail-layout">
       <div class="z-rail-head">
         <h2 class="z-rail-head__title">{{ section.settings.heading }}</h2>
-        <a class="z-rail-head__link" href="{{ target_collection.url | default: '/collections/new-arrivals' }}">
+        <a class="z-rail-head__link" href="{{ target_collection.url | default: routes.all_products_collection_url | default: '/collections/all' }}">
           {{ section.settings.view_all_label }} &rarr;
         </a>
       </div>

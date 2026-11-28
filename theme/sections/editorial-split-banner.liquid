@@ -3,8 +3,10 @@
     {%- liquid
       assign fallback = block.settings.fallback_asset | default: 'banner-unstitched.webp'
       assign tile_handle = block.settings.title | handleize
-      assign tile_default_url = '/collections/' | append: tile_handle
-      if tile_handle == blank
+      assign tile_col = collections[tile_handle]
+      if tile_col != blank
+        assign tile_default_url = tile_col.url
+      else
         assign tile_default_url = routes.all_products_collection_url | default: '/collections/all'
       endif
     -%}

@@ -2,9 +2,11 @@
   {%- liquid
     assign fallback = section.settings.fallback_asset | default: 'banner-separates.webp'
     assign banner_handle = section.settings.title | handleize
-    assign banner_default_url = '/collections/' | append: banner_handle
-    if banner_handle == blank
-      assign banner_default_url = '/collections/matching-separates'
+    assign banner_col = collections[banner_handle]
+    if banner_col != blank
+      assign banner_default_url = banner_col.url
+    else
+      assign banner_default_url = routes.all_products_collection_url | default: '/collections/all'
     endif
   -%}
   <a class="z-banner-tile z-banner-tile--full" href="{{ section.settings.link | default: banner_default_url }}">

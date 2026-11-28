@@ -5,7 +5,8 @@
     role="region"
     aria-label="Announcement"
   >
-    <a href="{{ section.settings.link | default: '/collections/ready-to-wear' }}">{{ section.settings.text }}</a>
+    {%- assign rtw_col = collections['ready-to-wear'] -%}
+    <a href="{{ section.settings.link | default: rtw_col.url | default: routes.all_products_collection_url | default: '/collections/all' }}">{{ section.settings.text }}</a>
   </div>
 {%- endif -%}
 

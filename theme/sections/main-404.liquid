@@ -5,7 +5,8 @@
     The page or collection you requested is no longer available. Explore our current seasonal edits below.
   </p>
   <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-    <a href="{{ routes.collections_url | default: '/collections' }}/new-arrivals" class="z-btn z-btn--primary">Shop New Arrivals</a>
+    {%- assign arrivals_col = collections['new-arrivals'] -%}
+    <a href="{{ arrivals_col.url | default: routes.all_products_collection_url | default: '/collections/all' }}" class="z-btn z-btn--primary">Shop New Arrivals</a>
     <a href="{{ routes.root_url | default: '/' }}" class="z-btn z-btn--outline">Return Home</a>
   </div>
 </section>

@@ -66,13 +66,19 @@
               if slide_cta_url == blank
                 assign fa_lc = block.settings.fallback_asset | downcase
                 if fa_lc contains 'winter'
-                  assign slide_cta_url = '/collections/winter'
+                  assign slide_col_handle = 'winter'
                 elsif fa_lc contains 'crepe'
-                  assign slide_cta_url = '/collections/essentials'
+                  assign slide_col_handle = 'essentials'
                 elsif fa_lc contains 'khaddar'
-                  assign slide_cta_url = '/collections/ready-to-wear'
+                  assign slide_col_handle = 'ready-to-wear'
                 else
-                  assign slide_cta_url = '/collections/new-arrivals'
+                  assign slide_col_handle = 'new-arrivals'
+                endif
+                assign slide_col = collections[slide_col_handle]
+                if slide_col != blank
+                  assign slide_cta_url = slide_col.url
+                else
+                  assign slide_cta_url = routes.all_products_collection_url | default: '/collections/all'
                 endif
               endif
             -%}

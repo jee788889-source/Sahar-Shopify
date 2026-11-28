@@ -1,7 +1,7 @@
 <section class="z-fabric-section z-reveal">
   <div class="z-fabric-section__head">
     <h2 class="z-fabric-section__title">{{ section.settings.heading }}</h2>
-    <a class="z-fabric-section__link" href="{{ section.settings.view_all_link | default: '/pages/fabric' }}">{{ section.settings.view_all_label }}</a>
+    <a class="z-fabric-section__link" href="{{ section.settings.view_all_link | default: pages['fabric'].url | default: routes.collections_url | default: '/collections' }}">{{ section.settings.view_all_label }}</a>
   </div>
 
   <div class="z-carousel z-fabric-carousel" data-carousel>
@@ -39,10 +39,18 @@
               assign fab_col = collections[block.id] | default: collections[title_handle]
             endif
             assign fab_img = block.settings.fallback_asset | default: 'fabric-khaddar.webp'
-            assign fab_fallback_url = '/collections/' | append: title_handle
+            assign search_base = routes.search_url | default: '/search'
+            assign fab_search_url = search_base | append: '?q=' | append: block.settings.title | url_encode
+            if fab_col != blank
+              assign fab_target_url = fab_col.url
+            elsif block.settings.link != blank
+              assign fab_target_url = block.settings.link
+            else
+              assign fab_target_url = fab_search_url
+            endif
           -%}
           <div class="z-carousel__slide" {{ block.shopify_attributes }}>
-            <a class="z-fabric-card" href="{{ fab_col.url | default: block.settings.link | default: fab_fallback_url }}">
+            <a class="z-fabric-card" href="{{ fab_target_url }}">
               {%- if block.settings.image != blank -%}
                 <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" width="600" height="900" loading="lazy">
               {%- elsif fab_col.featured_image != blank -%}

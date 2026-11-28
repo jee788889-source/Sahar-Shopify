@@ -5,7 +5,8 @@
   <div id="z-wishlist-grid" class="z-product-grid"></div>
   <div id="z-wishlist-empty" style="text-align: center; padding: 48px 16px;">
     <p style="margin-bottom: 18px;">{{ section.settings.empty_text }}</p>
-    <a href="{{ section.settings.cta_link | default: '/collections/new-arrivals' }}" class="z-btn z-btn--primary">{{ section.settings.cta_label | default: 'Explore New Arrivals' }}</a>
+    {%- assign arrivals_col = collections['new-arrivals'] -%}
+    <a href="{{ section.settings.cta_link | default: arrivals_col.url | default: routes.all_products_collection_url | default: '/collections/all' }}" class="z-btn z-btn--primary">{{ section.settings.cta_label | default: 'Explore New Arrivals' }}</a>
   </div>
 </section>
 

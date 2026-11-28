@@ -24,7 +24,11 @@
     </div>
 
     <div class="z-search-results-grid" id="z-predictive-results">
-      {%- assign featured_search = collections['new-arrivals'] | default: collections.all -%}
+      {%- if collections['new-arrivals'] != blank and collections['new-arrivals'].products.size > 0 -%}
+        {%- assign featured_search = collections['new-arrivals'] -%}
+      {%- else -%}
+        {%- assign featured_search = collections.all -%}
+      {%- endif -%}
       {%- for product in featured_search.products limit: 5 -%}
         {%- render 'product-card', product: product -%}
       {%- endfor -%}
